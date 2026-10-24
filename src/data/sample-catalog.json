@@ -125,6 +125,195 @@
           "price": 8500,
           "image": "/sample/dishes/koshary-with-liver.webp"
         }
+      ],
+      "id": "8062b4a0-9fb2-512e-a885-1d200a5cbdd6",
+      "tags": ["koshary", "casseroles"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "b108ace5-c02b-5092-b05e-f7545e158c4c",
+          "name": {
+            "ar": "الأكثر طلبًا",
+            "en": "Popular"
+          },
+          "items": [
+            {
+              "id": "c2c0d2bb-07b7-5639-a773-41b88b216156",
+              "name": {
+                "ar": "كشري جامبو",
+                "en": "Jumbo Koshary"
+              },
+              "description": {
+                "ar": "رز وعدس ومكرونة، صلصة وشطة ودقة، وبصل مقرمش",
+                "en": "Rice, lentils and pasta with tomato sauce, chili, garlic vinegar and crispy onions"
+              },
+              "price": 6500,
+              "popular": true,
+              "image": "/sample/dishes/jumbo-koshary.webp",
+              "optionGroups": [
+                {
+                  "id": "0b0fabe1-b5e8-5060-a2dc-e2c6bcc77cb4",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "ae768476-c84d-5a81-81ea-8eb751792e4e",
+                      "name": {
+                        "ar": "جامبو",
+                        "en": "Jumbo"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "fb914d04-2535-5893-af61-f57f88645437",
+                      "name": {
+                        "ar": "سوبر جامبو",
+                        "en": "Super Jumbo"
+                      },
+                      "priceDelta": 2000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "68156dff-09c5-5a9e-8d9b-1a00d654bc71",
+              "name": {
+                "ar": "كشري بالكبدة",
+                "en": "Koshary with Liver"
+              },
+              "description": {
+                "ar": "كشري وسط وفوقه كبدة إسكندراني",
+                "en": "Medium koshary topped with Alexandrian liver"
+              },
+              "price": 8500,
+              "popular": true,
+              "image": "/sample/dishes/koshary-with-liver.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "1b5fee38-f280-524e-914c-88ecd3731973",
+          "name": {
+            "ar": "كشري",
+            "en": "Koshary"
+          },
+          "items": [
+            {
+              "id": "d2e7c1a3-49ba-57e8-be13-bcc582755436",
+              "name": {
+                "ar": "كشري وسط",
+                "en": "Medium Koshary"
+              },
+              "description": {
+                "ar": "الطبق الأصلي بالحجم اللي يكفي واحد",
+                "en": "The classic, sized for one"
+              },
+              "price": 4500,
+              "popular": false,
+              "image": "/sample/dishes/medium-koshary.webp",
+              "optionGroups": [
+                {
+                  "id": "e0abdeb3-ac18-5252-9e07-fb736db5798d",
+                  "name": {
+                    "ar": "إضافات",
+                    "en": "Extras"
+                  },
+                  "min": 0,
+                  "max": 3,
+                  "options": [
+                    {
+                      "id": "afaf9802-8dc6-59a7-8a28-ca0803caa7a9",
+                      "name": {
+                        "ar": "بصل زيادة",
+                        "en": "Extra onions"
+                      },
+                      "priceDelta": 500
+                    },
+                    {
+                      "id": "b8c97882-b916-5d05-b75a-509c59eaab1a",
+                      "name": {
+                        "ar": "صلصة زيادة",
+                        "en": "Extra sauce"
+                      },
+                      "priceDelta": 500
+                    },
+                    {
+                      "id": "3d6013fc-c806-512b-84e7-58beffae3f52",
+                      "name": {
+                        "ar": "حمص زيادة",
+                        "en": "Extra chickpeas"
+                      },
+                      "priceDelta": 500
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "8d6f46bb-9ab0-508b-a1e3-9ac8b426c843",
+              "name": {
+                "ar": "كشري سادة",
+                "en": "Plain Koshary"
+              },
+              "description": {
+                "ar": "من غير صلصة، والصلصة على جنب",
+                "en": "Sauce on the side"
+              },
+              "price": 4000,
+              "popular": false,
+              "image": "/sample/dishes/plain-koshary.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "8fc4c060-2e9f-5246-90d5-d00096edefb9",
+          "name": {
+            "ar": "طواجن وحلو",
+            "en": "Casseroles & Desserts"
+          },
+          "items": [
+            {
+              "id": "31bb5d34-7e8b-5308-99b4-ca4353a00256",
+              "name": {
+                "ar": "طاجن مكرونة باللحمة",
+                "en": "Baked Pasta with Mince"
+              },
+              "description": {
+                "ar": "مكرونة في الفرن بصلصة طماطم ولحمة مفرومة",
+                "en": "Oven-baked pasta with tomato sauce and minced beef"
+              },
+              "price": 9500,
+              "popular": false,
+              "image": "/sample/dishes/baked-pasta-with-mince.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "3ff12e79-64c0-586e-b2fc-561d522418d7",
+              "name": {
+                "ar": "رز بلبن",
+                "en": "Rice Pudding"
+              },
+              "description": {
+                "ar": "معمول في البيت وفوقه مكسرات",
+                "en": "Homemade, topped with nuts"
+              },
+              "price": 3000,
+              "popular": false,
+              "image": "/sample/dishes/rice-pudding.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -161,6 +350,148 @@
           },
           "price": 11000,
           "image": "/sample/dishes/meshaltet-with-honey.webp"
+        }
+      ],
+      "id": "77cca705-f399-5c39-a8f2-5800478fb94d",
+      "tags": ["feteer"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "4a8888f2-6787-55ac-ab6d-9a3cf6fa4ebf",
+          "name": {
+            "ar": "فطير حادق",
+            "en": "Savory Feteer"
+          },
+          "items": [
+            {
+              "id": "9061295e-ec48-541c-ab1d-dbd47cad5bc8",
+              "name": {
+                "ar": "فطير مشكل جبن",
+                "en": "Mixed Cheese Feteer"
+              },
+              "description": {
+                "ar": "رومي وموتزاريلا وفيتا",
+                "en": "Roumy, mozzarella and feta"
+              },
+              "price": 12000,
+              "popular": true,
+              "image": "/sample/dishes/mixed-cheese-feteer.webp",
+              "optionGroups": [
+                {
+                  "id": "64547c0b-c5d8-5bfc-a037-7e259651ede7",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "151a7d62-2e8c-5f57-9fe2-73c3400bf24f",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "8cc50a4e-98e4-5c53-a954-052c50bb1cef",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 4000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "5c978082-2dba-528a-8540-3b9864d49059",
+              "name": {
+                "ar": "فطير سجق",
+                "en": "Sausage Feteer"
+              },
+              "description": {
+                "ar": "سجق إسكندراني وفلفل ألوان",
+                "en": "Alexandrian sausage and peppers"
+              },
+              "price": 13500,
+              "popular": false,
+              "image": "/sample/dishes/sausage-feteer.webp",
+              "optionGroups": [
+                {
+                  "id": "695e8080-4aaf-5d9a-91b3-361c1c79eb78",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "f2f2666c-0781-5da3-be2f-6bbdfd825f4e",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "fd24364f-b81f-54ef-896c-24653048656a",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 4000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "875e75db-a5e0-531c-869f-105e3d26ae2a",
+          "name": {
+            "ar": "فطير حلو",
+            "en": "Sweet Feteer"
+          },
+          "items": [
+            {
+              "id": "259fcef8-86ee-54e2-9b91-86b09509cfb0",
+              "name": {
+                "ar": "فطير مشلتت بالعسل",
+                "en": "Meshaltet with Honey"
+              },
+              "description": {
+                "ar": "مشلتت سخن وعسل نحل وقشطة",
+                "en": "Flaky feteer with honey and clotted cream"
+              },
+              "price": 11000,
+              "popular": true,
+              "image": "/sample/dishes/meshaltet-with-honey.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "88a20d53-3f15-5a00-936c-7cd87d2c3a94",
+              "name": {
+                "ar": "فطير نوتيلا",
+                "en": "Nutella Feteer"
+              },
+              "description": {
+                "ar": "نوتيلا وموز",
+                "en": "Nutella and banana"
+              },
+              "price": 12500,
+              "popular": false,
+              "image": "/sample/dishes/nutella-feteer.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     },
@@ -199,6 +530,215 @@
           "price": 19000,
           "image": "/sample/dishes/half-grilled-chicken.webp"
         }
+      ],
+      "id": "b897cee7-361d-58a6-b2db-14129d78b854",
+      "tags": ["grills"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "90206bb5-ec63-5f66-98eb-77fdcfc925cd",
+          "name": {
+            "ar": "مشويات",
+            "en": "Grills"
+          },
+          "items": [
+            {
+              "id": "72f0ab4b-97aa-5eb3-bae6-e26379aa6c32",
+              "name": {
+                "ar": "كفتة ربع كيلو",
+                "en": "Kofta 250g"
+              },
+              "description": {
+                "ar": "كفتة على الفحم مع طحينة وسلطة",
+                "en": "Charcoal kofta with tahini and salad"
+              },
+              "price": 21000,
+              "popular": true,
+              "image": "/sample/dishes/kofta-250g.webp",
+              "optionGroups": [
+                {
+                  "id": "81d3018c-28bb-5350-90b0-30ce0d0981e2",
+                  "name": {
+                    "ar": "الطبق الجانبي",
+                    "en": "Side"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "de7e163a-37d7-504b-9f85-6724ab10c4a1",
+                      "name": {
+                        "ar": "رز",
+                        "en": "Rice"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "87635e70-b62c-5080-8001-e4acb2a10199",
+                      "name": {
+                        "ar": "بطاطس",
+                        "en": "Fries"
+                      },
+                      "priceDelta": 1000
+                    },
+                    {
+                      "id": "f464569c-daf2-55f2-943a-d91a288707e7",
+                      "name": {
+                        "ar": "عيش",
+                        "en": "Bread"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "1b48a0ff-a305-58b6-ac01-9781b60149b8",
+              "name": {
+                "ar": "ريش ضاني",
+                "en": "Lamb Chops"
+              },
+              "description": {
+                "ar": "ريش متبلة على الفحم",
+                "en": "Marinated charcoal lamb chops"
+              },
+              "price": 38000,
+              "popular": false,
+              "image": "/sample/dishes/lamb-chops.webp",
+              "optionGroups": [
+                {
+                  "id": "f5f01161-cd3e-5d77-a1e2-9033598b10f3",
+                  "name": {
+                    "ar": "الطبق الجانبي",
+                    "en": "Side"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "28b26428-7bd0-503f-b850-c810e5a2efcb",
+                      "name": {
+                        "ar": "رز",
+                        "en": "Rice"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "34ac6bf5-7956-59d6-bfb6-4eb566dcee1d",
+                      "name": {
+                        "ar": "بطاطس",
+                        "en": "Fries"
+                      },
+                      "priceDelta": 1000
+                    },
+                    {
+                      "id": "e40135d0-fbcb-534e-82e1-1d61f523dcad",
+                      "name": {
+                        "ar": "عيش",
+                        "en": "Bread"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bdc3960a-6aa3-54ca-8a24-a52539a730d7",
+              "name": {
+                "ar": "نص فرخة مشوية",
+                "en": "Half Grilled Chicken"
+              },
+              "description": {
+                "ar": "متبلة بالليمون والتوابل",
+                "en": "Lemon and spice marinade"
+              },
+              "price": 19000,
+              "popular": true,
+              "image": "/sample/dishes/half-grilled-chicken.webp",
+              "optionGroups": [
+                {
+                  "id": "02340c99-6626-535f-8955-fd8c60c5a1a9",
+                  "name": {
+                    "ar": "الطبق الجانبي",
+                    "en": "Side"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "eced119e-f0ad-5d4a-ba30-cac3537b1ba6",
+                      "name": {
+                        "ar": "رز",
+                        "en": "Rice"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "180aa0ca-24ec-59ae-bf4b-3adc4830b8ad",
+                      "name": {
+                        "ar": "بطاطس",
+                        "en": "Fries"
+                      },
+                      "priceDelta": 1000
+                    },
+                    {
+                      "id": "82d1c881-4ced-58b8-871b-4235c9c37e83",
+                      "name": {
+                        "ar": "عيش",
+                        "en": "Bread"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bf7a6bc6-753c-539d-829c-5b2801eb3be6",
+          "name": {
+            "ar": "مقبلات",
+            "en": "Sides"
+          },
+          "items": [
+            {
+              "id": "63ec077d-377d-56d0-a48e-fe55a959f7ef",
+              "name": {
+                "ar": "طحينة",
+                "en": "Tahini"
+              },
+              "description": {
+                "ar": "طحينة بالليمون والكمون، تتغمس بالعيش",
+                "en": "Tahini with lemon and cumin, for dipping"
+              },
+              "price": 2000,
+              "popular": false,
+              "image": "/sample/dishes/tahini.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "a4480315-4777-5077-a607-3544e5062199",
+              "name": {
+                "ar": "بابا غنوج",
+                "en": "Baba Ghanoush"
+              },
+              "description": {
+                "ar": "باذنجان مشوي على الفحم بالطحينة وزيت الزيتون",
+                "en": "Charcoal-roasted eggplant with tahini and olive oil"
+              },
+              "price": 3000,
+              "popular": false,
+              "image": "/sample/dishes/baba-ghanoush.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -235,6 +775,107 @@
           },
           "price": 2500,
           "image": "/sample/dishes/stuffed-falafel.webp"
+        }
+      ],
+      "id": "0f6ca9f8-a783-5e8e-9662-6affb5dbdd21",
+      "tags": ["foul", "breakfast"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "2ba6da1a-81c4-5277-a2ba-22d21b1e18bc",
+          "name": {
+            "ar": "فول",
+            "en": "Foul"
+          },
+          "items": [
+            {
+              "id": "c9866f71-8cc9-5971-99d0-cffccad0c9c3",
+              "name": {
+                "ar": "فول بالزيت الحار",
+                "en": "Foul with Hot Oil"
+              },
+              "description": {
+                "ar": "فول مدمس بالزيت الحار والكمون، ومعاه عيش بلدي",
+                "en": "Fava beans with spicy oil"
+              },
+              "price": 2500,
+              "popular": true,
+              "image": "/sample/dishes/foul-with-hot-oil.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "01bf8cdb-881b-5ed2-8eb8-de2557e1cb09",
+              "name": {
+                "ar": "فول إسكندراني",
+                "en": "Alexandrian Foul"
+              },
+              "description": {
+                "ar": "بالطماطم والفلفل والبصل",
+                "en": "With tomato, pepper and onion"
+              },
+              "price": 3000,
+              "popular": false,
+              "image": "/sample/dishes/alexandrian-foul.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "4c93c908-30ca-5892-993a-1675e64dd76f",
+          "name": {
+            "ar": "فلافل وسندوتشات",
+            "en": "Falafel & Sandwiches"
+          },
+          "items": [
+            {
+              "id": "52209a6b-3e50-5f7f-a0f5-969b379c15f4",
+              "name": {
+                "ar": "طعمية محشية",
+                "en": "Stuffed Falafel"
+              },
+              "description": {
+                "ar": "٥ حبات",
+                "en": "5 pieces"
+              },
+              "price": 2500,
+              "popular": true,
+              "image": "/sample/dishes/stuffed-falafel.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "73e77613-7946-58ea-b537-7e1d4686fdab",
+              "name": {
+                "ar": "سندوتش بطاطس",
+                "en": "Fries Sandwich"
+              },
+              "description": {
+                "ar": "عيش بلدي محشي بطاطس مقرمشة وطحينة",
+                "en": "Baladi bread stuffed with crispy fries and tahini"
+              },
+              "price": 2000,
+              "popular": false,
+              "image": "/sample/dishes/fries-sandwich.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "62318b58-98c7-546d-84a5-326175275dd7",
+              "name": {
+                "ar": "سندوتش بيض بسطرمة",
+                "en": "Egg & Pastrami Sandwich"
+              },
+              "description": {
+                "ar": "بيض أومليت وبسطرمة في عيش فينو",
+                "en": "Omelette and pastrami in fino bread"
+              },
+              "price": 4500,
+              "popular": false,
+              "image": "/sample/dishes/egg-pastrami-sandwich.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     },
@@ -273,6 +914,176 @@
           "price": 19000,
           "image": "/sample/dishes/pepperoni.webp"
         }
+      ],
+      "id": "0e7db78e-a134-5191-a02d-81a9632d63ad",
+      "tags": ["pizza", "pasta"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "0afb19cb-3110-5667-b70f-f9c20d0588f9",
+          "name": {
+            "ar": "بيتزا",
+            "en": "Pizza"
+          },
+          "items": [
+            {
+              "id": "a2c2521f-5893-5e8f-948e-67e5b514c07b",
+              "name": {
+                "ar": "بيتزا مارجريتا",
+                "en": "Margherita"
+              },
+              "description": {
+                "ar": "صلصة طماطم وموتزاريلا وريحان",
+                "en": "Tomato, mozzarella, basil"
+              },
+              "price": 15000,
+              "popular": true,
+              "image": "/sample/dishes/margherita.webp",
+              "optionGroups": [
+                {
+                  "id": "80ddaf1b-f098-5bdf-a52b-93e04e8a20f2",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "d70ae406-99a1-569c-a850-dc84d5bbf2e8",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "9120e360-c17c-51bc-9a94-b1231d1ab028",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 6000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "4d2dd254-c625-56d6-9a41-ad4d4c6c5bd4",
+              "name": {
+                "ar": "بيتزا بيبروني",
+                "en": "Pepperoni"
+              },
+              "description": {
+                "ar": "صوص طماطم وموتزاريلا وبيبروني بقري",
+                "en": "Tomato sauce, mozzarella and beef pepperoni"
+              },
+              "price": 19000,
+              "popular": true,
+              "image": "/sample/dishes/pepperoni.webp",
+              "optionGroups": [
+                {
+                  "id": "9c1401b3-7ed8-58c2-8e2a-d36f02af524a",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "dd69aee2-4b8d-5790-b532-ba48d81c183d",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "69ae70b4-fdab-54fe-93b8-956aec7e80e0",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 6000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a0c79bf6-870a-522e-a168-77ed69e86881",
+              "name": {
+                "ar": "بيتزا خضار",
+                "en": "Veggie"
+              },
+              "description": {
+                "ar": "فلفل ومشروم وزيتون وبصل",
+                "en": "Peppers, mushroom, olives, onion"
+              },
+              "price": 16500,
+              "popular": false,
+              "image": "/sample/dishes/veggie.webp",
+              "optionGroups": [
+                {
+                  "id": "dcb3d13e-5d8b-5568-b755-1839d5fd59ca",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "73ecd2b2-3320-5d6b-8846-1e3319153a91",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "5f55dd8f-cba8-53d1-94d1-26aad53d2246",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 6000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2e227eb8-77e5-5728-8178-f413780fe555",
+          "name": {
+            "ar": "باستا",
+            "en": "Pasta"
+          },
+          "items": [
+            {
+              "id": "638435fe-c705-5824-973e-4edfcf9a064b",
+              "name": {
+                "ar": "فوتشيني ألفريدو",
+                "en": "Fettuccine Alfredo"
+              },
+              "description": {
+                "ar": "فوتشيني بصوص الكريمة والبارميزان",
+                "en": "Fettuccine in a cream and parmesan sauce"
+              },
+              "price": 16000,
+              "popular": false,
+              "image": "/sample/dishes/fettuccine-alfredo.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -309,6 +1120,179 @@
           },
           "price": 23000,
           "image": "/sample/dishes/double-smash.webp"
+        }
+      ],
+      "id": "e289e0d2-31a1-597b-af8a-576e2553c97d",
+      "tags": ["burgers"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "6d704f79-c41f-5afa-9831-5c795618fe74",
+          "name": {
+            "ar": "برجر",
+            "en": "Burgers"
+          },
+          "items": [
+            {
+              "id": "31b42a48-9f28-54ec-94f4-c46fbbec3049",
+              "name": {
+                "ar": "كلاسيك برجر",
+                "en": "Classic Burger"
+              },
+              "description": {
+                "ar": "١٥٠ جم، شيدر وصوص خاص",
+                "en": "150g, cheddar, house sauce"
+              },
+              "price": 17500,
+              "popular": true,
+              "image": "/sample/dishes/classic-burger.webp",
+              "optionGroups": [
+                {
+                  "id": "578df16c-c8c7-5983-a989-d0ba25a12bab",
+                  "name": {
+                    "ar": "إضافات",
+                    "en": "Extras"
+                  },
+                  "min": 0,
+                  "max": 3,
+                  "options": [
+                    {
+                      "id": "adc2c4b8-72e4-5f08-a51b-964c03a7d77a",
+                      "name": {
+                        "ar": "بيكون",
+                        "en": "Beef bacon"
+                      },
+                      "priceDelta": 3000
+                    },
+                    {
+                      "id": "2b739c3b-8fd5-567a-9d21-a517ba6efe9a",
+                      "name": {
+                        "ar": "جبنة زيادة",
+                        "en": "Extra cheese"
+                      },
+                      "priceDelta": 2000
+                    },
+                    {
+                      "id": "3a437d9a-6dad-521f-8d38-1e4e625b3170",
+                      "name": {
+                        "ar": "هالبينو",
+                        "en": "Jalapeño"
+                      },
+                      "priceDelta": 1000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "826b4ad6-4094-5278-be85-df05d00c1380",
+              "name": {
+                "ar": "سماش دبل",
+                "en": "Double Smash"
+              },
+              "description": {
+                "ar": "قطعتين لحم سماش وجبنة شيدر وصوص البيت",
+                "en": "Two smashed beef patties, cheddar and house sauce"
+              },
+              "price": 23000,
+              "popular": true,
+              "image": "/sample/dishes/double-smash.webp",
+              "optionGroups": [
+                {
+                  "id": "b74372d4-fb13-5453-89db-0f7e9584aee4",
+                  "name": {
+                    "ar": "إضافات",
+                    "en": "Extras"
+                  },
+                  "min": 0,
+                  "max": 3,
+                  "options": [
+                    {
+                      "id": "f1122116-7e66-53d9-ba54-d941b959f170",
+                      "name": {
+                        "ar": "بيكون",
+                        "en": "Beef bacon"
+                      },
+                      "priceDelta": 3000
+                    },
+                    {
+                      "id": "9d19e3c1-b4e6-5294-ace6-77b563303499",
+                      "name": {
+                        "ar": "جبنة زيادة",
+                        "en": "Extra cheese"
+                      },
+                      "priceDelta": 2000
+                    },
+                    {
+                      "id": "96fb6401-f526-5966-b3f2-1e61add5902b",
+                      "name": {
+                        "ar": "هالبينو",
+                        "en": "Jalapeño"
+                      },
+                      "priceDelta": 1000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "86ad1318-2c33-56fa-8cb7-7b78c92b846f",
+              "name": {
+                "ar": "تشيكن كرسبي",
+                "en": "Crispy Chicken"
+              },
+              "description": {
+                "ar": "صدور فراخ مقرمشة وكول سلو وصوص",
+                "en": "Crispy chicken breast with coleslaw and sauce"
+              },
+              "price": 16500,
+              "popular": false,
+              "image": "/sample/dishes/crispy-chicken.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "0ca0a87e-452c-56c8-bb47-d0b5109fa2a0",
+          "name": {
+            "ar": "جانبي",
+            "en": "Sides"
+          },
+          "items": [
+            {
+              "id": "b35dd6be-9506-5c0d-9253-f2dcd8147cbe",
+              "name": {
+                "ar": "بطاطس",
+                "en": "Fries"
+              },
+              "description": {
+                "ar": "بطاطس مقلية ذهبية بالملح",
+                "en": "Golden salted fries"
+              },
+              "price": 4500,
+              "popular": false,
+              "image": "/sample/dishes/fries.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "8b19e82f-7bb5-579a-89a6-aefaf821e832",
+              "name": {
+                "ar": "أونيون رينجز",
+                "en": "Onion Rings"
+              },
+              "description": {
+                "ar": "حلقات بصل مقرمشة وصوص للتغميس",
+                "en": "Crispy onion rings with a dipping sauce"
+              },
+              "price": 5500,
+              "popular": false,
+              "image": "/sample/dishes/onion-rings.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     },
@@ -347,6 +1331,143 @@
           "price": 7500,
           "image": "/sample/dishes/latte.webp"
         }
+      ],
+      "id": "7221f064-7658-5a6b-883d-7a9fee9bdc97",
+      "tags": ["coffee", "desserts"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "932a7ae5-1c17-5eb0-a45d-5d53d6bba24d",
+          "name": {
+            "ar": "قهوة",
+            "en": "Coffee"
+          },
+          "items": [
+            {
+              "id": "6b3518b0-4955-5d4d-ac45-4e6d83579f21",
+              "name": {
+                "ar": "قهوة تركي",
+                "en": "Turkish Coffee"
+              },
+              "description": {
+                "ar": "قهوة محوجة بالوش، اختار السكر",
+                "en": "Turkish coffee with foam, sugar your way"
+              },
+              "price": 3500,
+              "popular": true,
+              "image": "/sample/dishes/turkish-coffee.webp",
+              "optionGroups": [
+                {
+                  "id": "2fda69ff-cb97-583b-9930-bfdd9f73ea34",
+                  "name": {
+                    "ar": "السكر",
+                    "en": "Sugar"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "5afa8834-c93c-5ccf-9aec-fee28359946b",
+                      "name": {
+                        "ar": "سادة",
+                        "en": "No sugar"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "6563fd10-d0f5-538a-bca5-7d1d5d74cb88",
+                      "name": {
+                        "ar": "مظبوط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "37becc01-ec56-56b3-b5a3-125fa67bc705",
+                      "name": {
+                        "ar": "زيادة",
+                        "en": "Sweet"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "7f335249-747d-5fe4-b525-dc270e5176aa",
+              "name": {
+                "ar": "لاتيه",
+                "en": "Latte"
+              },
+              "description": {
+                "ar": "إسبريسو ولبن مبخر",
+                "en": "Espresso with steamed milk"
+              },
+              "price": 7500,
+              "popular": true,
+              "image": "/sample/dishes/latte.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "4f826e4e-dbb0-57bb-8382-1323dc9b2f98",
+              "name": {
+                "ar": "سبانش لاتيه مثلج",
+                "en": "Iced Spanish Latte"
+              },
+              "description": {
+                "ar": "إسبريسو ولبن مكثف محلى على تلج",
+                "en": "Espresso and sweetened condensed milk over ice"
+              },
+              "price": 9500,
+              "popular": false,
+              "image": "/sample/dishes/iced-spanish-latte.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "353e8774-c568-544e-adff-e5c58be776c0",
+          "name": {
+            "ar": "حاجة حلوة",
+            "en": "Something Sweet"
+          },
+          "items": [
+            {
+              "id": "f5e225b6-ad4f-5944-a1cb-8121f155db29",
+              "name": {
+                "ar": "كرواسون",
+                "en": "Croissant"
+              },
+              "description": {
+                "ar": "كرواسون بالزبدة طازة من الفرن",
+                "en": "Fresh butter croissant"
+              },
+              "price": 5500,
+              "popular": false,
+              "image": "/sample/dishes/croissant.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "d0e579fa-3b29-5da2-9739-d85c84b84f24",
+              "name": {
+                "ar": "براونيز",
+                "en": "Brownie"
+              },
+              "description": {
+                "ar": "براونيز شوكولاتة طرية",
+                "en": "Fudgy chocolate brownie"
+              },
+              "price": 6000,
+              "popular": false,
+              "image": "/sample/dishes/brownie.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -383,6 +1504,107 @@
           },
           "price": 9000,
           "image": "/sample/dishes/mango-konafa.webp"
+        }
+      ],
+      "id": "ab0c358f-fb17-547a-a809-ee2c31396151",
+      "tags": ["desserts"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "d70f6ca3-cf4d-580d-b6e7-b58e315a4cf8",
+          "name": {
+            "ar": "حلويات شرقي",
+            "en": "Oriental Sweets"
+          },
+          "items": [
+            {
+              "id": "e06dd1ae-1749-59f0-a0f9-045c72ba4879",
+              "name": {
+                "ar": "أم علي",
+                "en": "Om Ali"
+              },
+              "description": {
+                "ar": "بالقشطة والمكسرات، سخنة",
+                "en": "Hot, with cream and nuts"
+              },
+              "price": 7000,
+              "popular": true,
+              "image": "/sample/dishes/om-ali.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "df95069e-f50c-5a1c-a5ac-4bfe2d868da9",
+              "name": {
+                "ar": "بسبوسة بالقشطة",
+                "en": "Basbousa with Cream"
+              },
+              "description": {
+                "ar": "بسبوسة بالقشطة واللوز",
+                "en": "Basbousa with clotted cream and almonds"
+              },
+              "price": 5500,
+              "popular": false,
+              "image": "/sample/dishes/basbousa-with-cream.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "a007c08f-1624-5df2-b60a-597ecf070504",
+              "name": {
+                "ar": "كنافة بالمانجا",
+                "en": "Mango Konafa"
+              },
+              "description": {
+                "ar": "كنافة بالقشطة وفوقها مانجا فريش",
+                "en": "Konafa with cream, topped with fresh mango"
+              },
+              "price": 9000,
+              "popular": true,
+              "image": "/sample/dishes/mango-konafa.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "845ee1c0-303d-5263-a21d-28c3be1d9e64",
+          "name": {
+            "ar": "بارد",
+            "en": "Cold"
+          },
+          "items": [
+            {
+              "id": "c12627aa-dcef-5127-9066-4b10e670e205",
+              "name": {
+                "ar": "أرز باللبن",
+                "en": "Rice Pudding"
+              },
+              "description": {
+                "ar": "أرز باللبن بارد وفوقه مكسرات",
+                "en": "Chilled rice pudding topped with nuts"
+              },
+              "price": 3500,
+              "popular": false,
+              "image": "/sample/dishes/rice-pudding.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "0ca72398-bfa2-53d0-b881-94adc0f404e1",
+              "name": {
+                "ar": "مهلبية",
+                "en": "Muhallabia"
+              },
+              "description": {
+                "ar": "مهلبية بماء الورد والفستق",
+                "en": "Milk pudding with rose water and pistachio"
+              },
+              "price": 3500,
+              "popular": false,
+              "image": "/sample/dishes/muhallabia.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     },
@@ -421,6 +1643,148 @@
           "price": 15000,
           "image": "/sample/dishes/shawarma-fatta.webp"
         }
+      ],
+      "id": "9f01bac2-9e06-5195-8bd6-625df7abfc7f",
+      "tags": ["shawarma"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "2168e8ea-8535-568b-a2a7-981af34c429d",
+          "name": {
+            "ar": "شاورما",
+            "en": "Shawarma"
+          },
+          "items": [
+            {
+              "id": "a2f120b6-39d1-51f1-b92a-4b5957bfead0",
+              "name": {
+                "ar": "سندوتش شاورما فراخ",
+                "en": "Chicken Shawarma Sandwich"
+              },
+              "description": {
+                "ar": "بالتومية والمخلل",
+                "en": "With garlic sauce and pickles"
+              },
+              "price": 7500,
+              "popular": true,
+              "image": "/sample/dishes/chicken-shawarma-sandwich.webp",
+              "optionGroups": [
+                {
+                  "id": "1b235e25-3576-50f7-83d7-6e692dc36828",
+                  "name": {
+                    "ar": "نوع العيش",
+                    "en": "Bread"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "85968874-a760-51f8-a92b-e7c2a0c6e0d6",
+                      "name": {
+                        "ar": "صاج",
+                        "en": "Saj"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "4d931104-4bd6-534e-a929-c163ff9de03e",
+                      "name": {
+                        "ar": "فينو",
+                        "en": "Fino"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "666d8c1f-e209-5086-ae82-4128feb94ff0",
+              "name": {
+                "ar": "سندوتش شاورما لحمة",
+                "en": "Beef Shawarma Sandwich"
+              },
+              "description": {
+                "ar": "شاورما لحمة بالطحينة والبصل والبقدونس",
+                "en": "Beef shawarma with tahini, onion and parsley"
+              },
+              "price": 9500,
+              "popular": false,
+              "image": "/sample/dishes/beef-shawarma-sandwich.webp",
+              "optionGroups": [
+                {
+                  "id": "f8b9d92b-acf0-5017-a4fe-04776446b4ba",
+                  "name": {
+                    "ar": "نوع العيش",
+                    "en": "Bread"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "3c81c5e8-0c9e-5e48-9ba2-7b818ea8e2bd",
+                      "name": {
+                        "ar": "صاج",
+                        "en": "Saj"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "1d3542ae-947b-5d24-88b6-5a3467afa247",
+                      "name": {
+                        "ar": "فينو",
+                        "en": "Fino"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a5d98d7d-15f4-501c-a65f-f680ffbf7bca",
+              "name": {
+                "ar": "فتة شاورما",
+                "en": "Shawarma Fatta"
+              },
+              "description": {
+                "ar": "رز وعيش محمص وشاورما فراخ وتومية",
+                "en": "Rice, toasted bread, chicken shawarma and garlic sauce"
+              },
+              "price": 15000,
+              "popular": true,
+              "image": "/sample/dishes/shawarma-fatta.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "cd36863c-7290-5ff8-a402-ab44e9a4071b",
+          "name": {
+            "ar": "جانبي",
+            "en": "Sides"
+          },
+          "items": [
+            {
+              "id": "13622bd0-128e-5edd-ba85-6842e04dacef",
+              "name": {
+                "ar": "بطاطس بالجبنة",
+                "en": "Cheese Fries"
+              },
+              "description": {
+                "ar": "بطاطس مقلية بصوص الجبنة",
+                "en": "Fries with cheese sauce"
+              },
+              "price": 5000,
+              "popular": false,
+              "image": "/sample/dishes/cheese-fries.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -457,6 +1821,195 @@
           },
           "price": 8500,
           "image": "/sample/dishes/koshary-with-liver.webp"
+        }
+      ],
+      "id": "fbd832a9-29c5-5a36-8e93-3def42e0be56",
+      "tags": ["koshary"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "b3dba390-ecaa-5b6e-bb4a-b15c70f393af",
+          "name": {
+            "ar": "الأكثر طلبًا",
+            "en": "Popular"
+          },
+          "items": [
+            {
+              "id": "2b02a805-285b-5700-a837-7a1af2931f85",
+              "name": {
+                "ar": "كشري جامبو",
+                "en": "Jumbo Koshary"
+              },
+              "description": {
+                "ar": "رز وعدس ومكرونة، صلصة وشطة ودقة، وبصل مقرمش",
+                "en": "Rice, lentils and pasta with tomato sauce, chili, garlic vinegar and crispy onions"
+              },
+              "price": 6500,
+              "popular": true,
+              "image": "/sample/dishes/jumbo-koshary.webp",
+              "optionGroups": [
+                {
+                  "id": "d322954d-2a58-5f66-95ed-81c85f4edf47",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "2a47cea8-bf59-513f-804f-b471afab174e",
+                      "name": {
+                        "ar": "جامبو",
+                        "en": "Jumbo"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "a629bd0d-6cd0-565e-bbea-9ddf1b8bf84c",
+                      "name": {
+                        "ar": "سوبر جامبو",
+                        "en": "Super Jumbo"
+                      },
+                      "priceDelta": 2000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "e6d23754-00a4-5133-b4dc-a87534e09719",
+              "name": {
+                "ar": "كشري بالكبدة",
+                "en": "Koshary with Liver"
+              },
+              "description": {
+                "ar": "كشري وسط وفوقه كبدة إسكندراني",
+                "en": "Medium koshary topped with Alexandrian liver"
+              },
+              "price": 8500,
+              "popular": true,
+              "image": "/sample/dishes/koshary-with-liver.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "7aa3d3cc-9068-50b2-9212-62f5d670b427",
+          "name": {
+            "ar": "كشري",
+            "en": "Koshary"
+          },
+          "items": [
+            {
+              "id": "ad07a583-da94-50d2-851f-ed7d66412205",
+              "name": {
+                "ar": "كشري وسط",
+                "en": "Medium Koshary"
+              },
+              "description": {
+                "ar": "الطبق الأصلي بالحجم اللي يكفي واحد",
+                "en": "The classic, sized for one"
+              },
+              "price": 4500,
+              "popular": false,
+              "image": "/sample/dishes/medium-koshary.webp",
+              "optionGroups": [
+                {
+                  "id": "557de798-694b-59cd-9dcf-bf0dc058203c",
+                  "name": {
+                    "ar": "إضافات",
+                    "en": "Extras"
+                  },
+                  "min": 0,
+                  "max": 3,
+                  "options": [
+                    {
+                      "id": "098623b4-d871-54b2-b19a-38b55e590389",
+                      "name": {
+                        "ar": "بصل زيادة",
+                        "en": "Extra onions"
+                      },
+                      "priceDelta": 500
+                    },
+                    {
+                      "id": "946eb46b-6488-5735-8ca6-b031221fb5e0",
+                      "name": {
+                        "ar": "صلصة زيادة",
+                        "en": "Extra sauce"
+                      },
+                      "priceDelta": 500
+                    },
+                    {
+                      "id": "3d4c3ad9-cddd-5a22-a3a8-d2886f309ec5",
+                      "name": {
+                        "ar": "حمص زيادة",
+                        "en": "Extra chickpeas"
+                      },
+                      "priceDelta": 500
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bc6974f2-ac0c-5044-9a39-d708a7c80414",
+              "name": {
+                "ar": "كشري سادة",
+                "en": "Plain Koshary"
+              },
+              "description": {
+                "ar": "من غير صلصة، والصلصة على جنب",
+                "en": "Sauce on the side"
+              },
+              "price": 4000,
+              "popular": false,
+              "image": "/sample/dishes/plain-koshary.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "48f45151-a0ef-5174-9fe8-f38867cbc447",
+          "name": {
+            "ar": "طواجن وحلو",
+            "en": "Casseroles & Desserts"
+          },
+          "items": [
+            {
+              "id": "9d5e685f-bd2c-5825-8210-9582d2cc2ed3",
+              "name": {
+                "ar": "طاجن مكرونة باللحمة",
+                "en": "Baked Pasta with Mince"
+              },
+              "description": {
+                "ar": "مكرونة في الفرن بصلصة طماطم ولحمة مفرومة",
+                "en": "Oven-baked pasta with tomato sauce and minced beef"
+              },
+              "price": 9500,
+              "popular": false,
+              "image": "/sample/dishes/baked-pasta-with-mince.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "eb504d8e-7f15-51ba-a286-3fb73f3e4aeb",
+              "name": {
+                "ar": "رز بلبن",
+                "en": "Rice Pudding"
+              },
+              "description": {
+                "ar": "معمول في البيت وفوقه مكسرات",
+                "en": "Homemade, topped with nuts"
+              },
+              "price": 3000,
+              "popular": false,
+              "image": "/sample/dishes/rice-pudding.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     },
@@ -495,6 +2048,96 @@
           "price": 10500,
           "image": "/sample/dishes/mozzarella-hawawshi.webp"
         }
+      ],
+      "id": "a1968341-8837-58f3-b241-d0a1f30e542d",
+      "tags": ["hawawshi"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "2b6963ca-1c24-5d7e-a152-e739f68dbb6d",
+          "name": {
+            "ar": "حواوشي",
+            "en": "Hawawshi"
+          },
+          "items": [
+            {
+              "id": "75bed0db-8289-5239-b872-131bddd9daca",
+              "name": {
+                "ar": "حواوشي بلدي",
+                "en": "Baladi Hawawshi"
+              },
+              "description": {
+                "ar": "عيش بلدي ولحمة متبلة",
+                "en": "Baladi bread stuffed with spiced beef"
+              },
+              "price": 8500,
+              "popular": true,
+              "image": "/sample/dishes/baladi-hawawshi.webp",
+              "optionGroups": [
+                {
+                  "id": "5a993738-cebe-5ce8-9404-201c11446d7b",
+                  "name": {
+                    "ar": "إضافات",
+                    "en": "Extras"
+                  },
+                  "min": 0,
+                  "max": 2,
+                  "options": [
+                    {
+                      "id": "98733388-bffc-5f33-8d32-7c8d30f8f621",
+                      "name": {
+                        "ar": "جبنة",
+                        "en": "Cheese"
+                      },
+                      "priceDelta": 1500
+                    },
+                    {
+                      "id": "f9bc3475-c1d5-5645-af36-9ff574f27fdd",
+                      "name": {
+                        "ar": "فلفل حار",
+                        "en": "Hot pepper"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "f8090345-3d40-567b-a14a-f9cea5d58256",
+              "name": {
+                "ar": "حواوشي سجق",
+                "en": "Sausage Hawawshi"
+              },
+              "description": {
+                "ar": "عيش بلدي محشي سجق إسكندراني ومحمص",
+                "en": "Baladi bread stuffed with Alexandrian sausage, baked crisp"
+              },
+              "price": 9000,
+              "popular": false,
+              "image": "/sample/dishes/sausage-hawawshi.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "8bc72718-9a25-5c14-ad30-154b3c3fa0d5",
+              "name": {
+                "ar": "حواوشي موتزاريلا",
+                "en": "Mozzarella Hawawshi"
+              },
+              "description": {
+                "ar": "حواوشي لحمة متبلة وموتزاريلا سايحة",
+                "en": "Spiced minced beef hawawshi with melted mozzarella"
+              },
+              "price": 10500,
+              "popular": true,
+              "image": "/sample/dishes/mozzarella-hawawshi.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -531,6 +2174,215 @@
           },
           "price": 19000,
           "image": "/sample/dishes/half-grilled-chicken.webp"
+        }
+      ],
+      "id": "9e7ae25d-2585-5118-96c4-05015e3cd6e1",
+      "tags": ["grills"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "e39daa0f-0a6c-5930-897c-9d759b263e7b",
+          "name": {
+            "ar": "مشويات",
+            "en": "Grills"
+          },
+          "items": [
+            {
+              "id": "5afa62ce-1e39-5b51-a8d1-223361eb94d3",
+              "name": {
+                "ar": "كفتة ربع كيلو",
+                "en": "Kofta 250g"
+              },
+              "description": {
+                "ar": "كفتة على الفحم مع طحينة وسلطة",
+                "en": "Charcoal kofta with tahini and salad"
+              },
+              "price": 21000,
+              "popular": true,
+              "image": "/sample/dishes/kofta-250g.webp",
+              "optionGroups": [
+                {
+                  "id": "6f2828e8-7f26-51b5-9751-0209f98f3489",
+                  "name": {
+                    "ar": "الطبق الجانبي",
+                    "en": "Side"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "f731c70d-76bc-5075-a4d0-ff074c1b5d82",
+                      "name": {
+                        "ar": "رز",
+                        "en": "Rice"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "1b3040e0-72c8-594b-8955-b7636fca3881",
+                      "name": {
+                        "ar": "بطاطس",
+                        "en": "Fries"
+                      },
+                      "priceDelta": 1000
+                    },
+                    {
+                      "id": "fc0cb781-0c1a-5a3e-be96-a685eb7b5d97",
+                      "name": {
+                        "ar": "عيش",
+                        "en": "Bread"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "eda9abef-997c-5f08-a951-4104ae98be03",
+              "name": {
+                "ar": "ريش ضاني",
+                "en": "Lamb Chops"
+              },
+              "description": {
+                "ar": "ريش متبلة على الفحم",
+                "en": "Marinated charcoal lamb chops"
+              },
+              "price": 38000,
+              "popular": false,
+              "image": "/sample/dishes/lamb-chops.webp",
+              "optionGroups": [
+                {
+                  "id": "da9319d2-d76d-5921-af1b-f7035dc79934",
+                  "name": {
+                    "ar": "الطبق الجانبي",
+                    "en": "Side"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "3b6cc6cb-e462-5c76-bd32-862164b32dcf",
+                      "name": {
+                        "ar": "رز",
+                        "en": "Rice"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "d492f938-b211-5001-b2f5-673f412f6f70",
+                      "name": {
+                        "ar": "بطاطس",
+                        "en": "Fries"
+                      },
+                      "priceDelta": 1000
+                    },
+                    {
+                      "id": "3fb3433b-c8da-5f4b-b381-fa0b18659fd7",
+                      "name": {
+                        "ar": "عيش",
+                        "en": "Bread"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "5aa4df92-9f44-50de-8137-1c2a29016810",
+              "name": {
+                "ar": "نص فرخة مشوية",
+                "en": "Half Grilled Chicken"
+              },
+              "description": {
+                "ar": "متبلة بالليمون والتوابل",
+                "en": "Lemon and spice marinade"
+              },
+              "price": 19000,
+              "popular": true,
+              "image": "/sample/dishes/half-grilled-chicken.webp",
+              "optionGroups": [
+                {
+                  "id": "397e46f6-afb2-58cd-a5a1-5b639f36056d",
+                  "name": {
+                    "ar": "الطبق الجانبي",
+                    "en": "Side"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "5b4ab77c-2aff-54b6-940d-32874d660e14",
+                      "name": {
+                        "ar": "رز",
+                        "en": "Rice"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "150689b0-11f8-5862-8ce2-e947d1a065cc",
+                      "name": {
+                        "ar": "بطاطس",
+                        "en": "Fries"
+                      },
+                      "priceDelta": 1000
+                    },
+                    {
+                      "id": "739921a8-03aa-5596-863f-4fa11e459f13",
+                      "name": {
+                        "ar": "عيش",
+                        "en": "Bread"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "8f6c8927-9c8e-5c78-89df-499094626c44",
+          "name": {
+            "ar": "مقبلات",
+            "en": "Sides"
+          },
+          "items": [
+            {
+              "id": "dc66388b-ee5c-533c-8afb-6b93d22888a7",
+              "name": {
+                "ar": "طحينة",
+                "en": "Tahini"
+              },
+              "description": {
+                "ar": "طحينة بالليمون والكمون، تتغمس بالعيش",
+                "en": "Tahini with lemon and cumin, for dipping"
+              },
+              "price": 2000,
+              "popular": false,
+              "image": "/sample/dishes/tahini.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "063d09d4-3742-5634-a183-4da7b104ce8d",
+              "name": {
+                "ar": "بابا غنوج",
+                "en": "Baba Ghanoush"
+              },
+              "description": {
+                "ar": "باذنجان مشوي على الفحم بالطحينة وزيت الزيتون",
+                "en": "Charcoal-roasted eggplant with tahini and olive oil"
+              },
+              "price": 3000,
+              "popular": false,
+              "image": "/sample/dishes/baba-ghanoush.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     },
@@ -569,6 +2421,107 @@
           "price": 29000,
           "image": "/sample/dishes/fried-shrimp-250g.webp"
         }
+      ],
+      "id": "8bf6cfbf-c131-5320-8041-67f2987415be",
+      "tags": ["seafood"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "6fbba757-7f25-57a2-8418-f5ea0a08b3df",
+          "name": {
+            "ar": "أسماك",
+            "en": "Fish"
+          },
+          "items": [
+            {
+              "id": "3b8f17db-40e0-571c-8990-83f0d3859200",
+              "name": {
+                "ar": "بلطي مشوي",
+                "en": "Grilled Tilapia"
+              },
+              "description": {
+                "ar": "سمكة متوسطة مع رز صيادية",
+                "en": "Medium fish with sayadeya rice"
+              },
+              "price": 16000,
+              "popular": true,
+              "image": "/sample/dishes/grilled-tilapia.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "610b7ba3-386d-5f29-afc4-4f7518d25450",
+              "name": {
+                "ar": "جمبري مقلي ربع كيلو",
+                "en": "Fried Shrimp 250g"
+              },
+              "description": {
+                "ar": "ربع كيلو جمبري مقلي مقرمش بالليمون",
+                "en": "250g crispy fried shrimp with lemon"
+              },
+              "price": 29000,
+              "popular": true,
+              "image": "/sample/dishes/fried-shrimp-250g.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "c80fc1e8-2680-5105-9c8b-932f6da8be38",
+              "name": {
+                "ar": "شوربة سي فود",
+                "en": "Seafood Soup"
+              },
+              "description": {
+                "ar": "شوربة جمبري وكاليماري",
+                "en": "Shrimp and calamari soup"
+              },
+              "price": 12000,
+              "popular": false,
+              "image": "/sample/dishes/seafood-soup.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "4bcf4010-9361-5909-afca-5559bea06eaa",
+          "name": {
+            "ar": "جانبي",
+            "en": "Sides"
+          },
+          "items": [
+            {
+              "id": "e7c11044-f0f9-5ae9-bb8f-beffc33c924b",
+              "name": {
+                "ar": "رز صيادية",
+                "en": "Sayadeya Rice"
+              },
+              "description": {
+                "ar": "رز صيادية بالبصل المكرمل",
+                "en": "Sayadeya rice with caramelized onions"
+              },
+              "price": 3500,
+              "popular": false,
+              "image": "/sample/dishes/sayadeya-rice.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "78de99d2-232b-5ad1-a971-dd1dff32415c",
+              "name": {
+                "ar": "سلطة طحينة",
+                "en": "Tahini Salad"
+              },
+              "description": {
+                "ar": "سلطة طحينة بالطماطم والخيار",
+                "en": "Tahini salad with tomato and cucumber"
+              },
+              "price": 2000,
+              "popular": false,
+              "image": "/sample/dishes/tahini-salad.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -605,6 +2558,148 @@
           },
           "price": 11000,
           "image": "/sample/dishes/meshaltet-with-honey.webp"
+        }
+      ],
+      "id": "5705e7de-8bc0-5b80-b68f-bd4f2413789b",
+      "tags": ["feteer"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "dbc373dc-6fab-5565-a4cb-adcef9562390",
+          "name": {
+            "ar": "فطير حادق",
+            "en": "Savory Feteer"
+          },
+          "items": [
+            {
+              "id": "83ce3eb1-f5a3-565f-b101-72f265096365",
+              "name": {
+                "ar": "فطير مشكل جبن",
+                "en": "Mixed Cheese Feteer"
+              },
+              "description": {
+                "ar": "رومي وموتزاريلا وفيتا",
+                "en": "Roumy, mozzarella and feta"
+              },
+              "price": 12000,
+              "popular": true,
+              "image": "/sample/dishes/mixed-cheese-feteer.webp",
+              "optionGroups": [
+                {
+                  "id": "da90159f-1b98-5c69-a136-ae030dabb07c",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "66cff2bd-fd75-54f3-8a30-eb379771b1b0",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "0c1356e7-7aee-5e53-8a97-bb2eb6146269",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 4000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "42250e5b-fc58-5874-adb8-1d81956f8085",
+              "name": {
+                "ar": "فطير سجق",
+                "en": "Sausage Feteer"
+              },
+              "description": {
+                "ar": "سجق إسكندراني وفلفل ألوان",
+                "en": "Alexandrian sausage and peppers"
+              },
+              "price": 13500,
+              "popular": false,
+              "image": "/sample/dishes/sausage-feteer.webp",
+              "optionGroups": [
+                {
+                  "id": "dbd83e06-f531-56bb-895c-a307e17f34ea",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "fbbe017e-b9d6-5de9-b55c-b115c39343f9",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "6be0d032-a2f8-53e0-9b80-7d081c9cf629",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 4000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "609fd56d-6a49-5e43-afbb-953383d0a42e",
+          "name": {
+            "ar": "فطير حلو",
+            "en": "Sweet Feteer"
+          },
+          "items": [
+            {
+              "id": "a7b10c37-621b-5331-a33f-80faaf43ae18",
+              "name": {
+                "ar": "فطير مشلتت بالعسل",
+                "en": "Meshaltet with Honey"
+              },
+              "description": {
+                "ar": "مشلتت سخن وعسل نحل وقشطة",
+                "en": "Flaky feteer with honey and clotted cream"
+              },
+              "price": 11000,
+              "popular": true,
+              "image": "/sample/dishes/meshaltet-with-honey.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "99a82c8e-f27e-5b68-9269-40c37b0866f2",
+              "name": {
+                "ar": "فطير نوتيلا",
+                "en": "Nutella Feteer"
+              },
+              "description": {
+                "ar": "نوتيلا وموز",
+                "en": "Nutella and banana"
+              },
+              "price": 12500,
+              "popular": false,
+              "image": "/sample/dishes/nutella-feteer.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     },
@@ -643,6 +2738,176 @@
           "price": 19000,
           "image": "/sample/dishes/pepperoni.webp"
         }
+      ],
+      "id": "a11237ae-69da-5f90-a2e7-12b283e0cde8",
+      "tags": ["pizza"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "56c58a81-13c0-5915-ae7f-76082bce53d6",
+          "name": {
+            "ar": "بيتزا",
+            "en": "Pizza"
+          },
+          "items": [
+            {
+              "id": "c59cbc40-3a8d-56b1-a9ef-c0764f5a73c5",
+              "name": {
+                "ar": "بيتزا مارجريتا",
+                "en": "Margherita"
+              },
+              "description": {
+                "ar": "صلصة طماطم وموتزاريلا وريحان",
+                "en": "Tomato, mozzarella, basil"
+              },
+              "price": 15000,
+              "popular": true,
+              "image": "/sample/dishes/margherita.webp",
+              "optionGroups": [
+                {
+                  "id": "7ca76517-50df-5b6f-8a5a-b3516437522f",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "8172bfec-6e46-5a04-adf4-d7097325287b",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "cb587e2f-12b3-5059-a690-7543bae8d77b",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 6000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a5374b57-d2ee-5720-893f-bf5a307473ff",
+              "name": {
+                "ar": "بيتزا بيبروني",
+                "en": "Pepperoni"
+              },
+              "description": {
+                "ar": "صوص طماطم وموتزاريلا وبيبروني بقري",
+                "en": "Tomato sauce, mozzarella and beef pepperoni"
+              },
+              "price": 19000,
+              "popular": true,
+              "image": "/sample/dishes/pepperoni.webp",
+              "optionGroups": [
+                {
+                  "id": "47eb2a7d-d9b4-525e-ba44-0b0d0b10bb54",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "ecc4eae8-0802-5213-a706-9b9e6cf9a049",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "325e0e3a-8340-5c8e-82ca-71a76dc8130c",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 6000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "fc241c1f-3ea9-5676-987a-44179f6421ff",
+              "name": {
+                "ar": "بيتزا خضار",
+                "en": "Veggie"
+              },
+              "description": {
+                "ar": "فلفل ومشروم وزيتون وبصل",
+                "en": "Peppers, mushroom, olives, onion"
+              },
+              "price": 16500,
+              "popular": false,
+              "image": "/sample/dishes/veggie.webp",
+              "optionGroups": [
+                {
+                  "id": "a73a9a7b-c423-5632-a102-ef0bca1ddd61",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "c9a7975c-6733-5af9-9ad7-4f6cde666f60",
+                      "name": {
+                        "ar": "وسط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "1908c659-5a9b-5282-b162-28bd7edb116c",
+                      "name": {
+                        "ar": "كبير",
+                        "en": "Large"
+                      },
+                      "priceDelta": 6000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "301aa2d6-6945-59a0-90ad-21fb7a35e9c5",
+          "name": {
+            "ar": "باستا",
+            "en": "Pasta"
+          },
+          "items": [
+            {
+              "id": "32e501ec-ead2-56e4-9893-30e7fa3a9fa3",
+              "name": {
+                "ar": "فوتشيني ألفريدو",
+                "en": "Fettuccine Alfredo"
+              },
+              "description": {
+                "ar": "فوتشيني بصوص الكريمة والبارميزان",
+                "en": "Fettuccine in a cream and parmesan sauce"
+              },
+              "price": 16000,
+              "popular": false,
+              "image": "/sample/dishes/fettuccine-alfredo.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -679,6 +2944,107 @@
           },
           "price": 9000,
           "image": "/sample/dishes/mango-konafa.webp"
+        }
+      ],
+      "id": "4f4993b3-ebb1-5225-b270-32394fb5a04e",
+      "tags": ["desserts"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "8b74c1e6-bbda-55d3-9753-774fe2992f45",
+          "name": {
+            "ar": "حلويات شرقي",
+            "en": "Oriental Sweets"
+          },
+          "items": [
+            {
+              "id": "e6cdcb58-9e41-510b-9c55-42710ba8dd7f",
+              "name": {
+                "ar": "أم علي",
+                "en": "Om Ali"
+              },
+              "description": {
+                "ar": "بالقشطة والمكسرات، سخنة",
+                "en": "Hot, with cream and nuts"
+              },
+              "price": 7000,
+              "popular": true,
+              "image": "/sample/dishes/om-ali.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "8e261166-366f-5195-b4ce-052d564f9e41",
+              "name": {
+                "ar": "بسبوسة بالقشطة",
+                "en": "Basbousa with Cream"
+              },
+              "description": {
+                "ar": "بسبوسة بالقشطة واللوز",
+                "en": "Basbousa with clotted cream and almonds"
+              },
+              "price": 5500,
+              "popular": false,
+              "image": "/sample/dishes/basbousa-with-cream.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "57b22caf-20d5-50ac-8945-2e4ab1c5b7cf",
+              "name": {
+                "ar": "كنافة بالمانجا",
+                "en": "Mango Konafa"
+              },
+              "description": {
+                "ar": "كنافة بالقشطة وفوقها مانجا فريش",
+                "en": "Konafa with cream, topped with fresh mango"
+              },
+              "price": 9000,
+              "popular": true,
+              "image": "/sample/dishes/mango-konafa.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "1cc1c4c0-df2b-5039-8be9-e4770b0db16f",
+          "name": {
+            "ar": "بارد",
+            "en": "Cold"
+          },
+          "items": [
+            {
+              "id": "e59991b6-593f-5deb-b356-4f330d1709b0",
+              "name": {
+                "ar": "أرز باللبن",
+                "en": "Rice Pudding"
+              },
+              "description": {
+                "ar": "أرز باللبن بارد وفوقه مكسرات",
+                "en": "Chilled rice pudding topped with nuts"
+              },
+              "price": 3500,
+              "popular": false,
+              "image": "/sample/dishes/rice-pudding.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "fc79aa08-3022-5415-8bcb-119e97a681a5",
+              "name": {
+                "ar": "مهلبية",
+                "en": "Muhallabia"
+              },
+              "description": {
+                "ar": "مهلبية بماء الورد والفستق",
+                "en": "Milk pudding with rose water and pistachio"
+              },
+              "price": 3500,
+              "popular": false,
+              "image": "/sample/dishes/muhallabia.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     },
@@ -717,6 +3083,195 @@
           "price": 8500,
           "image": "/sample/dishes/koshary-with-liver.webp"
         }
+      ],
+      "id": "8539455d-2180-51fc-8cf9-e30f7adbd49c",
+      "tags": ["koshary"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "78187d5a-99f1-59f3-961b-41f6c1236b8f",
+          "name": {
+            "ar": "الأكثر طلبًا",
+            "en": "Popular"
+          },
+          "items": [
+            {
+              "id": "575110c6-f3c7-5ed5-bb1e-82603e68941b",
+              "name": {
+                "ar": "كشري جامبو",
+                "en": "Jumbo Koshary"
+              },
+              "description": {
+                "ar": "رز وعدس ومكرونة، صلصة وشطة ودقة، وبصل مقرمش",
+                "en": "Rice, lentils and pasta with tomato sauce, chili, garlic vinegar and crispy onions"
+              },
+              "price": 6500,
+              "popular": true,
+              "image": "/sample/dishes/jumbo-koshary.webp",
+              "optionGroups": [
+                {
+                  "id": "d340d845-da17-5ccd-b66c-fa184ea9aa06",
+                  "name": {
+                    "ar": "الحجم",
+                    "en": "Size"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "ee6e74f0-450d-5a79-bee9-e44c5da7bae9",
+                      "name": {
+                        "ar": "جامبو",
+                        "en": "Jumbo"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "f32547f2-940c-5b45-aaab-11f0e1b0222e",
+                      "name": {
+                        "ar": "سوبر جامبو",
+                        "en": "Super Jumbo"
+                      },
+                      "priceDelta": 2000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "69ccf25f-c83d-5328-b805-efe973a00b25",
+              "name": {
+                "ar": "كشري بالكبدة",
+                "en": "Koshary with Liver"
+              },
+              "description": {
+                "ar": "كشري وسط وفوقه كبدة إسكندراني",
+                "en": "Medium koshary topped with Alexandrian liver"
+              },
+              "price": 8500,
+              "popular": true,
+              "image": "/sample/dishes/koshary-with-liver.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "be31fba7-5d75-5956-9886-5b929ff80e85",
+          "name": {
+            "ar": "كشري",
+            "en": "Koshary"
+          },
+          "items": [
+            {
+              "id": "3907ede3-605f-54d9-9e25-9fabfff322fc",
+              "name": {
+                "ar": "كشري وسط",
+                "en": "Medium Koshary"
+              },
+              "description": {
+                "ar": "الطبق الأصلي بالحجم اللي يكفي واحد",
+                "en": "The classic, sized for one"
+              },
+              "price": 4500,
+              "popular": false,
+              "image": "/sample/dishes/medium-koshary.webp",
+              "optionGroups": [
+                {
+                  "id": "1b05a711-d155-5e94-89e3-64e3fb027260",
+                  "name": {
+                    "ar": "إضافات",
+                    "en": "Extras"
+                  },
+                  "min": 0,
+                  "max": 3,
+                  "options": [
+                    {
+                      "id": "3d122af8-dda0-5b1c-aa24-597da6866659",
+                      "name": {
+                        "ar": "بصل زيادة",
+                        "en": "Extra onions"
+                      },
+                      "priceDelta": 500
+                    },
+                    {
+                      "id": "4dba195b-f3dd-50f6-878b-558badbaf6e9",
+                      "name": {
+                        "ar": "صلصة زيادة",
+                        "en": "Extra sauce"
+                      },
+                      "priceDelta": 500
+                    },
+                    {
+                      "id": "fe17606b-616b-5ede-a739-e8805a010f34",
+                      "name": {
+                        "ar": "حمص زيادة",
+                        "en": "Extra chickpeas"
+                      },
+                      "priceDelta": 500
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "b9893caa-748d-5160-beb6-84f57b6d0d80",
+              "name": {
+                "ar": "كشري سادة",
+                "en": "Plain Koshary"
+              },
+              "description": {
+                "ar": "من غير صلصة، والصلصة على جنب",
+                "en": "Sauce on the side"
+              },
+              "price": 4000,
+              "popular": false,
+              "image": "/sample/dishes/plain-koshary.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "d9c60e64-9d57-5b12-a381-aee06cdac2c8",
+          "name": {
+            "ar": "طواجن وحلو",
+            "en": "Casseroles & Desserts"
+          },
+          "items": [
+            {
+              "id": "490cc3a6-ae8a-578e-99f8-f06bff5e4477",
+              "name": {
+                "ar": "طاجن مكرونة باللحمة",
+                "en": "Baked Pasta with Mince"
+              },
+              "description": {
+                "ar": "مكرونة في الفرن بصلصة طماطم ولحمة مفرومة",
+                "en": "Oven-baked pasta with tomato sauce and minced beef"
+              },
+              "price": 9500,
+              "popular": false,
+              "image": "/sample/dishes/baked-pasta-with-mince.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "f777d049-3e97-59c1-8baa-a5a820bbe01f",
+              "name": {
+                "ar": "رز بلبن",
+                "en": "Rice Pudding"
+              },
+              "description": {
+                "ar": "معمول في البيت وفوقه مكسرات",
+                "en": "Homemade, topped with nuts"
+              },
+              "price": 3000,
+              "popular": false,
+              "image": "/sample/dishes/rice-pudding.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -753,6 +3308,107 @@
           },
           "price": 2500,
           "image": "/sample/dishes/stuffed-falafel.webp"
+        }
+      ],
+      "id": "abe985f7-6938-5313-bd5a-e15fa927a630",
+      "tags": ["foul", "breakfast"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "f0922d6e-db86-588b-a214-6f46eb5a3e21",
+          "name": {
+            "ar": "فول",
+            "en": "Foul"
+          },
+          "items": [
+            {
+              "id": "5bfad240-c872-5153-85f7-a2f823485d7e",
+              "name": {
+                "ar": "فول بالزيت الحار",
+                "en": "Foul with Hot Oil"
+              },
+              "description": {
+                "ar": "فول مدمس بالزيت الحار والكمون، ومعاه عيش بلدي",
+                "en": "Fava beans with spicy oil"
+              },
+              "price": 2500,
+              "popular": true,
+              "image": "/sample/dishes/foul-with-hot-oil.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "f36ed4fd-f70a-530a-98c2-141d92dbd3a3",
+              "name": {
+                "ar": "فول إسكندراني",
+                "en": "Alexandrian Foul"
+              },
+              "description": {
+                "ar": "بالطماطم والفلفل والبصل",
+                "en": "With tomato, pepper and onion"
+              },
+              "price": 3000,
+              "popular": false,
+              "image": "/sample/dishes/alexandrian-foul.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "bc0acc53-b085-5438-b637-20597cca9af9",
+          "name": {
+            "ar": "فلافل وسندوتشات",
+            "en": "Falafel & Sandwiches"
+          },
+          "items": [
+            {
+              "id": "9efcb4c6-b08b-58d0-bae5-6759b629d72d",
+              "name": {
+                "ar": "طعمية محشية",
+                "en": "Stuffed Falafel"
+              },
+              "description": {
+                "ar": "٥ حبات",
+                "en": "5 pieces"
+              },
+              "price": 2500,
+              "popular": true,
+              "image": "/sample/dishes/stuffed-falafel.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "cfc55f91-5010-5181-9901-c21f23ecc45c",
+              "name": {
+                "ar": "سندوتش بطاطس",
+                "en": "Fries Sandwich"
+              },
+              "description": {
+                "ar": "عيش بلدي محشي بطاطس مقرمشة وطحينة",
+                "en": "Baladi bread stuffed with crispy fries and tahini"
+              },
+              "price": 2000,
+              "popular": false,
+              "image": "/sample/dishes/fries-sandwich.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "db45d5d2-3537-5165-9272-16e96c9b677c",
+              "name": {
+                "ar": "سندوتش بيض بسطرمة",
+                "en": "Egg & Pastrami Sandwich"
+              },
+              "description": {
+                "ar": "بيض أومليت وبسطرمة في عيش فينو",
+                "en": "Omelette and pastrami in fino bread"
+              },
+              "price": 4500,
+              "popular": false,
+              "image": "/sample/dishes/egg-pastrami-sandwich.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     },
@@ -791,6 +3447,148 @@
           "price": 15000,
           "image": "/sample/dishes/shawarma-fatta.webp"
         }
+      ],
+      "id": "eb446bcf-5e18-5922-aaff-992c2a94dc14",
+      "tags": ["shawarma"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "b2a2dfd2-16c9-5e99-9514-bd893187ee16",
+          "name": {
+            "ar": "شاورما",
+            "en": "Shawarma"
+          },
+          "items": [
+            {
+              "id": "75bf5779-6ce8-5a0f-8b9f-aa3a14c1bee5",
+              "name": {
+                "ar": "سندوتش شاورما فراخ",
+                "en": "Chicken Shawarma Sandwich"
+              },
+              "description": {
+                "ar": "بالتومية والمخلل",
+                "en": "With garlic sauce and pickles"
+              },
+              "price": 7500,
+              "popular": true,
+              "image": "/sample/dishes/chicken-shawarma-sandwich.webp",
+              "optionGroups": [
+                {
+                  "id": "b86520c1-9b37-5a60-9d1c-d612ac21184a",
+                  "name": {
+                    "ar": "نوع العيش",
+                    "en": "Bread"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "b21d8769-0dec-5410-bdb9-0163b0974b74",
+                      "name": {
+                        "ar": "صاج",
+                        "en": "Saj"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "9e883fdc-bc7f-5ea3-a040-0d87bba9386f",
+                      "name": {
+                        "ar": "فينو",
+                        "en": "Fino"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "9ef4511c-5d53-59ba-b6b1-334b0f3af168",
+              "name": {
+                "ar": "سندوتش شاورما لحمة",
+                "en": "Beef Shawarma Sandwich"
+              },
+              "description": {
+                "ar": "شاورما لحمة بالطحينة والبصل والبقدونس",
+                "en": "Beef shawarma with tahini, onion and parsley"
+              },
+              "price": 9500,
+              "popular": false,
+              "image": "/sample/dishes/beef-shawarma-sandwich.webp",
+              "optionGroups": [
+                {
+                  "id": "d989c4d9-eb4a-52a0-8a80-e4546b0566b7",
+                  "name": {
+                    "ar": "نوع العيش",
+                    "en": "Bread"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "c5311d7f-ca6a-510b-92ae-c06411fae162",
+                      "name": {
+                        "ar": "صاج",
+                        "en": "Saj"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "7cc705b8-f3dc-51fc-a752-0ca72288337d",
+                      "name": {
+                        "ar": "فينو",
+                        "en": "Fino"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "0be2c815-bc52-571b-80bc-1a56af1a3309",
+              "name": {
+                "ar": "فتة شاورما",
+                "en": "Shawarma Fatta"
+              },
+              "description": {
+                "ar": "رز وعيش محمص وشاورما فراخ وتومية",
+                "en": "Rice, toasted bread, chicken shawarma and garlic sauce"
+              },
+              "price": 15000,
+              "popular": true,
+              "image": "/sample/dishes/shawarma-fatta.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "0280118b-13b6-5dfa-9b4b-87ed1320545a",
+          "name": {
+            "ar": "جانبي",
+            "en": "Sides"
+          },
+          "items": [
+            {
+              "id": "7e1c9a12-c314-5290-b8c6-c1f059ccb655",
+              "name": {
+                "ar": "بطاطس بالجبنة",
+                "en": "Cheese Fries"
+              },
+              "description": {
+                "ar": "بطاطس مقلية بصوص الجبنة",
+                "en": "Fries with cheese sauce"
+              },
+              "price": 5000,
+              "popular": false,
+              "image": "/sample/dishes/cheese-fries.webp",
+              "optionGroups": []
+            }
+          ]
+        }
       ]
     },
     {
@@ -827,6 +3625,143 @@
           },
           "price": 7500,
           "image": "/sample/dishes/latte.webp"
+        }
+      ],
+      "id": "1503188d-aed5-572b-99c7-00ebc6265683",
+      "tags": ["coffee"],
+      "hours": {
+        "opens": "11:00",
+        "closes": "02:00"
+      },
+      "menu": [
+        {
+          "id": "a31f1e75-c48b-51a5-aa9a-dc0418e907ab",
+          "name": {
+            "ar": "قهوة",
+            "en": "Coffee"
+          },
+          "items": [
+            {
+              "id": "d995a732-8a61-5299-892e-056f7eb44d35",
+              "name": {
+                "ar": "قهوة تركي",
+                "en": "Turkish Coffee"
+              },
+              "description": {
+                "ar": "قهوة محوجة بالوش، اختار السكر",
+                "en": "Turkish coffee with foam, sugar your way"
+              },
+              "price": 3500,
+              "popular": true,
+              "image": "/sample/dishes/turkish-coffee.webp",
+              "optionGroups": [
+                {
+                  "id": "eb40fe0c-364f-5749-b876-83751cca5d0b",
+                  "name": {
+                    "ar": "السكر",
+                    "en": "Sugar"
+                  },
+                  "min": 1,
+                  "max": 1,
+                  "options": [
+                    {
+                      "id": "88a6362c-f051-55e3-acfa-de17c8214ce0",
+                      "name": {
+                        "ar": "سادة",
+                        "en": "No sugar"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "3bc3e6ba-eec1-5920-a9ff-0e5020181f96",
+                      "name": {
+                        "ar": "مظبوط",
+                        "en": "Medium"
+                      },
+                      "priceDelta": 0
+                    },
+                    {
+                      "id": "610a8176-2ad3-5bb4-829e-b962699210b5",
+                      "name": {
+                        "ar": "زيادة",
+                        "en": "Sweet"
+                      },
+                      "priceDelta": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "40715ca7-788f-5ca4-bb24-835750c081ca",
+              "name": {
+                "ar": "لاتيه",
+                "en": "Latte"
+              },
+              "description": {
+                "ar": "إسبريسو ولبن مبخر",
+                "en": "Espresso with steamed milk"
+              },
+              "price": 7500,
+              "popular": true,
+              "image": "/sample/dishes/latte.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "101daf2f-bb5a-5b90-8f39-c19c487b6009",
+              "name": {
+                "ar": "سبانش لاتيه مثلج",
+                "en": "Iced Spanish Latte"
+              },
+              "description": {
+                "ar": "إسبريسو ولبن مكثف محلى على تلج",
+                "en": "Espresso and sweetened condensed milk over ice"
+              },
+              "price": 9500,
+              "popular": false,
+              "image": "/sample/dishes/iced-spanish-latte.webp",
+              "optionGroups": []
+            }
+          ]
+        },
+        {
+          "id": "98c22443-5d6e-5000-a1e1-4f142eb70434",
+          "name": {
+            "ar": "حاجة حلوة",
+            "en": "Something Sweet"
+          },
+          "items": [
+            {
+              "id": "4c3649d5-5245-5da4-a5cc-f08bbc49cbae",
+              "name": {
+                "ar": "كرواسون",
+                "en": "Croissant"
+              },
+              "description": {
+                "ar": "كرواسون بالزبدة طازة من الفرن",
+                "en": "Fresh butter croissant"
+              },
+              "price": 5500,
+              "popular": false,
+              "image": "/sample/dishes/croissant.webp",
+              "optionGroups": []
+            },
+            {
+              "id": "cf047efa-4cd1-50c5-a0d2-d54bb22081cd",
+              "name": {
+                "ar": "براونيز",
+                "en": "Brownie"
+              },
+              "description": {
+                "ar": "براونيز شوكولاتة طرية",
+                "en": "Fudgy chocolate brownie"
+              },
+              "price": 6000,
+              "popular": false,
+              "image": "/sample/dishes/brownie.webp",
+              "optionGroups": []
+            }
+          ]
         }
       ]
     }

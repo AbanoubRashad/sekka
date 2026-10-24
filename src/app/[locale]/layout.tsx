@@ -18,6 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
     title: { default: `${dict.brand.name} · ${dict.brand.tagline}`, template: `%s · ${dict.brand.name}` },
     description: dict.home.subtitle,
   };

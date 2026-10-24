@@ -13,6 +13,7 @@ export type CatalogRestaurant = {
   cuisine: string;
   name: string;
   meta: string;
+  href: string;
   cover: string;
   rating: string;
   details: string;
@@ -77,7 +78,7 @@ export function HomeCatalog({ cuisines, restaurants, locale, labels }: HomeCatal
           </p>
         </div>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {shown.map((r) => (
+          {shown.map((r, i) => (
             <li key={r.slug}>
               <RestaurantCard
                 name={r.name}
@@ -85,6 +86,8 @@ export function HomeCatalog({ cuisines, restaurants, locale, labels }: HomeCatal
                 coverPath={r.cover}
                 rating={r.rating}
                 details={r.details}
+                eager={i < 4}
+                href={r.href}
                 className="h-full transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               />
             </li>

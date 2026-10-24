@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { LetterTile } from "@/components/ui/card";
@@ -11,6 +12,10 @@ type RestaurantCardProps = {
   badge?: string;
   rating?: string;
   details?: string;
+  /** Load the cover right away (for cards above the fold). */
+  eager?: boolean;
+  /** Makes the whole card a link to the restaurant page. */
+  href?: string;
   className?: string;
 };
 
@@ -22,12 +27,16 @@ export function RestaurantCard({
   badge,
   rating,
   details,
+  eager = false,
+  href,
   className,
 }: RestaurantCardProps) {
   return (
     <article
       className={cn(
-        "flex flex-col overflow-hidden rounded-card border-2 border-line bg-card text-violet",
+        "relative flex flex-col overflow-hidden rounded-card border-2 border-line bg-card text-violet",
+        "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-violet",
+        href && "transition-colors hover:border-mint",
         className,
       )}
     >
@@ -37,6 +46,7 @@ export function RestaurantCard({
             src={coverPath}
             alt=""
             fill
+            loading={eager ? "eager" : "lazy"}
             sizes="(min-width: 1280px) 290px, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />
@@ -58,7 +68,15 @@ export function RestaurantCard({
         ) : null}
       </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="text-lg font-bold">{name}</h3>
+        <h3 className="text-lg font-bold">
+          {href ? (
+            <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none">
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
+        </h3>
         <p className="text-sm text-muted">{meta}</p>
         {details ? <p className="mt-auto pt-2 text-sm font-semibold">{details}</p> : null}
       </div>

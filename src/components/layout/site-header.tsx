@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { Button } from "@/components/ui/button";
+import { HeaderCartLink } from "@/components/cart/header-cart-link";
 
 export async function SiteHeader() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -18,6 +19,7 @@ export async function SiteHeader() {
           <a href="#partners">{dict.nav.joinRestaurant}</a>
         </nav>
         <div className="ms-auto flex items-center gap-2">
+          <HeaderCartLink locale={locale} label={dict.cart.open} />
           <Button
             asChild
             variant="ghost"

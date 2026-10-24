@@ -16,6 +16,7 @@ export default async function HomePage() {
     cuisine: r.cuisine,
     name: r.name[locale],
     meta: `${cuisineName[r.cuisine]} · ${r.zone[locale]}`,
+    href: `/${locale}/r/${r.slug}`,
     cover: r.cover,
     rating: num(r.rating.toFixed(1)).replace(".", locale === "ar" ? "٫" : "."),
     details: dict.home.details

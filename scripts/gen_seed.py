@@ -59,90 +59,90 @@ M = {  # cuisine -> list of (cat_ar, cat_en, [(ar, en, desc_ar, desc_en, price, 
             ("نص فرخة مشوية", "Half Grilled Chicken", "متبلة بالليمون والتوابل", "Lemon and spice marinade", 190, True, "grill_side"),
         ]),
         ("مقبلات", "Sides", [
-            ("طحينة", "Tahini", None, None, 20, False, None),
-            ("بابا غنوج", "Baba Ghanoush", None, None, 30, False, None),
+            ("طحينة", "Tahini", "طحينة بالليمون والكمون، تتغمس بالعيش", "Tahini with lemon and cumin, for dipping", 20, False, None),
+            ("بابا غنوج", "Baba Ghanoush", "باذنجان مشوي على الفحم بالطحينة وزيت الزيتون", "Charcoal-roasted eggplant with tahini and olive oil", 30, False, None),
         ]),
     ],
     "foul": [
         ("فول", "Foul", [
-            ("فول بالزيت الحار", "Foul with Hot Oil", None, "Fava beans with spicy oil", 25, True, None),
+            ("فول بالزيت الحار", "Foul with Hot Oil", "فول مدمس بالزيت الحار والكمون، ومعاه عيش بلدي", "Fava beans with spicy oil", 25, True, None),
             ("فول إسكندراني", "Alexandrian Foul", "بالطماطم والفلفل والبصل", "With tomato, pepper and onion", 30, False, None),
         ]),
         ("فلافل وسندوتشات", "Falafel & Sandwiches", [
             ("طعمية محشية", "Stuffed Falafel", "٥ حبات", "5 pieces", 25, True, None),
-            ("سندوتش بطاطس", "Fries Sandwich", None, None, 20, False, None),
-            ("سندوتش بيض بسطرمة", "Egg & Pastrami Sandwich", None, None, 45, False, None),
+            ("سندوتش بطاطس", "Fries Sandwich", "عيش بلدي محشي بطاطس مقرمشة وطحينة", "Baladi bread stuffed with crispy fries and tahini", 20, False, None),
+            ("سندوتش بيض بسطرمة", "Egg & Pastrami Sandwich", "بيض أومليت وبسطرمة في عيش فينو", "Omelette and pastrami in fino bread", 45, False, None),
         ]),
     ],
     "pizza": [
         ("بيتزا", "Pizza", [
             ("بيتزا مارجريتا", "Margherita", "صلصة طماطم وموتزاريلا وريحان", "Tomato, mozzarella, basil", 150, True, "pizza_size"),
-            ("بيتزا بيبروني", "Pepperoni", None, None, 190, True, "pizza_size"),
+            ("بيتزا بيبروني", "Pepperoni", "صوص طماطم وموتزاريلا وبيبروني بقري", "Tomato sauce, mozzarella and beef pepperoni", 190, True, "pizza_size"),
             ("بيتزا خضار", "Veggie", "فلفل ومشروم وزيتون وبصل", "Peppers, mushroom, olives, onion", 165, False, "pizza_size"),
         ]),
         ("باستا", "Pasta", [
-            ("فوتشيني ألفريدو", "Fettuccine Alfredo", None, None, 160, False, None),
+            ("فوتشيني ألفريدو", "Fettuccine Alfredo", "فوتشيني بصوص الكريمة والبارميزان", "Fettuccine in a cream and parmesan sauce", 160, False, None),
         ]),
     ],
     "burgers": [
         ("برجر", "Burgers", [
             ("كلاسيك برجر", "Classic Burger", "١٥٠ جم، شيدر وصوص خاص", "150g, cheddar, house sauce", 175, True, "burger_extras"),
-            ("سماش دبل", "Double Smash", None, None, 230, True, "burger_extras"),
-            ("تشيكن كرسبي", "Crispy Chicken", None, None, 165, False, None),
+            ("سماش دبل", "Double Smash", "قطعتين لحم سماش وجبنة شيدر وصوص البيت", "Two smashed beef patties, cheddar and house sauce", 230, True, "burger_extras"),
+            ("تشيكن كرسبي", "Crispy Chicken", "صدور فراخ مقرمشة وكول سلو وصوص", "Crispy chicken breast with coleslaw and sauce", 165, False, None),
         ]),
         ("جانبي", "Sides", [
-            ("بطاطس", "Fries", None, None, 45, False, None),
-            ("أونيون رينجز", "Onion Rings", None, None, 55, False, None),
+            ("بطاطس", "Fries", "بطاطس مقلية ذهبية بالملح", "Golden salted fries", 45, False, None),
+            ("أونيون رينجز", "Onion Rings", "حلقات بصل مقرمشة وصوص للتغميس", "Crispy onion rings with a dipping sauce", 55, False, None),
         ]),
     ],
     "coffee": [
         ("قهوة", "Coffee", [
-            ("قهوة تركي", "Turkish Coffee", None, None, 35, True, "coffee_sugar"),
-            ("لاتيه", "Latte", None, None, 75, True, None),
-            ("سبانش لاتيه مثلج", "Iced Spanish Latte", None, None, 95, False, None),
+            ("قهوة تركي", "Turkish Coffee", "قهوة محوجة بالوش، اختار السكر", "Turkish coffee with foam, sugar your way", 35, True, "coffee_sugar"),
+            ("لاتيه", "Latte", "إسبريسو ولبن مبخر", "Espresso with steamed milk", 75, True, None),
+            ("سبانش لاتيه مثلج", "Iced Spanish Latte", "إسبريسو ولبن مكثف محلى على تلج", "Espresso and sweetened condensed milk over ice", 95, False, None),
         ]),
         ("حاجة حلوة", "Something Sweet", [
-            ("كرواسون", "Croissant", None, None, 55, False, None),
-            ("براونيز", "Brownie", None, None, 60, False, None),
+            ("كرواسون", "Croissant", "كرواسون بالزبدة طازة من الفرن", "Fresh butter croissant", 55, False, None),
+            ("براونيز", "Brownie", "براونيز شوكولاتة طرية", "Fudgy chocolate brownie", 60, False, None),
         ]),
     ],
     "desserts": [
         ("حلويات شرقي", "Oriental Sweets", [
             ("أم علي", "Om Ali", "بالقشطة والمكسرات، سخنة", "Hot, with cream and nuts", 70, True, None),
-            ("بسبوسة بالقشطة", "Basbousa with Cream", None, None, 55, False, None),
-            ("كنافة بالمانجا", "Mango Konafa", None, None, 90, True, None),
+            ("بسبوسة بالقشطة", "Basbousa with Cream", "بسبوسة بالقشطة واللوز", "Basbousa with clotted cream and almonds", 55, False, None),
+            ("كنافة بالمانجا", "Mango Konafa", "كنافة بالقشطة وفوقها مانجا فريش", "Konafa with cream, topped with fresh mango", 90, True, None),
         ]),
         ("بارد", "Cold", [
-            ("أرز باللبن", "Rice Pudding", None, None, 35, False, None),
-            ("مهلبية", "Muhallabia", None, None, 35, False, None),
+            ("أرز باللبن", "Rice Pudding", "أرز باللبن بارد وفوقه مكسرات", "Chilled rice pudding topped with nuts", 35, False, None),
+            ("مهلبية", "Muhallabia", "مهلبية بماء الورد والفستق", "Milk pudding with rose water and pistachio", 35, False, None),
         ]),
     ],
     "shawarma": [
         ("شاورما", "Shawarma", [
             ("سندوتش شاورما فراخ", "Chicken Shawarma Sandwich", "بالتومية والمخلل", "With garlic sauce and pickles", 75, True, "shawarma_bread"),
-            ("سندوتش شاورما لحمة", "Beef Shawarma Sandwich", None, None, 95, False, "shawarma_bread"),
-            ("فتة شاورما", "Shawarma Fatta", None, None, 150, True, None),
+            ("سندوتش شاورما لحمة", "Beef Shawarma Sandwich", "شاورما لحمة بالطحينة والبصل والبقدونس", "Beef shawarma with tahini, onion and parsley", 95, False, "shawarma_bread"),
+            ("فتة شاورما", "Shawarma Fatta", "رز وعيش محمص وشاورما فراخ وتومية", "Rice, toasted bread, chicken shawarma and garlic sauce", 150, True, None),
         ]),
         ("جانبي", "Sides", [
-            ("بطاطس بالجبنة", "Cheese Fries", None, None, 50, False, None),
+            ("بطاطس بالجبنة", "Cheese Fries", "بطاطس مقلية بصوص الجبنة", "Fries with cheese sauce", 50, False, None),
         ]),
     ],
     "hawawshi": [
         ("حواوشي", "Hawawshi", [
             ("حواوشي بلدي", "Baladi Hawawshi", "عيش بلدي ولحمة متبلة", "Baladi bread stuffed with spiced beef", 85, True, "hawawshi_extras"),
-            ("حواوشي سجق", "Sausage Hawawshi", None, None, 90, False, None),
-            ("حواوشي موتزاريلا", "Mozzarella Hawawshi", None, None, 105, True, None),
+            ("حواوشي سجق", "Sausage Hawawshi", "عيش بلدي محشي سجق إسكندراني ومحمص", "Baladi bread stuffed with Alexandrian sausage, baked crisp", 90, False, None),
+            ("حواوشي موتزاريلا", "Mozzarella Hawawshi", "حواوشي لحمة متبلة وموتزاريلا سايحة", "Spiced minced beef hawawshi with melted mozzarella", 105, True, None),
         ]),
     ],
     "seafood": [
         ("أسماك", "Fish", [
             ("بلطي مشوي", "Grilled Tilapia", "سمكة متوسطة مع رز صيادية", "Medium fish with sayadeya rice", 160, True, None),
-            ("جمبري مقلي ربع كيلو", "Fried Shrimp 250g", None, None, 290, True, None),
-            ("شوربة سي فود", "Seafood Soup", None, None, 120, False, None),
+            ("جمبري مقلي ربع كيلو", "Fried Shrimp 250g", "ربع كيلو جمبري مقلي مقرمش بالليمون", "250g crispy fried shrimp with lemon", 290, True, None),
+            ("شوربة سي فود", "Seafood Soup", "شوربة جمبري وكاليماري", "Shrimp and calamari soup", 120, False, None),
         ]),
         ("جانبي", "Sides", [
-            ("رز صيادية", "Sayadeya Rice", None, None, 35, False, None),
-            ("سلطة طحينة", "Tahini Salad", None, None, 20, False, None),
+            ("رز صيادية", "Sayadeya Rice", "رز صيادية بالبصل المكرمل", "Sayadeya rice with caramelized onions", 35, False, None),
+            ("سلطة طحينة", "Tahini Salad", "سلطة طحينة بالطماطم والخيار", "Tahini salad with tomato and cucumber", 20, False, None),
         ]),
     ],
 }
@@ -377,6 +377,37 @@ for idx, (zone, slug, ar, en, cuisine, tags, lat, lng, prep, min_egp) in enumera
         "cover": dish_photo(cover_dish[1]), "rating": rating, "ratingCount": 300 + idx * 97,
         "prepMinutes": prep, "minOrder": min_egp * 100, "deliveryFee": (z[4] + z[5] * 2) * 100,
         "popular": [{"name": {"ar": d[0], "en": d[1]}, "price": d[4] * 100, "image": dish_photo(d[1])} for d in dishes if d[5]][:3],
+        "id": uid("restaurant", slug),
+        "tags": tags,
+        "hours": {"opens": "11:00", "closes": "02:00"},
+        "menu": [
+            {
+                "id": uid("category", slug, ci),
+                "name": {"ar": cat_ar, "en": cat_en},
+                "items": [
+                    {
+                        "id": uid("item", slug, ci, ii),
+                        "name": {"ar": iar, "en": ien},
+                        "description": {"ar": dar or "", "en": den or ""},
+                        "price": price * 100,
+                        "popular": popular,
+                        "image": dish_photo(ien),
+                        "optionGroups": [] if not okey else [{
+                            "id": uid("group", slug, ci, ii, okey),
+                            "name": {"ar": OPTIONS[okey][0], "en": OPTIONS[okey][1]},
+                            "min": OPTIONS[okey][2],
+                            "max": OPTIONS[okey][3],
+                            "options": [
+                                {"id": uid("option", uid("group", slug, ci, ii, okey), oi), "name": {"ar": oar, "en": oen}, "priceDelta": delta * 100}
+                                for oi, (oar, oen, delta) in enumerate(OPTIONS[okey][4])
+                            ],
+                        }],
+                    }
+                    for ii, (iar, ien, dar, den, price, popular, okey) in enumerate(items)
+                ],
+            }
+            for ci, (cat_ar, cat_en, items) in enumerate(M[cuisine])
+        ],
     })
 if len(sys.argv) > 1:
     import json as _j
