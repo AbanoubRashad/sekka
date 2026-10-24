@@ -14,7 +14,7 @@ select
   (select id from auth.users where email = 'customer2@sekka.demo') as customer2,
   (select id from auth.users where email = 'partner@sekka.demo') as partner,
   (select id from auth.users where email = 'courier01@sekka.demo') as courier_user,
-  (select id from public.couriers c join auth.users u on u.id = c.user_id where u.email = 'courier01@sekka.demo') as courier,
+  (select c.id from public.couriers c join auth.users u on u.id = c.user_id where u.email = 'courier01@sekka.demo') as courier,
   (select id from public.restaurants where slug = 'koshary-beit-el-omda') as restaurant,
   (select id from public.restaurants where slug = 'feteer-el-rokn') as other_restaurant;
 grant select on ids to anon, authenticated;

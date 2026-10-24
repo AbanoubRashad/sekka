@@ -2,6 +2,18 @@
 
 Short records of choices that shape the codebase. Newest first.
 
+## RLS helpers in a private schema
+
+Helpers used by policies (`is_admin`, `owns_restaurant`, `my_courier_id`, `can_see_order`, `current_user_role`) are SECURITY DEFINER, so in `public` they were callable by anyone as `/rest/v1/rpc/*` (Supabase security advisor). They now live in `private`, which PostgREST doesn't expose; policies still work because they reference functions by OID.
+
+## Cloud dev database while Docker is unavailable
+
+The development PC can't run Docker, so a free Supabase project (`sekka-dev`) stands in for the local stack. Same migrations, seed and tests; CI keeps using the local CLI stack.
+
+## Static catalog fallback for UI work
+
+The seed generator also writes `src/data/sample-catalog.json` with the same uuids as the database. Pages read through `src/lib/catalog.ts`, so swapping the static source for Supabase queries doesn't touch the components.
+
 ## One Next.js app instead of a monorepo
 
 Four sections share one deploy and one domain. Simpler setup, and the `/demo` page can frame the other sections same-origin, so demo sessions are easy. Route groups keep the sections separate in code.
