@@ -1,0 +1,40 @@
+/* Sekka design tokens — "Microbus Y2K" */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* core */
+  --violet: #1F1147;      /* text, primary buttons, dark surfaces */
+  --mint: #8AF0C8;        /* primary action — always violet text on it */
+  --pink: #FF4F9A;        /* stickers, badges, notification dots — violet text on it */
+  --butter: #FFF3B0;      /* text + road-line dashes on dark violet */
+  --paper: #FFF9DC;       /* page background */
+  --card: #FFFFFF;        /* cards */
+  --line: #EADFB4;        /* borders, dividers */
+  --muted: #5E557A;       /* secondary text (4.5:1 on paper and white) */
+
+  /* status */
+  --mint-soft: #D4F9EA;   --mint-ink: #0E5A42;   /* success / open */
+  --pink-soft: #FFD6E8;   --pink-ink: #8A1050;   /* alerts, cash-to-collect, late, cancelled */
+  --amber: #E0A100;                              /* preparing */
+
+  /* surfaces */
+  --courier-bg: #150B33;
+  --courier-surface: #26195C;
+  --courier-line: #3A2C70;
+  --on-dark-muted: #CFC6F0;
+
+  /* maps (custom MapLibre style) */
+  --map-bg: #F3EAC0;
+  --map-block: #FFF6D1;
+  --map-park: #CFF5E3;
+  --map-road: #FFFFFF;
+
+  /* type */
+  --font: 'Baloo Bhaijaan 2', system-ui, sans-serif;
+
+  /* radii */
+  --radius-card: 22px;
+  --radius-card-lg: 28px;
+  --radius-button: 16px;
+  --radius-pill: 999px;
+}

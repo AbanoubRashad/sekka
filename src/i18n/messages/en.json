@@ -1,0 +1,81 @@
+{
+  "brand": {
+    "name": "Sekka",
+    "tagline": "Your food, on its way."
+  },
+  "nav": {
+    "restaurants": "Restaurants",
+    "areas": "Areas",
+    "how": "How it works",
+    "joinRestaurant": "Join as a restaurant",
+    "signIn": "Sign in",
+    "language": "العربية",
+    "main": "Site navigation"
+  },
+  "home": {
+    "headlineA": "Your food,",
+    "headlineB": "on its way.",
+    "subtitle": "Order from restaurants in October, Sheikh Zayed and Mohandessin, and follow your courier on the map to your door.",
+    "addressLabel": "Delivery address",
+    "addressPlaceholder": "Where should we deliver? Type an area or street",
+    "useLocation": "Use my location",
+    "search": "Find restaurants",
+    "cuisinesTitle": "What are you craving?",
+    "popularTitle": "Popular near you",
+    "all": "All",
+    "sampleData": "Sample data",
+    "count": "{n} restaurants",
+    "details": "{min}–{max} min · Delivery {fee}"
+  },
+  "sections": {
+    "partner": "Partner dashboard",
+    "courier": "Courier",
+    "admin": "Admin",
+    "demo": "Demo",
+    "placeholder": "This section is built in a later phase. Routing and access control are ready.",
+    "backHome": "Back to home"
+  },
+  "auth": {
+    "required": "You need to sign in with an account that has access to this section.",
+    "notConfigured": "Supabase isn't connected yet. Run pnpm db:start and set the variables in .env.local."
+  },
+  "ui": {
+    "title": "Sekka components",
+    "intro": "All base components in Arabic (RTL) and English (LTR).",
+    "buttons": "Buttons",
+    "inputs": "Inputs",
+    "badges": "Badges & stickers",
+    "cards": "Cards",
+    "tabs": "Tabs",
+    "sheet": "Sheet",
+    "openSheet": "Open sheet",
+    "sheetTitle": "Item details",
+    "sheetBody": "Sample content inside the sheet.",
+    "close": "Close",
+    "primary": "Order now",
+    "secondary": "See menu",
+    "ghost": "Cancel",
+    "danger": "Reject order",
+    "phone": "Mobile number",
+    "phoneHint": "We'll send you a code",
+    "open": "Open",
+    "busy": "Busy",
+    "new": "★ New",
+    "free": "Free delivery",
+    "tab1": "Popular",
+    "tab2": "Koshary",
+    "tab3": "Desserts",
+    "tabBody": "Tab content",
+    "restaurantName": "Beit El Omda Koshary",
+    "restaurantMeta": "Koshary · Casseroles · 20–30 min",
+    "price": "EGP 65",
+    "photos": "Sample photos",
+    "itemName": "Mixed Cheese Feteer",
+    "itemDesc": "Roumy, mozzarella and feta",
+    "itemName2": "Koshary with Liver",
+    "itemDesc2": "Medium koshary topped with Alexandrian liver",
+    "price2": "EGP 85",
+    "add": "Add to cart",
+    "price1": "EGP 120"
+  }
+}

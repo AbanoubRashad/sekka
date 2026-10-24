@@ -1,0 +1,38 @@
+import Link from "next/link";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { Button } from "@/components/ui/button";
+
+export async function SiteHeader() {
+  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
+  const otherLocale = locale === "ar" ? "en" : "ar";
+  return (
+    <header className="bg-violet text-butter">
+      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-8 gap-y-3 px-6 py-4">
+        <Link href={`/${locale}`} className="text-3xl leading-none font-extrabold text-mint">
+          {dict.brand.name}
+        </Link>
+        <nav aria-label={dict.nav.main} className="flex flex-wrap gap-6 text-base">
+          <a href="#restaurants">{dict.nav.restaurants}</a>
+          <a href="#areas">{dict.nav.areas}</a>
+          <a href="#how">{dict.nav.how}</a>
+          <a href="#partners">{dict.nav.joinRestaurant}</a>
+        </nav>
+        <div className="ms-auto flex items-center gap-2">
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="border border-courier-line text-butter hover:bg-white/10"
+          >
+            <Link href={`/${otherLocale}`} hrefLang={otherLocale} lang={otherLocale}>
+              {dict.nav.language}
+            </Link>
+          </Button>
+          <Button size="sm" className="bg-butter text-violet hover:bg-[#fff0a0]">
+            {dict.nav.signIn}
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}

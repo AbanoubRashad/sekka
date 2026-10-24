@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سكة — صفحة المطعم على الموقع</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF9DC}
+a{color:#1F1147;text-decoration:none}a:hover{color:#000}
+button{font-family:inherit}
+input{font-family:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="background: #FFF9DC; color: #1F1147; font-family: 'Baloo Bhaijaan 2', sans-serif; min-height: 1180px">
+
+  <header style="background: #FFFFFF; border-bottom: 1px solid #EADFB4">
+    <div style="max-width: 1320px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+      <a href="WebHome.html" style="font-size: 28px; font-weight: 700; color: #1F1147; line-height: 1">سكة</a>
+      <button style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #EADFB4; background: #FFF9DC; display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; color: #1F1147">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F1147" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+        <span style="color: #5E557A">التوصيل إلى</span> <b style="font-weight: 600">الحي السابع، ٦ أكتوبر</b>
+      </button>
+      <label for="q" style="flex: 1 1 280px; height: 44px; border-radius: 22px; border: 1px solid #EADFB4; display: flex; align-items: center; gap: 8px; padding: 0 16px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E557A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">بحث</span>
+        <input id="q" type="search" placeholder="دوّر على صنف في المنيو" style="border: 0; outline: none; background: transparent; font-size: 14px; flex: 1; min-width: 0">
+      </label>
+      <button style="height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: #1F1147; color: #FFF9DC; font-size: 14px; font-weight: 600; cursor: pointer">أحمد</button>
+    </div>
+  </header>
+
+  <section style="max-width: 1320px; margin: 0 auto; padding: 24px 24px 0">
+    <div style="border-radius: 28px; background: #8AF0C8; position: relative; overflow: hidden; min-height: 220px; display: flex; align-items: flex-end">
+      <svg aria-hidden="true" viewBox="0 0 1272 220" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none"><g stroke="#1F1147" stroke-opacity="0.12" stroke-width="2"><circle cx="200" cy="40" r="160"></circle><circle cx="200" cy="40" r="110"></circle><circle cx="200" cy="40" r="60"></circle><circle cx="1150" cy="240" r="120"></circle></g></svg>
+      <div style="position: relative; margin: 0 24px -1px; background: #FFFFFF; border-radius: 22px 22px 0 0; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; flex: 1">
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px">
+          <h1 style="margin: 0; font-size: 32px; font-weight: 700">كشري بيت العمدة</h1>
+          <span style="font-size: 14px; color: #5E557A">كشري · طواجن · أكل بيتي · ٦ أكتوبر · مفتوح لحد ٢ ص</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 28px">
+          <sc-for list="{{stats}}" as="s" hint-placeholder-count="4">
+            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 700">{{s.v}}</span><span style="font-size: 12px; color: #5E557A">{{s.k}}</span></div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="max-width: 1320px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <nav aria-label="أقسام المنيو" style="flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF; border: 1px solid #EADFB4; border-radius: 22px; padding: 12px">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+        <a href="#" style="{{c.style}}">{{c.label}}<span style="{{c.countStyle}}">{{c.count}}</span></a>
+      </sc-for>
+    </nav>
+
+    <main style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 22px; font-weight: 700">الأكثر طلبًا</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+        <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
+          <article style="background: #FFFFFF; border: 1px solid #EADFB4; border-radius: 20px; padding: 14px; display: flex; gap: 14px; align-items: stretch">
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+              <span style="font-size: 16px; font-weight: 600">{{it.name}}</span>
+              <span style="font-size: 13px; color: #5E557A; line-height: 1.6">{{it.desc}}</span>
+              <span style="margin-top: auto; font-size: 15px; font-weight: 700">{{it.price}}</span>
+            </div>
+            <div style="{{it.tile}}">
+              <span style="font-size: 28px; font-weight: 700">{{it.initial}}</span>
+              <button aria-label="إضافة للسلة" onClick="{{it.add}}" style="position: absolute; bottom: 8px; left: 8px; width: 40px; height: 40px; border-radius: 20px; border: 2px solid #FFFFFF; background: #1F1147; color: #8AF0C8; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center">+</button>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </main>
+
+    <aside aria-label="السلة" style="flex: 1 1 300px; max-width: 360px; background: #FFFFFF; border: 1px solid #EADFB4; border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <h2 style="margin: 0; font-size: 20px; font-weight: 700">سلتك</h2>
+        <span style="font-size: 13px; color: #5E557A">من كشري بيت العمدة</span>
+      </div>
+      <sc-for list="{{cart}}" as="l" hint-placeholder-count="2">
+        <div style="display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #F5EBC2">
+          <div style="display: flex; align-items: center; background: #FFF9DC; border-radius: 16px; height: 36px; padding: 0 4px; flex: none">
+            <button aria-label="تقليل" onClick="{{l.dec}}" style="width: 30px; height: 30px; border: 0; background: none; font-size: 18px; cursor: pointer; color: #1F1147">−</button>
+            <span style="min-width: 18px; text-align: center; font-weight: 700; font-size: 14px">{{l.qty}}</span>
+            <button aria-label="زيادة" onClick="{{l.inc}}" style="width: 30px; height: 30px; border: 0; background: none; font-size: 18px; cursor: pointer; color: #1F1147">+</button>
+          </div>
+          <span style="flex: 1; font-size: 14px">{{l.name}}</span>
+          <span style="font-size: 14px; font-weight: 600">{{l.total}}</span>
+        </div>
+      </sc-for>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+        <div style="display: flex; justify-content: space-between"><span style="color: #5E557A">الأصناف</span><span>{{subtotal}}</span></div>
+        <div style="display: flex; justify-content: space-between"><span style="color: #5E557A">التوصيل</span><span>١٥ ج.م</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; padding-top: 8px; border-top: 1px solid #F5EBC2"><span>الإجمالي</span><span>{{total}}</span></div>
+      </div>
+      <a href="WebTracking.html" style="height: 56px; border-radius: 16px; background: #8AF0C8; color: #1F1147; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center">كمّل الطلب</a>
+      <span style="font-size: 12px; color: #5E557A; text-align: center">هتسجل دخول برقم موبايلك في الخطوة الجاية</span>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { qty: { k1: 2, k4: 1 } }; }
+  setQty(id, n) { const q = Object.assign({}, this.state.qty); if (n <= 0) { delete q[id]; } else { q[id] = n; } this.setState({ qty: q }); }
+  renderVals() {
+    const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+    const tile = (bg, fg) => 'position: relative; width: 120px; flex: none; border-radius: 14px; min-height: 120px; display: flex; align-items: center; justify-content: center; background: ' + bg + '; color: ' + fg;
+    const menu = [
+      { id: 'k1', name: 'كشري جامبو', desc: 'رز وعدس ومكرونة، صلصة وشطة ودقة، وبصل مقرمش زيادة', price: 65, initial: 'ك', bg: '#FFC2DD', fg: '#6A1040' },
+      { id: 'k2', name: 'طاجن مكرونة باللحمة', desc: 'مكرونة في الفرن بصلصة طماطم ولحمة مفرومة', price: 95, initial: 'ط', bg: '#1F1147', fg: '#8AF0C8' },
+      { id: 'k3', name: 'كشري بالكبدة', desc: 'كشري وسط وفوقه كبدة إسكندراني حراقة', price: 85, initial: 'ب', bg: '#D4F9EA', fg: '#0E5A42' },
+      { id: 'k4', name: 'رز بلبن بالمكسرات', desc: 'معمول في البيت، بارد، وفوقه مكسرات', price: 30, initial: 'ر', bg: '#FFF9DC', fg: '#1F1147' },
+      { id: 'k5', name: 'كشري وسط', desc: 'الطبق الأصلي بالحجم اللي يكفي واحد', price: 45, initial: 'ك', bg: '#8AF0C8', fg: '#1F1147' },
+      { id: 'k6', name: 'أم علي', desc: 'بالقشطة والمكسرات، سخنة من الفرن', price: 40, initial: 'أ', bg: '#FFD6E8', fg: '#8A1050' }
+    ];
+    const q = this.state.qty;
+    const items = menu.map((m) => ({ name: m.name, desc: m.desc, initial: m.initial, price: ar(m.price) + ' ج.م', tile: tile(m.bg, m.fg), add: () => this.setQty(m.id, (q[m.id] || 0) + 1) }));
+    const lines = menu.filter((m) => q[m.id]);
+    const sub = lines.reduce((s, m) => s + m.price * q[m.id], 0);
+    const cart = lines.map((m) => ({ name: m.name, qty: ar(q[m.id]), total: ar(m.price * q[m.id]) + ' ج.م', inc: () => this.setQty(m.id, q[m.id] + 1), dec: () => this.setQty(m.id, q[m.id] - 1) }));
+    const catStyle = (on) => 'display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; font-size: 15px; color: #1F1147; ' + (on ? 'background: #1F1147; color: #FFF9DC; font-weight: 600' : '');
+    const cats = [['الأكثر طلبًا', '٦'], ['كشري', '٨'], ['طواجن', '٥'], ['إضافات', '٧'], ['حلو', '٤'], ['مشروبات', '٦']].map((c, i) => ({ label: c[0], count: c[1], style: catStyle(i === 0), countStyle: 'font-size: 12px; color: ' + (i === 0 ? '#8AF0C8' : '#5E557A') }));
+    const stats = [{ v: '★ ٤٫٨', k: '+٢٬١٠٠ تقييم' }, { v: '٢٠–٣٠ د', k: 'وقت التوصيل' }, { v: '١٥ ج', k: 'التوصيل' }, { v: '٧٠ ج', k: 'أقل طلب' }];
+    return { items, cart, cats, stats, subtotal: ar(sub) + ' ج.م', total: ar(sub + (sub ? 15 : 0)) + ' ج.م' };
+  }
+}
+</script>
+</body>
+</html>

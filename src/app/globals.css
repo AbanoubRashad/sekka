@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Sekka design tokens — "Microbus Y2K". Source of truth: design/tokens.css */
+:root {
+  --violet: #1f1147;
+  --mint: #8af0c8;
+  --pink: #ff4f9a;
+  --butter: #fff3b0;
+  --paper: #fff9dc;
+  --card: #ffffff;
+  --line: #eadfb4;
+  --muted: #5e557a;
+  --mint-soft: #d4f9ea;
+  --mint-ink: #0e5a42;
+  --pink-soft: #ffd6e8;
+  --pink-ink: #8a1050;
+  --amber: #e0a100;
+  --courier-bg: #150b33;
+  --courier-surface: #26195c;
+  --courier-line: #3a2c70;
+  --on-dark-muted: #cfc6f0;
+  --map-bg: #f3eac0;
+  --map-block: #fff6d1;
+  --map-park: #cff5e3;
+}
+
+@theme inline {
+  --color-violet: var(--violet);
+  --color-mint: var(--mint);
+  --color-pink: var(--pink);
+  --color-butter: var(--butter);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-mint-soft: var(--mint-soft);
+  --color-mint-ink: var(--mint-ink);
+  --color-pink-soft: var(--pink-soft);
+  --color-pink-ink: var(--pink-ink);
+  --color-amber: var(--amber);
+  --color-courier: var(--courier-bg);
+  --color-courier-surface: var(--courier-surface);
+  --color-courier-line: var(--courier-line);
+  --color-on-dark-muted: var(--on-dark-muted);
+
+  --font-sans: var(--font-baloo), system-ui, sans-serif;
+
+  --radius-card: 22px;
+  --radius-card-lg: 28px;
+  --radius-button: 16px;
+}
+
+html {
+  background: var(--paper);
+  color: var(--violet);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,5 @@
+design/
+.next/
+supabase/seed.sql
+src/types/db.types.ts
+pnpm-lock.yaml

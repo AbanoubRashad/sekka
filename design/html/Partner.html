@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سكة للمطاعم — الطلبات المباشرة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF9DC}
+a{color:#1F1147}a:hover{color:#000}
+button{font-family:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="min-height: 980px; box-sizing: border-box; background: #FFF9DC; color: #1F1147; font-family: 'Baloo Bhaijaan 2', sans-serif; display: flex; flex-direction: column">
+
+  <header style="background: #1F1147; color: #FFF9DC; padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="font-size: 28px; font-weight: 700; color: #8AF0C8; line-height: 1">سكة</span>
+      <span style="font-size: 12px; padding: 4px 10px; border-radius: 10px; border: 1px solid #4A3A80; color: #CFC6F0">للمطاعم</span>
+    </div>
+    <span style="font-size: 15px; font-weight: 600">كشري بيت العمدة · فرع ٦ أكتوبر</span>
+    <div style="margin-right: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <button style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #4A3A80; background: transparent; color: #FFF9DC; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF9DC" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        وضع الزحمة (+١٥ د)
+      </button>
+      <button style="height: 44px; padding: 0 8px 0 16px; border-radius: 22px; border: 0; background: #8AF0C8; color: #1F1147; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px">
+        <span style="width: 44px; height: 28px; border-radius: 14px; background: #1F1147; position: relative; display: block"><span style="position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 10px; background: #8AF0C8"></span></span>
+        مفتوح · بنستقبل طلبات
+      </button>
+    </div>
+  </header>
+
+  <div style="padding: 24px 28px 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+    <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+      <div style="background: #FFFFFF; border: 1px solid #EADFB4; border-radius: 18px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; color: #5E557A">{{k.label}}</span>
+        <span style="font-size: 28px; font-weight: 700; line-height: 1.15">{{k.value}}</span>
+        <span style="font-size: 12px; color: #0E5A42">{{k.note}}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="padding: 16px 28px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+    <sc-for list="{{columns}}" as="col" hint-placeholder-count="4">
+      <section style="flex: 1 1 260px; min-width: 0; background: #F7EEC8; border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-height: 560px; box-sizing: border-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px">
+          <h2 style="margin: 0; font-size: 15px; font-weight: 700; display: flex; gap: 8px; align-items: center">
+            <span style="{{col.dot}}"></span>
+            {{col.title}}
+          </h2>
+          <span style="font-size: 13px; font-weight: 700; min-width: 28px; height: 28px; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center">{{col.count}}</span>
+        </div>
+        <sc-for list="{{col.cards}}" as="o" hint-placeholder-count="2">
+          <article style="{{o.card}}">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <span style="font-size: 16px; font-weight: 700">#{{o.id}}</span>
+              <span style="{{o.timerStyle}}">{{o.timer}}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <sc-for list="{{o.lines}}" as="l" hint-placeholder-count="2">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; gap: 8px">
+                  <span><b style="font-weight: 700">{{l.q}}×</b> {{l.n}}</span>
+                </div>
+              </sc-for>
+              <sc-if value="{{o.hasNote}}" hint-placeholder-val="{{false}}">
+                <span style="font-size: 12px; background: #FFF6D6; color: #5C4600; border-radius: 8px; padding: 6px 8px">ملاحظة: {{o.note}}</span>
+              </sc-if>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; border-top: 1px solid #F5EBC2; padding-top: 10px">
+              <span style="color: #5E557A">{{o.pay}}</span>
+              <span style="font-weight: 700">{{o.total}}</span>
+            </div>
+            <sc-if value="{{o.isNew}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; gap: 8px">
+                <button style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #EADFB4; background: #FFFFFF; color: #8A1050; font-size: 14px; font-weight: 600; cursor: pointer">رفض</button>
+                <button onClick="{{o.advance}}" style="flex: 2; height: 44px; border-radius: 12px; border: 0; background: #1F1147; color: #8AF0C8; font-size: 14px; font-weight: 700; cursor: pointer">اقبل · ١٥ د تحضير</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{o.isPrep}}" hint-placeholder-val="{{false}}">
+              <button onClick="{{o.advance}}" style="height: 44px; border-radius: 12px; border: 2px solid #1F1147; background: #FFFFFF; color: #1F1147; font-size: 14px; font-weight: 700; cursor: pointer">جاهز للاستلام</button>
+            </sc-if>
+            <sc-if value="{{o.hasCourier}}" hint-placeholder-val="{{false}}">
+              <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; background: #FFF9DC; border-radius: 12px; padding: 8px 10px">
+                <span style="width: 28px; height: 28px; border-radius: 14px; background: #1F1147; color: #8AF0C8; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 13px">{{o.courierInitial}}</span>
+                <span style="flex: 1">{{o.courier}}</span>
+              </div>
+            </sc-if>
+          </article>
+        </sc-for>
+      </section>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      orders: [
+        { id: '١٠٤٨', status: 'new', timer: 'اقبل خلال ١:٤٥', lines: [{ q: '٢', n: 'كشري جامبو' }, { q: '١', n: 'رز بلبن بالمكسرات' }], note: 'من غير بصل، وشطة زيادة', total: '١٦٠ ج.م', pay: 'كارت · مدفوع' },
+        { id: '١٠٤٧', status: 'new', timer: 'اقبل خلال ٢:٣٠', lines: [{ q: '١', n: 'طاجن مكرونة باللحمة' }], note: '', total: '١١٠ ج.م', pay: 'كاش' },
+        { id: '١٠٤٥', status: 'prep', timer: 'باقي ٦ د', lines: [{ q: '٣', n: 'كشري وسط' }, { q: '٢', n: 'كشري بالكبدة' }], note: '', total: '٣٢٥ ج.م', pay: 'محفظة · مدفوع', courier: 'محمود · على بعد ٤ د', courierInitial: 'م' },
+        { id: '١٠٤٣', status: 'ready', timer: 'جاهز من ٣ د', lines: [{ q: '١', n: 'كشري جامبو' }], note: '', total: '٨٠ ج.م', pay: 'كاش', courier: 'كريم · وصل المطعم', courierInitial: 'ك' },
+        { id: '١٠٤٢', status: 'out', timer: 'في السكة · ٨ د', lines: [{ q: '٢', n: 'كشري جامبو' }], note: '', total: '١٤٥ ج.م', pay: 'كاش', courier: 'محمود · للعميل', courierInitial: 'م' }
+      ]
+    };
+  }
+  advance(id) {
+    const next = { new: 'prep', prep: 'ready', ready: 'out', out: 'out' };
+    this.setState({ orders: this.state.orders.map((o) => o.id === id ? Object.assign({}, o, { status: next[o.status], timer: next[o.status] === 'prep' ? 'باقي ١٥ د' : next[o.status] === 'ready' ? 'جاهز دلوقتي' : o.timer }) : o) });
+  }
+  renderVals() {
+    const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+    const defs = [
+      { key: 'new', title: 'طلبات جديدة', color: '#FF4F9A' },
+      { key: 'prep', title: 'بيتجهز', color: '#E0A100' },
+      { key: 'ready', title: 'جاهز للاستلام', color: '#12A57A' },
+      { key: 'out', title: 'مع المندوب', color: '#1F1147' }
+    ];
+    const columns = defs.map((d) => {
+      const cards = this.state.orders.filter((o) => o.status === d.key).map((o) => ({
+        id: o.id, timer: o.timer, lines: o.lines, note: o.note, hasNote: !!o.note, total: o.total, pay: o.pay,
+        courier: o.courier || '', courierInitial: o.courierInitial || '', hasCourier: !!o.courier && d.key !== 'new',
+        isNew: d.key === 'new', isPrep: d.key === 'prep',
+        advance: () => this.advance(o.id),
+        card: 'background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; ' + (d.key === 'new' ? 'box-shadow: 0 0 0 2px #1F1147' : 'border: 1px solid #EADFB4'),
+        timerStyle: 'font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 10px; ' + (d.key === 'new' ? 'background: #FFD6E8; color: #8A1050' : 'background: #F7EEC8; color: #1F1147')
+      }));
+      return { title: d.title, count: ar(cards.length), cards, dot: 'width: 10px; height: 10px; border-radius: 5px; background: ' + d.color };
+    });
+    const kpis = [
+      { label: 'طلبات النهارده', value: '٤٧', note: '+١٢٪ عن الإتنين اللي فات' },
+      { label: 'المبيعات', value: '٨٬٣٢٠ ج.م', note: 'متوسط الطلب ١٧٧ ج.م' },
+      { label: 'متوسط التحضير', value: '١٤ د', note: 'أسرع من هدفك بـ دقيقة' },
+      { label: 'التقييم', value: '★ ٤٫٨', note: '٩ تقييمات جديدة النهارده' }
+    ];
+    return { columns, kpis };
+  }
+}
+</script>
+</body>
+</html>

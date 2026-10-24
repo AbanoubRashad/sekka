@@ -1,0 +1,834 @@
+{
+  "cuisines": [
+    {
+      "slug": "koshary",
+      "name": {
+        "ar": "كشري",
+        "en": "Koshary"
+      },
+      "image": "/sample/dishes/jumbo-koshary.webp"
+    },
+    {
+      "slug": "feteer",
+      "name": {
+        "ar": "فطير",
+        "en": "Feteer"
+      },
+      "image": "/sample/dishes/mixed-cheese-feteer.webp"
+    },
+    {
+      "slug": "grills",
+      "name": {
+        "ar": "مشويات",
+        "en": "Grills"
+      },
+      "image": "/sample/dishes/kofta-250g.webp"
+    },
+    {
+      "slug": "foul",
+      "name": {
+        "ar": "فول وطعمية",
+        "en": "Foul & Falafel"
+      },
+      "image": "/sample/dishes/foul-with-hot-oil.webp"
+    },
+    {
+      "slug": "pizza",
+      "name": {
+        "ar": "بيتزا",
+        "en": "Pizza"
+      },
+      "image": "/sample/dishes/margherita.webp"
+    },
+    {
+      "slug": "burgers",
+      "name": {
+        "ar": "برجر",
+        "en": "Burgers"
+      },
+      "image": "/sample/dishes/classic-burger.webp"
+    },
+    {
+      "slug": "coffee",
+      "name": {
+        "ar": "قهوة",
+        "en": "Coffee"
+      },
+      "image": "/sample/dishes/turkish-coffee.webp"
+    },
+    {
+      "slug": "desserts",
+      "name": {
+        "ar": "حلويات",
+        "en": "Desserts"
+      },
+      "image": "/sample/dishes/om-ali.webp"
+    },
+    {
+      "slug": "shawarma",
+      "name": {
+        "ar": "شاورما",
+        "en": "Shawarma"
+      },
+      "image": "/sample/dishes/chicken-shawarma-sandwich.webp"
+    },
+    {
+      "slug": "hawawshi",
+      "name": {
+        "ar": "حواوشي",
+        "en": "Hawawshi"
+      },
+      "image": "/sample/dishes/baladi-hawawshi.webp"
+    },
+    {
+      "slug": "seafood",
+      "name": {
+        "ar": "أسماك",
+        "en": "Seafood"
+      },
+      "image": "/sample/dishes/grilled-tilapia.webp"
+    }
+  ],
+  "restaurants": [
+    {
+      "slug": "koshary-beit-el-omda",
+      "name": {
+        "ar": "كشري بيت العمدة",
+        "en": "Beit El Omda Koshary"
+      },
+      "cuisine": "koshary",
+      "zone": {
+        "slug": "october",
+        "ar": "٦ أكتوبر",
+        "en": "6th of October"
+      },
+      "cover": "/sample/dishes/jumbo-koshary.webp",
+      "rating": 4.8,
+      "ratingCount": 300,
+      "prepMinutes": 15,
+      "minOrder": 7000,
+      "deliveryFee": 2100,
+      "popular": [
+        {
+          "name": {
+            "ar": "كشري جامبو",
+            "en": "Jumbo Koshary"
+          },
+          "price": 6500,
+          "image": "/sample/dishes/jumbo-koshary.webp"
+        },
+        {
+          "name": {
+            "ar": "كشري بالكبدة",
+            "en": "Koshary with Liver"
+          },
+          "price": 8500,
+          "image": "/sample/dishes/koshary-with-liver.webp"
+        }
+      ]
+    },
+    {
+      "slug": "feteer-el-rokn",
+      "name": {
+        "ar": "فطاطري الركن",
+        "en": "El Rokn Feteer"
+      },
+      "cuisine": "feteer",
+      "zone": {
+        "slug": "october",
+        "ar": "٦ أكتوبر",
+        "en": "6th of October"
+      },
+      "cover": "/sample/dishes/mixed-cheese-feteer.webp",
+      "rating": 4.6,
+      "ratingCount": 397,
+      "prepMinutes": 20,
+      "minOrder": 10000,
+      "deliveryFee": 2100,
+      "popular": [
+        {
+          "name": {
+            "ar": "فطير مشكل جبن",
+            "en": "Mixed Cheese Feteer"
+          },
+          "price": 12000,
+          "image": "/sample/dishes/mixed-cheese-feteer.webp"
+        },
+        {
+          "name": {
+            "ar": "فطير مشلتت بالعسل",
+            "en": "Meshaltet with Honey"
+          },
+          "price": 11000,
+          "image": "/sample/dishes/meshaltet-with-honey.webp"
+        }
+      ]
+    },
+    {
+      "slug": "om-hassan-grills",
+      "name": {
+        "ar": "مشويات أم حسن",
+        "en": "Om Hassan Grills"
+      },
+      "cuisine": "grills",
+      "zone": {
+        "slug": "october",
+        "ar": "٦ أكتوبر",
+        "en": "6th of October"
+      },
+      "cover": "/sample/dishes/kofta-250g.webp",
+      "rating": 4.7,
+      "ratingCount": 494,
+      "prepMinutes": 30,
+      "minOrder": 15000,
+      "deliveryFee": 2100,
+      "popular": [
+        {
+          "name": {
+            "ar": "كفتة ربع كيلو",
+            "en": "Kofta 250g"
+          },
+          "price": 21000,
+          "image": "/sample/dishes/kofta-250g.webp"
+        },
+        {
+          "name": {
+            "ar": "نص فرخة مشوية",
+            "en": "Half Grilled Chicken"
+          },
+          "price": 19000,
+          "image": "/sample/dishes/half-grilled-chicken.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sabahia-foul",
+      "name": {
+        "ar": "فول وفلافل الصباحية",
+        "en": "El Sabahia Foul & Falafel"
+      },
+      "cuisine": "foul",
+      "zone": {
+        "slug": "october",
+        "ar": "٦ أكتوبر",
+        "en": "6th of October"
+      },
+      "cover": "/sample/dishes/foul-with-hot-oil.webp",
+      "rating": 4.5,
+      "ratingCount": 591,
+      "prepMinutes": 10,
+      "minOrder": 5000,
+      "deliveryFee": 2100,
+      "popular": [
+        {
+          "name": {
+            "ar": "فول بالزيت الحار",
+            "en": "Foul with Hot Oil"
+          },
+          "price": 2500,
+          "image": "/sample/dishes/foul-with-hot-oil.webp"
+        },
+        {
+          "name": {
+            "ar": "طعمية محشية",
+            "en": "Stuffed Falafel"
+          },
+          "price": 2500,
+          "image": "/sample/dishes/stuffed-falafel.webp"
+        }
+      ]
+    },
+    {
+      "slug": "corner-pizza",
+      "name": {
+        "ar": "بيتزا الكورنر",
+        "en": "Corner Pizza"
+      },
+      "cuisine": "pizza",
+      "zone": {
+        "slug": "sheikh-zayed",
+        "ar": "الشيخ زايد",
+        "en": "Sheikh Zayed"
+      },
+      "cover": "/sample/dishes/margherita.webp",
+      "rating": 4.5,
+      "ratingCount": 688,
+      "prepMinutes": 20,
+      "minOrder": 15000,
+      "deliveryFee": 2100,
+      "popular": [
+        {
+          "name": {
+            "ar": "بيتزا مارجريتا",
+            "en": "Margherita"
+          },
+          "price": 15000,
+          "image": "/sample/dishes/margherita.webp"
+        },
+        {
+          "name": {
+            "ar": "بيتزا بيبروني",
+            "en": "Pepperoni"
+          },
+          "price": 19000,
+          "image": "/sample/dishes/pepperoni.webp"
+        }
+      ]
+    },
+    {
+      "slug": "zayed-burger-lab",
+      "name": {
+        "ar": "معمل برجر زايد",
+        "en": "Zayed Burger Lab"
+      },
+      "cuisine": "burgers",
+      "zone": {
+        "slug": "sheikh-zayed",
+        "ar": "الشيخ زايد",
+        "en": "Sheikh Zayed"
+      },
+      "cover": "/sample/dishes/classic-burger.webp",
+      "rating": 4.7,
+      "ratingCount": 785,
+      "prepMinutes": 18,
+      "minOrder": 15000,
+      "deliveryFee": 2100,
+      "popular": [
+        {
+          "name": {
+            "ar": "كلاسيك برجر",
+            "en": "Classic Burger"
+          },
+          "price": 17500,
+          "image": "/sample/dishes/classic-burger.webp"
+        },
+        {
+          "name": {
+            "ar": "سماش دبل",
+            "en": "Double Smash"
+          },
+          "price": 23000,
+          "image": "/sample/dishes/double-smash.webp"
+        }
+      ]
+    },
+    {
+      "slug": "nile-coffee-house",
+      "name": {
+        "ar": "قهوة النيل",
+        "en": "Nile Coffee House"
+      },
+      "cuisine": "coffee",
+      "zone": {
+        "slug": "sheikh-zayed",
+        "ar": "الشيخ زايد",
+        "en": "Sheikh Zayed"
+      },
+      "cover": "/sample/dishes/turkish-coffee.webp",
+      "rating": 4.6,
+      "ratingCount": 882,
+      "prepMinutes": 8,
+      "minOrder": 6000,
+      "deliveryFee": 2100,
+      "popular": [
+        {
+          "name": {
+            "ar": "قهوة تركي",
+            "en": "Turkish Coffee"
+          },
+          "price": 3500,
+          "image": "/sample/dishes/turkish-coffee.webp"
+        },
+        {
+          "name": {
+            "ar": "لاتيه",
+            "en": "Latte"
+          },
+          "price": 7500,
+          "image": "/sample/dishes/latte.webp"
+        }
+      ]
+    },
+    {
+      "slug": "el-hara-sweets",
+      "name": {
+        "ar": "حلواني الحارة",
+        "en": "El Hara Sweets"
+      },
+      "cuisine": "desserts",
+      "zone": {
+        "slug": "sheikh-zayed",
+        "ar": "الشيخ زايد",
+        "en": "Sheikh Zayed"
+      },
+      "cover": "/sample/dishes/om-ali.webp",
+      "rating": 4.4,
+      "ratingCount": 979,
+      "prepMinutes": 10,
+      "minOrder": 7000,
+      "deliveryFee": 2100,
+      "popular": [
+        {
+          "name": {
+            "ar": "أم علي",
+            "en": "Om Ali"
+          },
+          "price": 7000,
+          "image": "/sample/dishes/om-ali.webp"
+        },
+        {
+          "name": {
+            "ar": "كنافة بالمانجا",
+            "en": "Mango Konafa"
+          },
+          "price": 9000,
+          "image": "/sample/dishes/mango-konafa.webp"
+        }
+      ]
+    },
+    {
+      "slug": "shawarma-el-sultan",
+      "name": {
+        "ar": "شاورما السلطان",
+        "en": "El Sultan Shawarma"
+      },
+      "cuisine": "shawarma",
+      "zone": {
+        "slug": "mohandessin",
+        "ar": "المهندسين",
+        "en": "Mohandessin"
+      },
+      "cover": "/sample/dishes/chicken-shawarma-sandwich.webp",
+      "rating": 4.6,
+      "ratingCount": 1076,
+      "prepMinutes": 12,
+      "minOrder": 8000,
+      "deliveryFee": 1800,
+      "popular": [
+        {
+          "name": {
+            "ar": "سندوتش شاورما فراخ",
+            "en": "Chicken Shawarma Sandwich"
+          },
+          "price": 7500,
+          "image": "/sample/dishes/chicken-shawarma-sandwich.webp"
+        },
+        {
+          "name": {
+            "ar": "فتة شاورما",
+            "en": "Shawarma Fatta"
+          },
+          "price": 15000,
+          "image": "/sample/dishes/shawarma-fatta.webp"
+        }
+      ]
+    },
+    {
+      "slug": "gameat-el-dewal-koshary",
+      "name": {
+        "ar": "كشري جامعة الدول",
+        "en": "Gameat El Dewal Koshary"
+      },
+      "cuisine": "koshary",
+      "zone": {
+        "slug": "mohandessin",
+        "ar": "المهندسين",
+        "en": "Mohandessin"
+      },
+      "cover": "/sample/dishes/koshary-with-liver.webp",
+      "rating": 4.5,
+      "ratingCount": 1173,
+      "prepMinutes": 12,
+      "minOrder": 6000,
+      "deliveryFee": 1800,
+      "popular": [
+        {
+          "name": {
+            "ar": "كشري جامبو",
+            "en": "Jumbo Koshary"
+          },
+          "price": 6500,
+          "image": "/sample/dishes/jumbo-koshary.webp"
+        },
+        {
+          "name": {
+            "ar": "كشري بالكبدة",
+            "en": "Koshary with Liver"
+          },
+          "price": 8500,
+          "image": "/sample/dishes/koshary-with-liver.webp"
+        }
+      ]
+    },
+    {
+      "slug": "hawawshi-el-ostaz",
+      "name": {
+        "ar": "حواوشي الأستاذ",
+        "en": "El Ostaz Hawawshi"
+      },
+      "cuisine": "hawawshi",
+      "zone": {
+        "slug": "mohandessin",
+        "ar": "المهندسين",
+        "en": "Mohandessin"
+      },
+      "cover": "/sample/dishes/baladi-hawawshi.webp",
+      "rating": 4.7,
+      "ratingCount": 1270,
+      "prepMinutes": 15,
+      "minOrder": 9000,
+      "deliveryFee": 1800,
+      "popular": [
+        {
+          "name": {
+            "ar": "حواوشي بلدي",
+            "en": "Baladi Hawawshi"
+          },
+          "price": 8500,
+          "image": "/sample/dishes/baladi-hawawshi.webp"
+        },
+        {
+          "name": {
+            "ar": "حواوشي موتزاريلا",
+            "en": "Mozzarella Hawawshi"
+          },
+          "price": 10500,
+          "image": "/sample/dishes/mozzarella-hawawshi.webp"
+        }
+      ]
+    },
+    {
+      "slug": "mohandessin-grill-house",
+      "name": {
+        "ar": "مشويات المهندسين",
+        "en": "Mohandessin Grill House"
+      },
+      "cuisine": "grills",
+      "zone": {
+        "slug": "mohandessin",
+        "ar": "المهندسين",
+        "en": "Mohandessin"
+      },
+      "cover": "/sample/dishes/lamb-chops.webp",
+      "rating": 4.3,
+      "ratingCount": 1367,
+      "prepMinutes": 30,
+      "minOrder": 18000,
+      "deliveryFee": 1800,
+      "popular": [
+        {
+          "name": {
+            "ar": "كفتة ربع كيلو",
+            "en": "Kofta 250g"
+          },
+          "price": 21000,
+          "image": "/sample/dishes/kofta-250g.webp"
+        },
+        {
+          "name": {
+            "ar": "نص فرخة مشوية",
+            "en": "Half Grilled Chicken"
+          },
+          "price": 19000,
+          "image": "/sample/dishes/half-grilled-chicken.webp"
+        }
+      ]
+    },
+    {
+      "slug": "dokki-seafood",
+      "name": {
+        "ar": "أسماك الدقي",
+        "en": "Dokki Seafood"
+      },
+      "cuisine": "seafood",
+      "zone": {
+        "slug": "dokki",
+        "ar": "الدقي",
+        "en": "Dokki"
+      },
+      "cover": "/sample/dishes/grilled-tilapia.webp",
+      "rating": 4.6,
+      "ratingCount": 1464,
+      "prepMinutes": 30,
+      "minOrder": 16000,
+      "deliveryFee": 1800,
+      "popular": [
+        {
+          "name": {
+            "ar": "بلطي مشوي",
+            "en": "Grilled Tilapia"
+          },
+          "price": 16000,
+          "image": "/sample/dishes/grilled-tilapia.webp"
+        },
+        {
+          "name": {
+            "ar": "جمبري مقلي ربع كيلو",
+            "en": "Fried Shrimp 250g"
+          },
+          "price": 29000,
+          "image": "/sample/dishes/fried-shrimp-250g.webp"
+        }
+      ]
+    },
+    {
+      "slug": "tahrir-street-feteer",
+      "name": {
+        "ar": "فطير شارع التحرير",
+        "en": "Tahrir Street Feteer"
+      },
+      "cuisine": "feteer",
+      "zone": {
+        "slug": "dokki",
+        "ar": "الدقي",
+        "en": "Dokki"
+      },
+      "cover": "/sample/dishes/sausage-feteer.webp",
+      "rating": 4.4,
+      "ratingCount": 1561,
+      "prepMinutes": 20,
+      "minOrder": 10000,
+      "deliveryFee": 1800,
+      "popular": [
+        {
+          "name": {
+            "ar": "فطير مشكل جبن",
+            "en": "Mixed Cheese Feteer"
+          },
+          "price": 12000,
+          "image": "/sample/dishes/mixed-cheese-feteer.webp"
+        },
+        {
+          "name": {
+            "ar": "فطير مشلتت بالعسل",
+            "en": "Meshaltet with Honey"
+          },
+          "price": 11000,
+          "image": "/sample/dishes/meshaltet-with-honey.webp"
+        }
+      ]
+    },
+    {
+      "slug": "dokki-pizza-oven",
+      "name": {
+        "ar": "فرن بيتزا الدقي",
+        "en": "Dokki Pizza Oven"
+      },
+      "cuisine": "pizza",
+      "zone": {
+        "slug": "dokki",
+        "ar": "الدقي",
+        "en": "Dokki"
+      },
+      "cover": "/sample/dishes/pepperoni.webp",
+      "rating": 4.5,
+      "ratingCount": 1658,
+      "prepMinutes": 20,
+      "minOrder": 15000,
+      "deliveryFee": 1800,
+      "popular": [
+        {
+          "name": {
+            "ar": "بيتزا مارجريتا",
+            "en": "Margherita"
+          },
+          "price": 15000,
+          "image": "/sample/dishes/margherita.webp"
+        },
+        {
+          "name": {
+            "ar": "بيتزا بيبروني",
+            "en": "Pepperoni"
+          },
+          "price": 19000,
+          "image": "/sample/dishes/pepperoni.webp"
+        }
+      ]
+    },
+    {
+      "slug": "umm-ali-house",
+      "name": {
+        "ar": "بيت أم علي",
+        "en": "Umm Ali House"
+      },
+      "cuisine": "desserts",
+      "zone": {
+        "slug": "dokki",
+        "ar": "الدقي",
+        "en": "Dokki"
+      },
+      "cover": "/sample/dishes/basbousa-with-cream.webp",
+      "rating": 4.8,
+      "ratingCount": 1755,
+      "prepMinutes": 10,
+      "minOrder": 7000,
+      "deliveryFee": 1800,
+      "popular": [
+        {
+          "name": {
+            "ar": "أم علي",
+            "en": "Om Ali"
+          },
+          "price": 7000,
+          "image": "/sample/dishes/om-ali.webp"
+        },
+        {
+          "name": {
+            "ar": "كنافة بالمانجا",
+            "en": "Mango Konafa"
+          },
+          "price": 9000,
+          "image": "/sample/dishes/mango-konafa.webp"
+        }
+      ]
+    },
+    {
+      "slug": "imbaba-koshary-corner",
+      "name": {
+        "ar": "كشري ناصية إمبابة",
+        "en": "Imbaba Corner Koshary"
+      },
+      "cuisine": "koshary",
+      "zone": {
+        "slug": "imbaba",
+        "ar": "إمبابة",
+        "en": "Imbaba"
+      },
+      "cover": "/sample/dishes/medium-koshary.webp",
+      "rating": 4.4,
+      "ratingCount": 1852,
+      "prepMinutes": 10,
+      "minOrder": 5000,
+      "deliveryFee": 1600,
+      "popular": [
+        {
+          "name": {
+            "ar": "كشري جامبو",
+            "en": "Jumbo Koshary"
+          },
+          "price": 6500,
+          "image": "/sample/dishes/jumbo-koshary.webp"
+        },
+        {
+          "name": {
+            "ar": "كشري بالكبدة",
+            "en": "Koshary with Liver"
+          },
+          "price": 8500,
+          "image": "/sample/dishes/koshary-with-liver.webp"
+        }
+      ]
+    },
+    {
+      "slug": "kit-kat-foul",
+      "name": {
+        "ar": "فول الكيت كات",
+        "en": "Kit Kat Foul"
+      },
+      "cuisine": "foul",
+      "zone": {
+        "slug": "imbaba",
+        "ar": "إمبابة",
+        "en": "Imbaba"
+      },
+      "cover": "/sample/dishes/alexandrian-foul.webp",
+      "rating": 4.6,
+      "ratingCount": 1949,
+      "prepMinutes": 10,
+      "minOrder": 4000,
+      "deliveryFee": 1600,
+      "popular": [
+        {
+          "name": {
+            "ar": "فول بالزيت الحار",
+            "en": "Foul with Hot Oil"
+          },
+          "price": 2500,
+          "image": "/sample/dishes/foul-with-hot-oil.webp"
+        },
+        {
+          "name": {
+            "ar": "طعمية محشية",
+            "en": "Stuffed Falafel"
+          },
+          "price": 2500,
+          "image": "/sample/dishes/stuffed-falafel.webp"
+        }
+      ]
+    },
+    {
+      "slug": "el-wehda-shawarma",
+      "name": {
+        "ar": "شاورما الوحدة",
+        "en": "El Wehda Shawarma"
+      },
+      "cuisine": "shawarma",
+      "zone": {
+        "slug": "imbaba",
+        "ar": "إمبابة",
+        "en": "Imbaba"
+      },
+      "cover": "/sample/dishes/beef-shawarma-sandwich.webp",
+      "rating": 4.5,
+      "ratingCount": 2046,
+      "prepMinutes": 12,
+      "minOrder": 7000,
+      "deliveryFee": 1600,
+      "popular": [
+        {
+          "name": {
+            "ar": "سندوتش شاورما فراخ",
+            "en": "Chicken Shawarma Sandwich"
+          },
+          "price": 7500,
+          "image": "/sample/dishes/chicken-shawarma-sandwich.webp"
+        },
+        {
+          "name": {
+            "ar": "فتة شاورما",
+            "en": "Shawarma Fatta"
+          },
+          "price": 15000,
+          "image": "/sample/dishes/shawarma-fatta.webp"
+        }
+      ]
+    },
+    {
+      "slug": "bahr-coffee",
+      "name": {
+        "ar": "قهوة البحر",
+        "en": "El Bahr Coffee"
+      },
+      "cuisine": "coffee",
+      "zone": {
+        "slug": "imbaba",
+        "ar": "إمبابة",
+        "en": "Imbaba"
+      },
+      "cover": "/sample/dishes/latte.webp",
+      "rating": 4.3,
+      "ratingCount": 2143,
+      "prepMinutes": 8,
+      "minOrder": 5000,
+      "deliveryFee": 1600,
+      "popular": [
+        {
+          "name": {
+            "ar": "قهوة تركي",
+            "en": "Turkish Coffee"
+          },
+          "price": 3500,
+          "image": "/sample/dishes/turkish-coffee.webp"
+        },
+        {
+          "name": {
+            "ar": "لاتيه",
+            "en": "Latte"
+          },
+          "price": 7500,
+          "image": "/sample/dishes/latte.webp"
+        }
+      ]
+    }
+  ]
+}

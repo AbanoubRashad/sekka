@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سكة — تتبع الطلب</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F1147;text-decoration:none}a:hover{color:#000}
+button{font-family:inherit}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #F3EAC0; color: #1F1147; font-family: 'Baloo Bhaijaan 2', sans-serif; position: relative; overflow: hidden">
+
+  <svg role="img" aria-label="خريطة توضح مكان المندوب في الطريق من المطعم لبيتك" width="390" height="470" viewBox="0 0 390 470" fill="none" style="position: absolute; top: 0; left: 0">
+    <rect width="390" height="470" fill="#F3EAC0"></rect>
+    <g fill="#FFF6D1">
+      <rect x="20" y="30" width="120" height="90" rx="10"></rect><rect x="170" y="30" width="90" height="90" rx="10"></rect><rect x="290" y="30" width="110" height="90" rx="10"></rect>
+      <rect x="20" y="150" width="120" height="110" rx="10"></rect><rect x="290" y="150" width="110" height="110" rx="10"></rect>
+      <rect x="20" y="290" width="120" height="100" rx="10"></rect><rect x="170" y="290" width="90" height="100" rx="10"></rect><rect x="290" y="290" width="110" height="100" rx="10"></rect>
+    </g>
+    <rect x="170" y="150" width="90" height="110" rx="10" fill="#CFF5E3"></rect>
+    <g stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"><path d="M0 135H390M0 275H390M155 0V470M275 0V470"></path></g>
+    <g stroke="#FFFFFF" stroke-width="7"><path d="M0 405H390M80 0V470"></path></g>
+    <path d="M80 60 V135 H155 V275 H275 V360" stroke="#1F1147" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="M155 210 V275 H275 V360" stroke="#8AF0C8" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"></path>
+    <circle cx="80" cy="60" r="16" fill="#1F1147"></circle>
+    <text x="80" y="66" text-anchor="middle" font-family="Baloo Bhaijaan 2" font-size="15" font-weight="700" fill="#8AF0C8">ك</text>
+    <circle cx="275" cy="372" r="22" fill="#8AF0C8" fill-opacity="0.35"></circle>
+    <circle cx="275" cy="372" r="12" fill="#1F1147"></circle>
+    <circle cx="275" cy="372" r="5" fill="#8AF0C8"></circle>
+    <circle cx="155" cy="210" r="30" fill="#1F1147" fill-opacity="0.08"></circle>
+    <circle cx="155" cy="210" r="19" fill="#1F1147"></circle>
+    <g transform="translate(145 200)" stroke="#8AF0C8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="4" cy="14" r="3"></circle><circle cx="16" cy="14" r="3"></circle><path d="M7 14h5l-2-6h4l2 3M8 8H5"></path></g>
+  </svg>
+
+  <div style="position: absolute; top: 16px; right: 16px; left: 16px; display: flex; justify-content: space-between; align-items: center">
+    <a href="Main.html" aria-label="رجوع" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(31,17,71,0.12)">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1147" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+    <span style="background: #FFFFFF; border-radius: 22px; height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; box-shadow: 0 4px 14px rgba(31,17,71,0.12)">
+      <span style="width: 8px; height: 8px; border-radius: 4px; background: #12A57A"></span>
+      طلب #١٠٤٢ · مباشر
+    </span>
+    <button aria-label="مساعدة" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; border: 0; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(31,17,71,0.12); cursor: pointer">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1147" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"></path></svg>
+    </button>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 420px; background: #FFFFFF; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px rgba(31,17,71,0.10); padding: 10px 20px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+    <div style="width: 40px; height: 5px; border-radius: 3px; background: #EADFB4; align-self: center"></div>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: #5E557A">طلبك في السكة</span>
+        <span style="font-size: 36px; font-weight: 700; line-height: 1.1">٨ دقايق</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px">
+        <span style="font-size: 12px; color: #5E557A">الوصول المتوقع</span>
+        <span style="font-size: 16px; font-weight: 600">٣:٤٢ م</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+          <div style="{{s.bar}}"></div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+          <span style="{{s.label}}">{{s.name}}</span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; background: #FFF9DC">
+      <div style="width: 48px; height: 48px; border-radius: 24px; background: #1F1147; color: #8AF0C8; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; flex: none">م</div>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0">
+        <span style="font-size: 15px; font-weight: 600">محمود · المندوب</span>
+        <span style="font-size: 12px; color: #5E557A">موتوسيكل · ★ ٤٫٩ · ١٬٢٠٠ توصيلة</span>
+      </div>
+      <button aria-label="رسالة للمندوب" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; border: 1px solid #EADFB4; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F1147" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path></svg>
+      </button>
+      <button aria-label="اتصال بالمندوب" style="width: 44px; height: 44px; border-radius: 22px; background: #1F1147; border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8AF0C8" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"></path></svg>
+      </button>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 18px; border: 2px dashed #1F1147">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; font-weight: 600">كود الاستلام</span>
+        <span style="font-size: 12px; color: #5E557A">قوله للمندوب لما يوصل</span>
+      </div>
+      <span style="font-size: 28px; font-weight: 700; letter-spacing: 0.18em; direction: ltr">4827</span>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; font-size: 13px; color: #5E557A; margin-top: auto">
+      <span>كشري بيت العمدة · ٢ صنف</span>
+      <span style="color: #1F1147; font-weight: 600">١٤٥ ج.م · كاش</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const names = ['اتأكد', 'بيتجهز', 'في السكة', 'وصل'];
+    const current = 2;
+    const steps = names.map((name, i) => ({
+      name,
+      bar: 'height: 6px; border-radius: 3px; ' + (i < current ? 'background: #1F1147' : i === current ? 'background: linear-gradient(to left, #1F1147 60%, #EADFB4 60%)' : 'background: #EADFB4'),
+      label: 'font-size: 12px; text-align: center; ' + (i <= current ? 'color: #1F1147; font-weight: 600' : 'color: #5E557A')
+    }));
+    return { steps };
+  }
+}
+</script>
+</body>
+</html>
