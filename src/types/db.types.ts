@@ -542,7 +542,7 @@ export type Database = {
           created_at: string
           customer_id: string
           delivered_at: string | null
-          delivery_code: string
+          delivery_code: string | null
           delivery_fee: number
           discount: number
           dropoff: unknown
@@ -572,7 +572,7 @@ export type Database = {
           created_at?: string
           customer_id: string
           delivered_at?: string | null
-          delivery_code: string
+          delivery_code: string | null
           delivery_fee: number
           discount?: number
           dropoff: unknown
@@ -949,7 +949,16 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      available_orders: { Args: never; Returns: Json }
       cancel_stale_orders: { Args: never; Returns: number }
+      claim_order: { Args: { p_order_id: string }; Returns: Json }
+      order_delivery_code: { Args: { p_order_id: string }; Returns: string }
+      order_tracking: { Args: { p_order_id: string }; Returns: Json }
+      restaurant_open_now: { Args: { p_restaurant_id: string }; Returns: boolean }
+      report_location: {
+        Args: { p_heading?: number; p_lat: number; p_lng: number; p_speed?: number }
+        Returns: undefined
+      }
       delivery_quote: {
         Args: { p_address_id: string; p_restaurant_id: string }
         Returns: Json
@@ -970,7 +979,7 @@ export type Database = {
           created_at: string
           customer_id: string
           delivered_at: string | null
-          delivery_code: string
+          delivery_code: string | null
           delivery_fee: number
           discount: number
           dropoff: unknown

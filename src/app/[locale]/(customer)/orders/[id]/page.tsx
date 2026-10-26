@@ -60,7 +60,7 @@ async function OrderContent({ params, locale, dict }: { params: Params; locale: 
   const { data: order } = await supabase
     .from("orders")
     .select(
-      "id, number, status, subtotal, delivery_fee, discount, total, payment_method, delivery_code, address_snapshot, cancel_reason, placed_at, restaurants(name_ar, name_en, slug, cover_path), order_items(id, name_snapshot, quantity, unit_price_snapshot, line_total, options_snapshot, notes), order_events(to_status, created_at)",
+      "id, number, status, subtotal, delivery_fee, discount, total, payment_method, address_snapshot, cancel_reason, placed_at, restaurants(name_ar, name_en, slug, cover_path), order_items(id, name_snapshot, quantity, unit_price_snapshot, line_total, options_snapshot, notes), order_events(to_status, created_at)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -76,6 +76,7 @@ async function OrderContent({ params, locale, dict }: { params: Params; locale: 
     );
   }
 
+  const { data: deliveryCode } = await supabase.rpc("order_delivery_code", { p_order_id: order.id });
   const status = order.status as OrderStatus;
   const restaurant = order.restaurants;
   const address = order.address_snapshot as Record<string, string | null>;
@@ -151,7 +152,7 @@ async function OrderContent({ params, locale, dict }: { params: Params; locale: 
             <section className="rounded-card border-2 border-dashed border-violet bg-card p-5 text-center">
               <h2 className="text-sm font-bold text-muted">{t.deliveryCode}</h2>
               <p className="my-1 font-mono text-4xl font-extrabold tracking-[0.3em]" dir="ltr">
-                {order.delivery_code}
+                {deliveryCode}
               </p>
               <p className="text-sm text-muted">{t.deliveryCodeHint}</p>
             </section>
