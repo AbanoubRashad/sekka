@@ -15,7 +15,7 @@ Phases (7 weeks).
   - [x] `place_order` RPC (COD): server-side repricing, idempotency, zone + min-order + option rules; exact `delivery_quote` at checkout, out-of-zone addresses blocked
   - [x] Order page with status timeline and realtime updates; orders history
   - [ ] Phone OTP sign-in (needs an SMS provider)
-  - [ ] Enforce opening hours in `place_order`
+  - [x] Enforce opening hours in `place_order` (see Phase 2)
 - [x] **Phase 2 — Partner dashboard (week 4)**
   - [x] Live order board (Realtime + chime + tab counter): accept with prep time, reject with reason, preparing → ready
   - [x] Open/closed switch, today's orders and sales, menu availability (sold out) reflected on the customer page
@@ -27,6 +27,9 @@ Phases (7 weeks).
   - [x] Location sharing (`report_location`, throttled `watchPosition`) and a ride simulator for demos
   - [x] pgTAP `03_partner_courier` (18 tests)
 - [ ] **Phase 4 — Live tracking + demo (week 6)**
+  - [x] Customer map: pickup, drop-off, courier marker that glides on Realtime `courier_locations` inserts, trail, ETA, courier name/vehicle/plate (`order_tracking`)
+  - [x] `/demo`: one-click automatic demo (real order; restaurant and courier played server-side through the real RPCs and RLS with the demo accounts) + per-role entry buttons
+  - [ ] Admin overview
 - [ ] **Phase 5 — Payments, polish and launch (week 7)**
 
 ## Deferred (after launch)

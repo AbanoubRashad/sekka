@@ -9,6 +9,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SignInPanel } from "@/components/auth/sign-in-panel";
 import { StatusTimeline } from "@/components/orders/status-timeline";
 import { OrderLiveRefresh } from "@/components/orders/order-live-refresh";
+import { OrderTracking, type TrackingData } from "@/components/tracking/order-tracking";
+import { DemoDriver } from "@/components/demo/demo-driver";
 import { getSessionUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatEGP, formatNumber } from "@/lib/format";
@@ -23,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: dict.orders.title, robots: { index: false } };
 }
 
-export default async function OrderPage({ params }: PageProps<"/[locale]/orders/[id]">) {
+export default async function OrderPage({ params, searchParams }: PageProps<"/[locale]/orders/[id]">) {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <>
@@ -34,7 +36,7 @@ export default async function OrderPage({ params }: PageProps<"/[locale]/orders/
             <div className="h-[32rem] animate-pulse rounded-card bg-line/60 motion-reduce:animate-none" />
           }
         >
-          <OrderContent params={params} locale={locale} dict={dict} />
+          <OrderContent params={params} searchParams={searchParams} locale={locale} dict={dict} />
         </Suspense>
       </main>
     </>
@@ -43,8 +45,19 @@ export default async function OrderPage({ params }: PageProps<"/[locale]/orders/
 
 type OptionSnapshot = { name_ar: string; name_en: string };
 
-async function OrderContent({ params, locale, dict }: { params: Params; locale: Locale; dict: Dict }) {
-  const { id } = await params;
+async function OrderContent({
+  params,
+  searchParams,
+  locale,
+  dict,
+}: {
+  params: Params;
+  searchParams: PageProps<"/[locale]/orders/[id]">["searchParams"];
+  locale: Locale;
+  dict: Dict;
+}) {
+  const [{ id }, query] = await Promise.all([params, searchParams]);
+  const demo = query.demo === "1";
   const t = dict.orders;
   const user = await getSessionUser();
   if (!user) {
@@ -76,7 +89,11 @@ async function OrderContent({ params, locale, dict }: { params: Params; locale: 
     );
   }
 
-  const { data: deliveryCode } = await supabase.rpc("order_delivery_code", { p_order_id: order.id });
+  const [{ data: deliveryCode }, { data: trackingRaw }] = await Promise.all([
+    supabase.rpc("order_delivery_code", { p_order_id: order.id }),
+    supabase.rpc("order_tracking", { p_order_id: order.id }),
+  ]);
+  const tracking = trackingRaw as unknown as TrackingData | null;
   const status = order.status as OrderStatus;
   const restaurant = order.restaurants;
   const address = order.address_snapshot as Record<string, string | null>;
@@ -86,6 +103,7 @@ async function OrderContent({ params, locale, dict }: { params: Params; locale: 
   return (
     <>
       {isOpen ? <OrderLiveRefresh orderId={order.id} /> : null}
+      {demo ? <DemoDriver orderId={order.id} locale={locale} t={dict.demo} /> : null}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-muted">
@@ -123,10 +141,18 @@ async function OrderContent({ params, locale, dict }: { params: Params; locale: 
                 <CircleCheck aria-hidden="true" className="size-9 shrink-0 text-mint" />
                 <div>
                   <h2 className="text-2xl font-extrabold text-mint">
-                    {status === "delivered" ? t.deliveredTitle : t.placedTitle}
+                    {status === "delivered"
+                      ? t.deliveredTitle
+                      : status === "placed"
+                        ? t.placedTitle
+                        : (t.status as Record<string, string>)[status]}
                   </h2>
                   <p className="mt-1 text-on-dark-muted">
-                    {status === "delivered" ? t.deliveredBody : t.placedBody}
+                    {status === "delivered"
+                      ? t.deliveredBody
+                      : status === "placed"
+                        ? t.placedBody
+                        : (t.statusBody as Record<string, string>)[status]}
                   </p>
                 </div>
               </div>
@@ -138,6 +164,17 @@ async function OrderContent({ params, locale, dict }: { params: Params; locale: 
               ) : null}
             </section>
           )}
+
+          {isOpen && tracking ? (
+            <OrderTracking
+              orderId={order.id}
+              status={status}
+              tracking={tracking}
+              locale={locale}
+              t={dict.tracking}
+              addressLabel={address.label ?? ""}
+            />
+          ) : null}
 
           <section aria-labelledby="timeline-title" className="rounded-card border-2 border-line bg-card p-5">
             <h2 id="timeline-title" className="mb-4 text-xl font-extrabold">

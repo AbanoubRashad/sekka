@@ -19,6 +19,9 @@ export async function SiteHeader() {
           <a href={`/${locale}#areas`}>{dict.nav.areas}</a>
           <a href={`/${locale}#how`}>{dict.nav.how}</a>
           <a href={`/${locale}#partners`}>{dict.nav.joinRestaurant}</a>
+          <Link href={`/${locale}/demo`} className="rounded-full bg-pink px-3 text-white">
+            {dict.nav.demo}
+          </Link>
         </nav>
         <div className="ms-auto flex items-center gap-2">
           <HeaderCartLink locale={locale} label={dict.cart.open} />

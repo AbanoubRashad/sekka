@@ -9,7 +9,8 @@
     "how": "How it works",
     "joinRestaurant": "Join as a restaurant",
     "language": "العربية",
-    "main": "Site navigation"
+    "main": "Site navigation",
+    "demo": "Try the demo"
   },
   "home": {
     "headlineA": "Your food,",
@@ -217,7 +218,13 @@
     "address": "Delivering to",
     "receipt": "Receipt",
     "payment": "Payment",
-    "cash": "Cash on delivery"
+    "cash": "Cash on delivery",
+    "statusBody": {
+      "accepted": "The restaurant confirmed your order and will start preparing it.",
+      "preparing": "The kitchen is preparing your food now.",
+      "ready": "Your food is ready and a courier is picking it up.",
+      "picked_up": "The courier has your order and is on the way. Have your delivery code ready."
+    }
   },
   "seo": {
     "areaTitle": "Restaurants in {area} · Order online",
@@ -355,5 +362,56 @@
     },
     "restaurant": "Restaurant",
     "you": "You"
+  },
+  "demo": {
+    "badge": "Auto demo",
+    "title": "See all of Sekka in one minute",
+    "subtitle": "We place a real order as a demo customer. The restaurant and the courier move on their own while you watch it travel on the map to the door.",
+    "start": "Start the demo",
+    "starting": "Preparing your order…",
+    "howTitle": "What happens behind the scenes",
+    "how": [
+      "The order is priced on the server from the database, not by the browser.",
+      "The restaurant dashboard receives it live (Supabase Realtime) and accepts it.",
+      "The nearest free courier claims it; only one courier can win.",
+      "The courier's position streams every two seconds; delivery closes with the customer's code."
+    ],
+    "rolesTitle": "Or try each role yourself",
+    "rolesHint": "Open each role in a private (incognito) window to stay signed in to several accounts at once.",
+    "roles": {
+      "customer": {
+        "title": "Customer",
+        "body": "Pick a restaurant, fill a cart and pay cash.",
+        "cta": "Enter as customer"
+      },
+      "partner": {
+        "title": "Restaurant",
+        "body": "Orders arrive live: accept, prepare, hand over.",
+        "cta": "Enter as restaurant"
+      },
+      "courier": {
+        "title": "Courier",
+        "body": "Go online, take an order, deliver it with the code.",
+        "cta": "Enter as courier"
+      },
+      "admin": {
+        "title": "Admin",
+        "body": "Every order, courier and restaurant in one place.",
+        "cta": "Enter as admin"
+      }
+    },
+    "steps": {
+      "placed": "The restaurant is looking at your order…",
+      "accepted": "Accepted — finding a courier",
+      "preparing": "The kitchen is preparing it",
+      "ready": "Ready — the courier is picking it up",
+      "picked_up": "On the way — follow it on the map",
+      "error": "The demo stopped. Try again."
+    },
+    "done": "Delivered! That's the whole journey.",
+    "again": "Try again",
+    "pause": "Pause",
+    "resume": "Resume",
+    "error": "The demo isn't available right now, try again in a bit."
   }
 }

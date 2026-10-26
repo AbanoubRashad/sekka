@@ -6,14 +6,8 @@ import { isLocale } from "@/i18n/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/auth/session";
 
-/** Public demo accounts from the seed (see supabase/seed.sql). */
-const DEMO_PASSWORD = "sekka-demo-2026";
-const DEMO_ACCOUNTS = {
-  customer: "customer@sekka.demo",
-  partner: "partner@sekka.demo",
-  courier: "courier01@sekka.demo",
-  admin: "admin@sekka.demo",
-} as const;
+import { DEMO_ACCOUNTS, DEMO_PASSWORD } from "@/lib/auth/demo-accounts";
+
 const DEMO_HOME = { customer: "", partner: "/partner", courier: "/courier", admin: "/admin" } as const;
 
 export type AuthState = { error: "invalid" | "failed" | null };
