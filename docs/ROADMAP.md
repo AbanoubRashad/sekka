@@ -26,10 +26,10 @@ Phases (7 weeks).
   - [x] Pickup → delivered with the customer's 4-digit code; the code lives in `order_secrets`, readable by the customer only
   - [x] Location sharing (`report_location`, throttled `watchPosition`) and a ride simulator for demos
   - [x] pgTAP `03_partner_courier` (18 tests)
-- [ ] **Phase 4 — Live tracking + demo (week 6)**
+- [x] **Phase 4 — Live tracking + demo (week 6)**
   - [x] Customer map: pickup, drop-off, courier marker that glides on Realtime `courier_locations` inserts, trail, ETA, courier name/vehicle/plate (`order_tracking`)
   - [x] `/demo`: one-click automatic demo (real order; restaurant and courier played server-side through the real RPCs and RLS with the demo accounts) + per-role entry buttons
-  - [ ] Admin overview
+  - [x] Admin overview: KPIs (open-now uses the same rule as ordering), live latest orders, couriers, restaurants
 - [ ] **Phase 5 — Payments, polish and launch (week 7)**
 
 ## Deferred (after launch)

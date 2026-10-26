@@ -413,5 +413,36 @@
     "pause": "Pause",
     "resume": "Resume",
     "error": "The demo isn't available right now, try again in a bit."
+  },
+  "admin": {
+    "title": "Admin",
+    "kpis": {
+      "orders": "Orders today",
+      "gmv": "Sales today",
+      "active": "Active orders",
+      "couriers": "Couriers online",
+      "restaurants": "Restaurants open"
+    },
+    "latestOrders": "Latest orders",
+    "cols": {
+      "order": "Order",
+      "restaurant": "Restaurant",
+      "status": "Status",
+      "courier": "Courier",
+      "total": "Total",
+      "time": "Time"
+    },
+    "assigned": "Assigned",
+    "couriers": "Couriers",
+    "online": "Online",
+    "offline": "Offline",
+    "delivering": "Delivering",
+    "restaurants": "Restaurants",
+    "restaurantStatus": "{status}",
+    "statuses": {
+      "pending": "Pending approval",
+      "suspended": "Suspended",
+      "approved": "Live"
+    }
   }
 }

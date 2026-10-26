@@ -413,5 +413,36 @@
     "pause": "إيقاف مؤقت",
     "resume": "كمّل",
     "error": "الديمو مش شغال دلوقتي، جرّب كمان شوية."
+  },
+  "admin": {
+    "title": "لوحة الإدارة",
+    "kpis": {
+      "orders": "طلبات النهارده",
+      "gmv": "مبيعات النهارده",
+      "active": "طلبات شغالة",
+      "couriers": "مندوبين متاحين",
+      "restaurants": "مطاعم فاتحة"
+    },
+    "latestOrders": "آخر الطلبات",
+    "cols": {
+      "order": "الطلب",
+      "restaurant": "المطعم",
+      "status": "الحالة",
+      "courier": "المندوب",
+      "total": "الإجمالي",
+      "time": "الوقت"
+    },
+    "assigned": "متعيّن",
+    "couriers": "المندوبين",
+    "online": "متاح",
+    "offline": "مش متاح",
+    "delivering": "في توصيلة",
+    "restaurants": "المطاعم",
+    "restaurantStatus": "{status}",
+    "statuses": {
+      "pending": "مستني موافقة",
+      "suspended": "موقوف",
+      "approved": "شغال"
+    }
   }
 }
