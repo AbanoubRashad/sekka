@@ -152,7 +152,7 @@ function AvailableList({ locale, t }: { locale: Locale; t: T }) {
       ) : (
         <ul className="flex flex-col gap-3">
           {orders.map((o) => (
-            <li key={o.id} className="flex flex-col gap-3 rounded-card bg-white/5 p-4">
+            <li key={o.id} data-order-id={o.id} className="flex flex-col gap-3 rounded-card bg-white/5 p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-col">
                   <span className="flex items-center gap-2 text-lg font-extrabold">

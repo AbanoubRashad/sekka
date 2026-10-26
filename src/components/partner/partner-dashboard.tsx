@@ -279,6 +279,7 @@ function OrderCard({
 
   return (
     <article
+      data-order-id={order.id}
       className={cn(
         "flex flex-col gap-3 rounded-card border-2 bg-card p-4 shadow-sm",
         order.status === "placed" ? "border-pink" : "border-line",

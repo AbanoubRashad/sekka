@@ -17,7 +17,8 @@
     "db:types": "supabase gen types typescript --local > src/types/db.types.ts",
     "db:seed:gen": "python scripts/gen_seed.py src/data/sample-catalog.json > supabase/seed.sql",
     "sample:photos": "node scripts/fetch-sample-photos.mjs",
-    "pwa:icons": "node scripts/gen-courier-icons.mjs"
+    "pwa:icons": "node scripts/gen-courier-icons.mjs",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -35,6 +36,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "@playwright/test": "1.56.1",
     "@tailwindcss/turbopack": "^4",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
