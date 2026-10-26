@@ -27,8 +27,12 @@ export type PartnerMenuItem = {
   id: string;
   nameAr: string;
   nameEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
   price: number;
   available: boolean;
+  popular: boolean;
+  image: string | null;
 };
 export type PartnerCategory = { id: string; nameAr: string; nameEn: string; items: PartnerMenuItem[] };
 
@@ -45,7 +49,7 @@ export async function loadPartnerDashboard(slug?: string) {
 
   const { data: owned } = await supabase
     .from("restaurants")
-    .select("id, slug, name_ar, name_en, is_open, avg_prep_minutes")
+    .select("id, slug, name_ar, name_en, is_open, avg_prep_minutes, cover_path")
     .eq("owner_id", user.id)
     .order("name_ar");
   if (!owned?.length) return { restaurants: [], restaurant: null } as const;
@@ -72,7 +76,9 @@ export async function loadPartnerDashboard(slug?: string) {
       .gte("delivered_at", today),
     supabase
       .from("menu_categories")
-      .select("id, name_ar, name_en, sort, menu_items(id, name_ar, name_en, price, is_available, sort)")
+      .select(
+        "id, name_ar, name_en, sort, menu_items(id, name_ar, name_en, description_ar, description_en, price, is_available, is_popular, image_path, sort, created_at)",
+      )
       .eq("restaurant_id", restaurant.id)
       .order("sort"),
   ]);
@@ -105,13 +111,17 @@ export async function loadPartnerDashboard(slug?: string) {
     nameAr: c.name_ar,
     nameEn: c.name_en,
     items: [...c.menu_items]
-      .sort((a, b) => a.sort - b.sort)
+      .sort((a, b) => a.sort - b.sort || a.created_at.localeCompare(b.created_at))
       .map((i) => ({
         id: i.id,
         nameAr: i.name_ar,
         nameEn: i.name_en,
+        descriptionAr: i.description_ar ?? "",
+        descriptionEn: i.description_en ?? "",
         price: i.price,
         available: i.is_available,
+        popular: i.is_popular,
+        image: i.image_path,
       })),
   }));
 
@@ -125,6 +135,7 @@ export async function loadPartnerDashboard(slug?: string) {
       nameEn: restaurant.name_en,
       isOpen: restaurant.is_open,
       prepMinutes: restaurant.avg_prep_minutes,
+      cover: restaurant.cover_path,
     },
     orders,
     menu,

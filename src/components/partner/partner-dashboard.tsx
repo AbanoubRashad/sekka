@@ -6,7 +6,8 @@ import { Bell, Bike, ChefHat, Clock, PackageCheck, Radio, Store } from "lucide-r
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { Button } from "@/components/ui/button";
-import { partnerTransition, setItemAvailability, setRestaurantOpen } from "@/lib/partner/actions";
+import { partnerTransition, setRestaurantOpen } from "@/lib/partner/actions";
+import { MenuEditor } from "@/components/partner/menu-editor";
 import type { PartnerCategory, PartnerOrder } from "@/lib/partner/data";
 import { useLiveRefresh } from "@/lib/realtime/use-live-refresh";
 import { playChime, useNow } from "@/lib/use-now";
@@ -28,6 +29,7 @@ type Props = {
     nameEn: string;
     isOpen: boolean;
     prepMinutes: number;
+    cover: string | null;
   };
   orders: PartnerOrder[];
   menu: PartnerCategory[];
@@ -167,7 +169,7 @@ export function PartnerDashboard({ locale, t, restaurants, restaurant, orders, m
           })}
         </div>
       ) : (
-        <MenuAvailability menu={menu} locale={locale} t={t} />
+        <MenuEditor restaurant={restaurant} menu={menu} locale={locale} t={t} />
       )}
     </div>
   );
@@ -435,67 +437,5 @@ function OrderCard({
         </p>
       ) : null}
     </article>
-  );
-}
-
-function MenuAvailability({ menu, locale, t }: { menu: PartnerCategory[]; locale: Locale; t: T }) {
-  const router = useRouter();
-  const [pending, start] = useTransition();
-  const [overrides, setOverrides] = useState<Record<string, boolean>>({});
-  const name = (x: { nameAr: string; nameEn: string }) => (locale === "ar" ? x.nameAr : x.nameEn);
-
-  function toggle(itemId: string, available: boolean) {
-    setOverrides((o) => ({ ...o, [itemId]: available }));
-    start(async () => {
-      const res = await setItemAvailability({ itemId, available });
-      if (!res.ok) setOverrides((o) => ({ ...o, [itemId]: !available }));
-      router.refresh();
-    });
-  }
-
-  return (
-    <div className="flex flex-col gap-5">
-      <p className="text-sm text-muted">{t.menuHint}</p>
-      {menu.map((c) => (
-        <section key={c.id} className="rounded-card border-2 border-line bg-card p-4">
-          <h2 className="mb-3 text-lg font-extrabold">{name(c)}</h2>
-          <ul className="grid gap-2 md:grid-cols-2">
-            {c.items.map((i) => {
-              const available = overrides[i.id] ?? i.available;
-              return (
-                <li
-                  key={i.id}
-                  className={cn(
-                    "flex items-center gap-3 rounded-button border-2 p-3",
-                    available ? "border-line" : "border-pink bg-pink-soft/50",
-                  )}
-                >
-                  <span className="flex min-w-0 flex-1 flex-col">
-                    <span className={cn("truncate font-bold", !available && "line-through decoration-2")}>
-                      {name(i)}
-                    </span>
-                    <span className="text-sm text-muted">{formatEGP(i.price, locale)}</span>
-                  </span>
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={available}
-                    aria-label={name(i)}
-                    disabled={pending && overrides[i.id] !== undefined && overrides[i.id] !== i.available}
-                    onClick={() => toggle(i.id, !available)}
-                    className={cn(
-                      "h-9 shrink-0 rounded-full px-3 text-sm font-bold",
-                      available ? "bg-mint text-violet" : "bg-pink text-white",
-                    )}
-                  >
-                    {available ? t.available : t.soldOut}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
-    </div>
   );
 }

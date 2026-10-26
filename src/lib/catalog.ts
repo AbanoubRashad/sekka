@@ -1,4 +1,6 @@
 import "server-only";
+import { cacheTag } from "next/cache";
+import { createSupabasePublicClient } from "@/lib/supabase/public";
 import { sampleCuisines, sampleRestaurants, type SampleRestaurant } from "@/lib/sample-catalog";
 import { zones } from "@/lib/zones";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -25,8 +27,86 @@ export async function getRestaurantSlugs(): Promise<string[]> {
   return sampleRestaurants.map((r) => r.slug);
 }
 
+/**
+ * One restaurant with its live menu. The menu, name, rating, prep time and minimum order
+ * come from the database (so the partner's menu editor shows up here); zone, cuisine,
+ * typical fee and hours still come from the sample catalog. Cached per slug and
+ * expired by the partner's edits through `restaurantTag(slug)`.
+ */
 export async function getRestaurantBySlug(slug: string): Promise<RestaurantDetail | null> {
-  return sampleRestaurants.find((r) => r.slug === slug) ?? null;
+  "use cache";
+  cacheTag(restaurantTag(slug));
+  const sample = sampleRestaurants.find((r) => r.slug === slug) ?? null;
+  if (!sample) return null;
+  const live = await loadLiveRestaurant(slug);
+  return live ? mergeLive(sample, live) : sample;
+}
+
+export function restaurantTag(slug: string) {
+  return `restaurant:${slug}`;
+}
+
+async function loadLiveRestaurant(slug: string) {
+  const supabase = createSupabasePublicClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("restaurants")
+    .select(
+      "id, name_ar, name_en, cover_path, rating_avg, rating_count, avg_prep_minutes, min_order, menu_categories(id, name_ar, name_en, sort, menu_items(id, name_ar, name_en, description_ar, description_en, price, image_path, is_popular, sort, created_at, option_groups(id, name_ar, name_en, min_select, max_select, options(id, name_ar, name_en, price_delta))))",
+    )
+    .eq("slug", slug)
+    .maybeSingle();
+  // A failed read keeps the page up with the sample menu rather than breaking it.
+  return error ? null : data;
+}
+
+type LiveRestaurant = NonNullable<Awaited<ReturnType<typeof loadLiveRestaurant>>>;
+
+function mergeLive(sample: RestaurantDetail, live: LiveRestaurant): RestaurantDetail {
+  const cover = live.cover_path ?? sample.cover;
+  const bySort = <T extends { sort: number }>(a: T, b: T) => a.sort - b.sort;
+  return {
+    ...sample,
+    name: { ar: live.name_ar, en: live.name_en },
+    cover,
+    rating: Number(live.rating_avg),
+    ratingCount: live.rating_count,
+    prepMinutes: live.avg_prep_minutes,
+    minOrder: live.min_order,
+    menu: [...live.menu_categories]
+      .sort(bySort)
+      .map((c) => ({
+        id: c.id,
+        name: { ar: c.name_ar, en: c.name_en },
+        items: [...c.menu_items]
+          .sort((a, b) => a.sort - b.sort || a.created_at.localeCompare(b.created_at))
+          .map((i) => ({
+            id: i.id,
+            name: { ar: i.name_ar, en: i.name_en },
+            description: { ar: i.description_ar ?? "", en: i.description_en ?? "" },
+            price: i.price,
+            popular: i.is_popular,
+            image: i.image_path ?? cover,
+            // no sort columns: required groups first, then cheapest option first
+            optionGroups: [...i.option_groups]
+              .sort((a, b) => b.min_select - a.min_select || a.name_en.localeCompare(b.name_en))
+              .map((g) => ({
+                id: g.id,
+                name: { ar: g.name_ar, en: g.name_en },
+                min: g.min_select,
+                max: g.max_select,
+                options: [...g.options]
+                  .sort((a, b) => a.price_delta - b.price_delta || a.name_en.localeCompare(b.name_en))
+                  .map((o) => ({
+                    id: o.id,
+                    name: { ar: o.name_ar, en: o.name_en },
+                    priceDelta: o.price_delta,
+                  })),
+              })),
+          })),
+      }))
+      .filter((c) => c.items.length > 0),
+  };
 }
 
 /** Zones that have at least one restaurant. */

@@ -1,7 +1,9 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { restaurantTag } from "@/lib/catalog";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
@@ -64,5 +66,162 @@ export async function setItemAvailability(input: z.infer<typeof availabilitySche
     .eq("id", parsed.data.itemId)
     .select("id");
   if (error || !data?.length) return { ok: false, error: error?.code ?? "not_found" };
+  return { ok: true };
+}
+
+// ---------- menu editor ----------
+// RLS limits every write to the restaurant's owner; a trigger keeps items inside that
+// restaurant's categories, and a check constraint limits photo URLs to our bucket.
+
+/** Expire the customer restaurant page so it shows the edit on the next visit. */
+async function expireRestaurantPage(
+  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
+  restaurantId: string,
+) {
+  const { data } = await supabase.from("restaurants").select("slug").eq("id", restaurantId).maybeSingle();
+  if (data) updateTag(restaurantTag(data.slug));
+}
+
+const text = (max: number) => z.string().trim().max(max);
+const imagePath = z
+  .string()
+  .regex(
+    /^(\/sample\/[a-z0-9/_-]+\.(webp|jpg|png)|https:\/\/[a-z0-9.-]+\/storage\/v1\/object\/public\/menu-images\/[0-9a-f-]{36}\/[A-Za-z0-9._-]+)$/,
+  )
+  .nullable();
+
+const itemSchema = z.object({
+  id: z.uuid().optional(),
+  restaurantId: z.uuid(),
+  categoryId: z.uuid(),
+  nameAr: text(80).min(1),
+  nameEn: text(80).min(1),
+  descriptionAr: text(240),
+  descriptionEn: text(240),
+  /** piasters */
+  price: z.number().int().min(0).max(1_000_000),
+  popular: z.boolean(),
+  image: imagePath,
+});
+export type MenuItemInput = z.infer<typeof itemSchema>;
+
+export async function saveMenuItem(input: MenuItemInput): Promise<ActionResult> {
+  const parsed = itemSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "invalid" };
+  const i = parsed.data;
+  const supabase = await createSupabaseServerClient();
+  const row = {
+    category_id: i.categoryId,
+    name_ar: i.nameAr,
+    name_en: i.nameEn,
+    description_ar: i.descriptionAr || null,
+    description_en: i.descriptionEn || null,
+    price: i.price,
+    is_popular: i.popular,
+    image_path: i.image,
+  };
+
+  let error;
+  if (i.id) {
+    ({ error } = await supabase
+      .from("menu_items")
+      .update(row)
+      .eq("id", i.id)
+      .eq("restaurant_id", i.restaurantId));
+  } else {
+    // new items go to the end of their category
+    const { data: last } = await supabase
+      .from("menu_items")
+      .select("sort")
+      .eq("category_id", i.categoryId)
+      .order("sort", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    ({ error } = await supabase
+      .from("menu_items")
+      .insert({ ...row, restaurant_id: i.restaurantId, sort: (last?.sort ?? 0) + 1 }));
+  }
+  if (error) return { ok: false, error: error.code ?? "failed" };
+  await expireRestaurantPage(supabase, i.restaurantId);
+  return { ok: true };
+}
+
+const deleteItemSchema = z.object({ id: z.uuid(), restaurantId: z.uuid() });
+
+/** Past orders keep their own copy of the name and price, so deleting is safe. */
+export async function deleteMenuItem(input: z.infer<typeof deleteItemSchema>): Promise<ActionResult> {
+  const parsed = deleteItemSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "invalid" };
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("menu_items")
+    .delete()
+    .eq("id", parsed.data.id)
+    .eq("restaurant_id", parsed.data.restaurantId)
+    .select("id");
+  if (error || !data?.length) return { ok: false, error: error?.code ?? "not_found" };
+  await expireRestaurantPage(supabase, parsed.data.restaurantId);
+  return { ok: true };
+}
+
+const categorySchema = z.object({
+  id: z.uuid().optional(),
+  restaurantId: z.uuid(),
+  nameAr: text(60).min(1),
+  nameEn: text(60).min(1),
+});
+
+export async function saveCategory(input: z.infer<typeof categorySchema>): Promise<ActionResult> {
+  const parsed = categorySchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "invalid" };
+  const c = parsed.data;
+  const supabase = await createSupabaseServerClient();
+  let error;
+  if (c.id) {
+    ({ error } = await supabase
+      .from("menu_categories")
+      .update({ name_ar: c.nameAr, name_en: c.nameEn })
+      .eq("id", c.id)
+      .eq("restaurant_id", c.restaurantId));
+  } else {
+    const { data: last } = await supabase
+      .from("menu_categories")
+      .select("sort")
+      .eq("restaurant_id", c.restaurantId)
+      .order("sort", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    ({ error } = await supabase.from("menu_categories").insert({
+      restaurant_id: c.restaurantId,
+      name_ar: c.nameAr,
+      name_en: c.nameEn,
+      sort: (last?.sort ?? 0) + 1,
+    }));
+  }
+  if (error) return { ok: false, error: error.code ?? "failed" };
+  await expireRestaurantPage(supabase, c.restaurantId);
+  return { ok: true };
+}
+
+const deleteCategorySchema = z.object({ id: z.uuid(), restaurantId: z.uuid() });
+
+/** Only empty categories can be deleted (deleting would otherwise take its items with it). */
+export async function deleteCategory(input: z.infer<typeof deleteCategorySchema>): Promise<ActionResult> {
+  const parsed = deleteCategorySchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "invalid" };
+  const supabase = await createSupabaseServerClient();
+  const { count } = await supabase
+    .from("menu_items")
+    .select("id", { count: "exact", head: true })
+    .eq("category_id", parsed.data.id);
+  if (count) return { ok: false, error: "not_empty" };
+  const { data, error } = await supabase
+    .from("menu_categories")
+    .delete()
+    .eq("id", parsed.data.id)
+    .eq("restaurant_id", parsed.data.restaurantId)
+    .select("id");
+  if (error || !data?.length) return { ok: false, error: error?.code ?? "not_found" };
+  await expireRestaurantPage(supabase, parsed.data.restaurantId);
   return { ok: true };
 }
