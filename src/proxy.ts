@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, isLocale, locales, type Locale } from "@/i18n/config";
+import { refreshSession } from "@/lib/supabase/proxy-session";
 
 const LOCALE_COOKIE = "sekka-locale";
 
@@ -19,10 +20,10 @@ function preferredLocale(request: NextRequest): Locale {
   return match ? (match.lang as Locale) : defaultLocale;
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hasLocale = locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`));
-  if (hasLocale) return NextResponse.next();
+  if (hasLocale) return refreshSession(request);
 
   const url = request.nextUrl.clone();
   url.pathname = `/${preferredLocale(request)}${pathname === "/" ? "" : pathname}`;

@@ -9,7 +9,11 @@ Phases (7 weeks).
   - [x] Item dialog with option groups (min/max), quantity and notes; quick add for items without options
   - [x] Guest cart in localStorage (single restaurant, switch confirmation, min order, fee breakdown), header cart link
   - [ ] Address search + picker, area and cuisine SEO pages, sitemap
-  - [ ] Sign-in at checkout, `place_order` (COD), confirmation, orders history (needs the database running)
+  - [x] Sign-in at checkout (email/password + one-tap demo accounts), cart survives sign-in, saved addresses + add address
+  - [x] `place_order` RPC (COD): server-side repricing, idempotency, zone + min-order + option rules; exact `delivery_quote` at checkout, out-of-zone addresses blocked
+  - [x] Order page with status timeline and realtime updates; orders history
+  - [ ] Phone OTP sign-in (needs an SMS provider)
+  - [ ] Enforce opening hours in `place_order`
 - [ ] **Phase 2 — Partner dashboard (week 4)**
 - [ ] **Phase 3 — Courier section + dispatch (week 5)**
 - [ ] **Phase 4 — Live tracking + demo (week 6)**

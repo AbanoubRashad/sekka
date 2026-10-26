@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import type { Database } from "@/types/db.types";
 
 export function supabaseEnv() {
@@ -13,6 +14,8 @@ export function supabaseEnv() {
 export async function createSupabaseServerClient() {
   const env = supabaseEnv();
   if (!env) throw new Error("Supabase environment variables are missing (see .env.example).");
+  // The auth client reads the clock (token expiry); mark the render as request-time first.
+  await connection();
   const cookieStore = await cookies();
   return createServerClient<Database>(env.url, env.key, {
     cookies: {

@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { Button } from "@/components/ui/button";
 import { HeaderCartLink } from "@/components/cart/header-cart-link";
+import { HeaderAccount, SignInButton } from "@/components/layout/header-account";
 
 export async function SiteHeader() {
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -13,10 +15,10 @@ export async function SiteHeader() {
           {dict.brand.name}
         </Link>
         <nav aria-label={dict.nav.main} className="flex flex-wrap gap-6 text-base">
-          <a href="#restaurants">{dict.nav.restaurants}</a>
-          <a href="#areas">{dict.nav.areas}</a>
-          <a href="#how">{dict.nav.how}</a>
-          <a href="#partners">{dict.nav.joinRestaurant}</a>
+          <a href={`/${locale}#restaurants`}>{dict.nav.restaurants}</a>
+          <a href={`/${locale}#areas`}>{dict.nav.areas}</a>
+          <a href={`/${locale}#how`}>{dict.nav.how}</a>
+          <a href={`/${locale}#partners`}>{dict.nav.joinRestaurant}</a>
         </nav>
         <div className="ms-auto flex items-center gap-2">
           <HeaderCartLink locale={locale} label={dict.cart.open} />
@@ -30,9 +32,9 @@ export async function SiteHeader() {
               {dict.nav.language}
             </Link>
           </Button>
-          <Button size="sm" className="bg-butter text-violet hover:bg-[#fff0a0]">
-            {dict.nav.signIn}
-          </Button>
+          <Suspense fallback={<SignInButton locale={locale} label={dict.auth.signIn} />}>
+            <HeaderAccount locale={locale} t={dict.auth} />
+          </Suspense>
         </div>
       </div>
     </header>

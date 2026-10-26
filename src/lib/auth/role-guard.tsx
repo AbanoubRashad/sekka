@@ -33,6 +33,11 @@ export async function RoleGuard({ role, children }: { role: Role; children: Reac
       <p className="text-lg font-semibold">
         {access.reason === "not-configured" ? dict.auth.notConfigured : dict.auth.required}
       </p>
+      {access.reason === "required" ? (
+        <Link href={`/${locale}/sign-in`} className="rounded-button bg-violet px-5 py-3 font-bold text-mint">
+          {dict.auth.signIn}
+        </Link>
+      ) : null}
       <Link href={`/${locale}`} className="font-bold underline underline-offset-4">
         {dict.sections.backHome}
       </Link>
