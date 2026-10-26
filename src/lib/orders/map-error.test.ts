@@ -13,4 +13,11 @@ describe("mapOrderError", () => {
     expect(mapOrderError("42501", "permission denied")).toBe("auth");
     expect(mapOrderError(undefined, "network")).toBe("failed");
   });
+
+  it("maps apply_promo errors", () => {
+    expect(mapOrderError("22023", "promo code not found")).toBe("promo_invalid");
+    expect(mapOrderError("22023", "promo code expired")).toBe("promo_expired");
+    expect(mapOrderError("22023", "promo code used up")).toBe("promo_used");
+    expect(mapOrderError("22023", "promo code needs a bigger order")).toBe("promo_min");
+  });
 });

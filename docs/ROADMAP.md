@@ -33,6 +33,8 @@ Phases (7 weeks).
 - [ ] **Phase 5 — Payments, polish and launch (week 7)**
   - [x] Production build clean (PPR on all routes), 390 px / 1440 px overflow check, security advisor review
   - [x] README for the portfolio, docs updated
+  - [x] Promo codes: preview at checkout (`check_promo`), applied in `place_order`; expiry, minimum, per-customer and total limits (race-safe row lock)
+  - [x] Ratings: stars for food and courier + comment on delivered orders (`rate_order`), averages kept up to date; pgTAP `04_promos_ratings`
   - [ ] Card / wallet payments with Paymob (needs a merchant account; UI already shows "soon")
   - [ ] Hosted map tiles (MapTiler/Stadia) instead of the public OSM server
   - [ ] Turn on leaked-password protection in Supabase Auth

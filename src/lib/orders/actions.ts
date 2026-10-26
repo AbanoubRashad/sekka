@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { mapOrderError, type OrderError } from "./errors";
+import { mapOrderError, type OrderError, type PromoError } from "./errors";
 
 const placeOrderSchema = z.object({
   restaurantId: z.uuid(),
@@ -10,6 +10,7 @@ const placeOrderSchema = z.object({
   paymentMethod: z.enum(["cash", "card", "wallet"]),
   idempotencyKey: z.string().min(8).max(64),
   locale: z.enum(["ar", "en"]),
+  promoCode: z.string().trim().max(32).optional(),
   items: z
     .array(
       z.object({
@@ -39,6 +40,7 @@ export async function placeOrderAction(input: PlaceOrderInput): Promise<PlaceOrd
       payment_method: d.paymentMethod,
       idempotency_key: d.idempotencyKey,
       locale: d.locale,
+      ...(d.promoCode ? { promo_code: d.promoCode } : {}),
       items: d.items.map((i) => ({
         menu_item_id: i.itemId,
         quantity: i.quantity,
@@ -101,4 +103,56 @@ export async function quoteDeliveryAction(input: z.infer<typeof quoteSchema>): P
   if (error || !data) return { ok: false };
   const q = data as unknown as { fee: number; in_zone: boolean };
   return { ok: true, fee: q.fee, inZone: q.in_zone };
+}
+
+const promoSchema = z.object({
+  code: z.string().trim().min(1).max(32),
+  subtotal: z.number().int().min(0),
+  deliveryFee: z.number().int().min(0),
+});
+export type PromoResult =
+  { ok: true; code: string; discount: number } | { ok: false; error: PromoError | "auth" | "failed" };
+
+/** Preview of a promo code at checkout; place_order applies it again with the real prices. */
+export async function checkPromoAction(input: z.infer<typeof promoSchema>): Promise<PromoResult> {
+  const parsed = promoSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "promo_invalid" };
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase.rpc("check_promo", {
+    p_code: parsed.data.code,
+    p_subtotal: parsed.data.subtotal,
+    p_delivery_fee: parsed.data.deliveryFee,
+  });
+  if (error || !data) {
+    const mapped = mapOrderError(error?.code, error?.message ?? "");
+    return {
+      ok: false,
+      error: mapped.startsWith("promo") || mapped === "auth" ? (mapped as PromoError | "auth") : "failed",
+    };
+  }
+  const p = data as unknown as { code: string; discount: number };
+  return { ok: true, code: p.code, discount: p.discount };
+}
+
+const rateSchema = z.object({
+  orderId: z.uuid(),
+  restaurantStars: z.number().int().min(1).max(5),
+  courierStars: z.number().int().min(1).max(5).optional(),
+  comment: z.string().trim().max(500),
+});
+export type RateResult = { ok: true } | { ok: false; error: "already" | "failed" };
+
+export async function rateOrderAction(input: z.infer<typeof rateSchema>): Promise<RateResult> {
+  const parsed = rateSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "failed" };
+  const r = parsed.data;
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.rpc("rate_order", {
+    p_order_id: r.orderId,
+    p_restaurant_stars: r.restaurantStars,
+    ...(r.courierStars ? { p_courier_stars: r.courierStars } : {}),
+    ...(r.comment ? { p_comment: r.comment } : {}),
+  });
+  if (error) return { ok: false, error: error.code === "23505" ? "already" : "failed" };
+  return { ok: true };
 }

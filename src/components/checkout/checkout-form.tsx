@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Banknote, CreditCard, MapPin, Plus } from "lucide-react";
+import { Banknote, CreditCard, MapPin, Plus, TicketPercent, X } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { Button } from "@/components/ui/button";
@@ -14,8 +14,10 @@ import { cartTotals, emptyCart } from "@/lib/cart/cart-logic";
 import { setCart, useCart } from "@/lib/cart/cart-store";
 import {
   addAddressAction,
+  checkPromoAction,
   placeOrderAction,
   quoteDeliveryAction,
+  type PromoResult,
   type QuoteResult,
 } from "@/lib/orders/actions";
 import type { OrderError } from "@/lib/orders/errors";
@@ -55,6 +57,9 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
   const [quote, setQuote] = useState<QuoteResult | null>(null);
   const [zoneSlug, setZoneSlug] = useState(zones[0]?.slug ?? "");
   const [pin, setPin] = useState<LatLng>(() => centerOf(zones[0]?.slug));
+  const [promoInput, setPromoInput] = useState("");
+  const [promo, setPromo] = useState<PromoResult | null>(null);
+  const [checkingPromo, startPromoCheck] = useTransition();
   const restaurantId = cart.restaurant?.id;
 
   // Ask the database for the exact delivery fee whenever the address changes.
@@ -71,7 +76,23 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
 
   const base = cartTotals(cart);
   const exactFee = quote?.ok && quote.inZone ? quote.fee : undefined;
-  const total = base.subtotal + (exactFee ?? base.deliveryFee);
+  const fee = exactFee ?? base.deliveryFee;
+  const appliedCode = promo?.ok ? promo.code : null;
+
+  // Re-check an applied code when the cart or fee changes (the discount or minimum may move).
+  useEffect(() => {
+    if (!appliedCode) return;
+    let stale = false;
+    checkPromoAction({ code: appliedCode, subtotal: base.subtotal, deliveryFee: fee }).then((p) => {
+      if (!stale) setPromo(p);
+    });
+    return () => {
+      stale = true;
+    };
+  }, [appliedCode, base.subtotal, fee]);
+
+  const discount = promo?.ok ? promo.discount : 0;
+  const total = base.subtotal + fee - discount;
   const belowMinimum = base.belowMinimum;
   const outsideZone = quote?.ok === true && !quote.inZone;
 
@@ -97,6 +118,7 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
         paymentMethod: "cash",
         idempotencyKey,
         locale,
+        promoCode: appliedCode ?? undefined,
         items: cart.lines.map((l) => ({
           itemId: l.itemId,
           quantity: l.quantity,
@@ -128,6 +150,19 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
       setAddressId(result.addressId);
       router.refresh();
     });
+  }
+
+  function applyPromo(form: FormData) {
+    const code = String(form.get("promo") ?? "").trim();
+    if (!code) return;
+    startPromoCheck(async () => {
+      setPromo(await checkPromoAction({ code, subtotal: base.subtotal, deliveryFee: fee }));
+    });
+  }
+
+  function removePromo() {
+    setPromo(null);
+    setPromoInput("");
   }
 
   function pickZone(slug: string) {
@@ -291,7 +326,58 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
         <h2 id="summary-title" className="mb-3 text-xl font-extrabold">
           {tc.summary}
         </h2>
-        <CartPanel locale={locale} t={t.cart} showContinue={false} deliveryFee={exactFee} />
+        <CartPanel
+          locale={locale}
+          t={t.cart}
+          showContinue={false}
+          deliveryFee={exactFee}
+          discount={discount}
+        />
+
+        <div className="mt-4 border-t-2 border-line pt-4">
+          {promo?.ok ? (
+            <div className="flex items-center gap-2 rounded-button border-2 border-dashed border-violet bg-mint-soft p-3">
+              <TicketPercent aria-hidden="true" className="size-5 shrink-0" />
+              <p className="flex-1 text-sm font-bold" role="status">
+                {fill(tc.promoApplied, { code: promo.code, amount: formatEGP(promo.discount, locale) })}
+              </p>
+              <Button variant="ghost" size="icon" onClick={removePromo} aria-label={tc.promoRemove}>
+                <X aria-hidden="true" className="size-4" />
+              </Button>
+            </div>
+          ) : (
+            <form action={applyPromo} className="flex flex-col gap-2">
+              <label htmlFor="promo" className="flex items-center gap-2 text-sm font-semibold">
+                <TicketPercent aria-hidden="true" className="size-4" />
+                {tc.promo}
+              </label>
+              <div className="flex gap-2">
+                <input
+                  id="promo"
+                  name="promo"
+                  value={promoInput}
+                  onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                  placeholder={tc.promoPlaceholder}
+                  maxLength={32}
+                  autoComplete="off"
+                  dir="ltr"
+                  aria-describedby="promo-status"
+                  className="h-11 min-w-0 flex-1 rounded-button border-2 border-line bg-card px-3 font-mono tracking-wider uppercase focus:border-violet focus:outline-none"
+                />
+                <Button type="submit" variant="dark" disabled={checkingPromo || !promoInput.trim()}>
+                  {tc.promoApply}
+                </Button>
+              </div>
+              <p id="promo-status" role="status" className="min-h-5 text-sm font-semibold text-pink-ink">
+                {checkingPromo ? (
+                  <span className="text-muted">{tc.promoChecking}</span>
+                ) : promo && !promo.ok ? (
+                  tc.promoErrors[promo.error]
+                ) : null}
+              </p>
+            </form>
+          )}
+        </div>
         <p
           role="alert"
           aria-live="assertive"

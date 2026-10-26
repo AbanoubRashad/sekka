@@ -11,6 +11,7 @@ import { StatusTimeline } from "@/components/orders/status-timeline";
 import { OrderLiveRefresh } from "@/components/orders/order-live-refresh";
 import { OrderTracking, type TrackingData } from "@/components/tracking/order-tracking";
 import { DemoDriver } from "@/components/demo/demo-driver";
+import { RateOrder, RatedStars } from "@/components/orders/rate-order";
 import { getSessionUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatEGP, formatNumber } from "@/lib/format";
@@ -73,7 +74,7 @@ async function OrderContent({
   const { data: order } = await supabase
     .from("orders")
     .select(
-      "id, number, status, subtotal, delivery_fee, discount, total, payment_method, address_snapshot, cancel_reason, placed_at, restaurants(name_ar, name_en, slug, cover_path), order_items(id, name_snapshot, quantity, unit_price_snapshot, line_total, options_snapshot, notes), order_events(to_status, created_at)",
+      "id, number, status, subtotal, delivery_fee, discount, total, payment_method, address_snapshot, cancel_reason, placed_at, restaurants(name_ar, name_en, slug, cover_path), order_items(id, name_snapshot, quantity, unit_price_snapshot, line_total, options_snapshot, notes), order_events(to_status, created_at), ratings(restaurant_stars, courier_stars, comment)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -99,6 +100,9 @@ async function OrderContent({
   const address = order.address_snapshot as Record<string, string | null>;
   const money = (p: number) => formatEGP(p, locale);
   const isOpen = status !== "delivered" && status !== "cancelled";
+  const restaurantName = restaurant ? (locale === "ar" ? restaurant.name_ar : restaurant.name_en) : "";
+  const courier = tracking?.courier ?? null;
+  const rating = order.ratings;
 
   return (
     <>
@@ -164,6 +168,45 @@ async function OrderContent({
               ) : null}
             </section>
           )}
+
+          {status === "delivered" && !rating ? (
+            <RateOrder
+              orderId={order.id}
+              locale={locale}
+              t={t.rate}
+              restaurantName={restaurantName}
+              courierName={courier ? courier.name : null}
+            />
+          ) : null}
+
+          {rating ? (
+            <section aria-labelledby="rated-title" className="rounded-card border-2 border-line bg-card p-5">
+              <h2 id="rated-title" className="mb-3 text-xl font-extrabold">
+                {t.rate.yourRating}
+              </h2>
+              <div className="flex flex-col gap-2">
+                <RatedStars
+                  stars={rating.restaurant_stars}
+                  label={fill(t.rate.restaurant, { name: restaurantName })}
+                  locale={locale}
+                  t={t.rate}
+                />
+                {rating.courier_stars ? (
+                  <RatedStars
+                    stars={rating.courier_stars}
+                    label={
+                      courier?.name ? fill(t.rate.courier, { name: courier.name }) : t.rate.courierFallback
+                    }
+                    locale={locale}
+                    t={t.rate}
+                  />
+                ) : null}
+                {rating.comment ? (
+                  <p className="mt-1 rounded-button bg-paper p-3 text-sm">“{rating.comment}”</p>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
 
           {isOpen && tracking ? (
             <OrderTracking
@@ -250,6 +293,12 @@ async function OrderContent({
                 <dt className="text-muted">{dict.cart.delivery}</dt>
                 <dd>{money(order.delivery_fee)}</dd>
               </div>
+              {order.discount > 0 ? (
+                <div className="flex justify-between font-semibold text-mint-ink">
+                  <dt>{t.discount}</dt>
+                  <dd>−{money(order.discount)}</dd>
+                </div>
+              ) : null}
               <div className="flex justify-between border-t-2 border-line pt-2 text-lg font-extrabold">
                 <dt>{dict.cart.total}</dt>
                 <dd>{money(order.total)}</dd>

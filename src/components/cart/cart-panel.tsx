@@ -21,6 +21,8 @@ type CartPanelProps = {
   showContinue?: boolean;
   /** Exact fee for the chosen address (checkout); otherwise the restaurant's typical fee is shown as an estimate. */
   deliveryFee?: number;
+  /** Promo discount accepted at checkout. */
+  discount?: number;
   className?: string;
 };
 
@@ -31,12 +33,13 @@ export function CartPanel({
   currentRestaurantId,
   showContinue = true,
   deliveryFee,
+  discount = 0,
   className,
 }: CartPanelProps) {
   const cart = useCart();
   const base = cartTotals(cart);
-  const totals =
-    deliveryFee === undefined ? base : { ...base, deliveryFee, total: base.subtotal + deliveryFee };
+  const fee = deliveryFee ?? base.deliveryFee;
+  const totals = { ...base, deliveryFee: fee, total: base.subtotal + fee - discount };
   const money = (p: number) => formatEGP(p, locale);
   const fromElsewhere = cart.restaurant && currentRestaurantId && cart.restaurant.id !== currentRestaurantId;
 
@@ -114,6 +117,12 @@ export function CartPanel({
           <dt className="text-muted">{deliveryFee === undefined ? t.deliveryEstimate : t.delivery}</dt>
           <dd>{money(totals.deliveryFee)}</dd>
         </div>
+        {discount > 0 ? (
+          <div className="flex justify-between font-semibold text-mint-ink">
+            <dt>{t.discount}</dt>
+            <dd>−{money(discount)}</dd>
+          </div>
+        ) : null}
         <div className="flex justify-between border-t-2 border-line pt-3 text-lg font-extrabold">
           <dt>{t.total}</dt>
           <dd>{money(totals.total)}</dd>

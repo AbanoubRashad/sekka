@@ -146,7 +146,8 @@
     "goToRestaurant": "Go to restaurant",
     "count": "{n} items",
     "open": "Open cart",
-    "deliveryEstimate": "Delivery (estimate)"
+    "deliveryEstimate": "Delivery (estimate)",
+    "discount": "Promo discount"
   },
   "checkout": {
     "title": "Checkout",
@@ -181,13 +182,31 @@
       "payment": "That payment method isn't available yet.",
       "auth": "Please sign in first.",
       "invalid": "Some order details are missing.",
-      "failed": "Something went wrong. Try again."
+      "failed": "Something went wrong. Try again.",
+      "promo_invalid": "This code doesn't exist.",
+      "promo_expired": "This code has expired.",
+      "promo_used": "You've already used this code as many times as allowed.",
+      "promo_min": "Your order needs to be bigger for this code."
     },
     "mapHint": "Drag the pin to your exact door",
     "mapUseLocation": "My location",
     "mapLocating": "Finding you…",
     "mapOutside": "The pin is outside our delivery areas. Move it inside a marked area.",
-    "mapDenied": "We couldn't get your location. Move the pin by hand."
+    "mapDenied": "We couldn't get your location. Move the pin by hand.",
+    "promo": "Have a promo code?",
+    "promoPlaceholder": "e.g. SEKKA3",
+    "promoApply": "Apply",
+    "promoRemove": "Remove code",
+    "promoApplied": "{code} applied, you save {amount}",
+    "promoChecking": "Checking the code…",
+    "promoErrors": {
+      "promo_invalid": "This code doesn't exist.",
+      "promo_expired": "This code has expired.",
+      "promo_used": "You've already used this code as many times as allowed.",
+      "promo_min": "Your order needs to be bigger for this code.",
+      "auth": "Please sign in first.",
+      "failed": "We couldn't check the code. Try again."
+    }
   },
   "orders": {
     "title": "My orders",
@@ -199,7 +218,7 @@
     "placedTitle": "Your order reached the restaurant",
     "placedBody": "The restaurant will confirm it in a few minutes. This page updates by itself.",
     "deliveredTitle": "Enjoy your meal",
-    "deliveredBody": "Your order was delivered. Rating is coming here soon.",
+    "deliveredBody": "Your order was delivered. Tell us how it went — it takes a minute.",
     "live": "Live",
     "timeline": "Order status",
     "status": {
@@ -224,6 +243,22 @@
       "preparing": "The kitchen is preparing your food now.",
       "ready": "Your food is ready and a courier is picking it up.",
       "picked_up": "The courier has your order and is on the way. Have your delivery code ready."
+    },
+    "discount": "Discount",
+    "rate": {
+      "title": "How was your order?",
+      "restaurant": "Food from {name}",
+      "courier": "Courier {name}",
+      "courierFallback": "The courier",
+      "star": "{n} of 5",
+      "comment": "Comment (optional)",
+      "commentPlaceholder": "Was the food hot? Packed well?",
+      "submit": "Send rating",
+      "sending": "Sending…",
+      "thanks": "Thank you! Your rating helps everyone choose better.",
+      "yourRating": "Your rating",
+      "already": "This order was already rated.",
+      "failed": "The rating didn't go through. Try again."
     }
   },
   "seo": {
