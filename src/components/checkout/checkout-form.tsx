@@ -20,6 +20,8 @@ import {
 } from "@/lib/orders/actions";
 import type { OrderError } from "@/lib/orders/errors";
 import { formatEGP } from "@/lib/format";
+import { zoneAt, zoneCenter, zones as zoneShapes } from "@/lib/zones";
+import { LocationPicker, type LatLng } from "@/components/checkout/location-picker";
 import { cn, fill } from "@/lib/utils";
 
 export type CheckoutAddress = {
@@ -51,6 +53,8 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
   const [idempotencyKey] = useState(() => crypto.randomUUID());
   const [pending, startTransition] = useTransition();
   const [quote, setQuote] = useState<QuoteResult | null>(null);
+  const [zoneSlug, setZoneSlug] = useState(zones[0]?.slug ?? "");
+  const [pin, setPin] = useState<LatLng>(() => centerOf(zones[0]?.slug));
   const restaurantId = cart.restaurant?.id;
 
   // Ask the database for the exact delivery fee whenever the address changes.
@@ -115,6 +119,8 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
         floor: String(form.get("floor") ?? ""),
         apartment: String(form.get("apartment") ?? ""),
         landmark: String(form.get("landmark") ?? ""),
+        lat: pin.lat,
+        lng: pin.lng,
       });
       if (!result.ok) return setError("addressFailed");
       setError(null);
@@ -122,6 +128,17 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
       setAddressId(result.addressId);
       router.refresh();
     });
+  }
+
+  function pickZone(slug: string) {
+    setZoneSlug(slug);
+    setPin(centerOf(slug));
+  }
+
+  function movePin(point: LatLng) {
+    setPin(point);
+    const inside = zoneAt(point.lat, point.lng);
+    if (inside && zones.some((z) => z.slug === inside.slug)) setZoneSlug(inside.slug);
   }
 
   const shownError = error ?? (outsideZone ? "outside_zone" : null);
@@ -199,6 +216,8 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
                   id="zone"
                   name="zone"
                   required
+                  value={zoneSlug}
+                  onChange={(e) => pickZone(e.target.value)}
                   className="h-13 rounded-button border-2 border-line bg-card px-3 text-base focus:border-violet focus:outline-none"
                 >
                   {zones.map((z) => (
@@ -214,7 +233,19 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
               <div className="sm:col-span-2">
                 <Input label={tc.landmark} name="landmark" maxLength={120} />
               </div>
-              <p className="text-xs text-muted sm:col-span-2">{tc.mapSoon}</p>
+              <div className="sm:col-span-2">
+                <LocationPicker
+                  value={pin}
+                  onChange={movePin}
+                  labels={{
+                    hint: tc.mapHint,
+                    useLocation: tc.mapUseLocation,
+                    locating: tc.mapLocating,
+                    outside: tc.mapOutside,
+                    denied: tc.mapDenied,
+                  }}
+                />
+              </div>
               <div className="flex gap-2 sm:col-span-2">
                 <Button type="submit" variant="dark" disabled={pending}>
                   {tc.saveAddress}
@@ -286,4 +317,10 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
       </aside>
     </div>
   );
+}
+
+/** Centre of an area, falling back to the first zone (Cairo-ish) when unknown. */
+function centerOf(slug: string | undefined): LatLng {
+  const zone = zoneShapes.find((z) => z.slug === slug) ?? zoneShapes[0];
+  return zoneCenter(zone);
 }

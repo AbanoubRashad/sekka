@@ -161,7 +161,6 @@
     "landmark": "Landmark",
     "saveAddress": "Save address",
     "cancel": "Cancel",
-    "mapSoon": "Picking the spot on a map is coming soon; for now choose the area and fill in the details.",
     "payment": "Payment",
     "cash": "Cash on delivery",
     "card": "Card or wallet",
@@ -180,7 +179,12 @@
       "auth": "Please sign in first.",
       "invalid": "Some order details are missing.",
       "failed": "Something went wrong. Try again."
-    }
+    },
+    "mapHint": "Drag the pin to your exact door",
+    "mapUseLocation": "My location",
+    "mapLocating": "Finding you…",
+    "mapOutside": "The pin is outside our delivery areas. Move it inside a marked area.",
+    "mapDenied": "We couldn't get your location. Move the pin by hand."
   },
   "orders": {
     "title": "My orders",

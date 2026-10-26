@@ -59,6 +59,9 @@ const addressSchema = z.object({
   floor: z.string().trim().max(20),
   apartment: z.string().trim().max(20),
   landmark: z.string().trim().max(120),
+  // Pin from the map; optional so the area centre is used when the map didn't load.
+  lat: z.number().min(22).max(32).optional(),
+  lng: z.number().min(24).max(37).optional(),
 });
 
 export type AddAddressResult = { ok: true; addressId: string } | { ok: false };
@@ -76,6 +79,7 @@ export async function addAddressAction(input: z.infer<typeof addressSchema>): Pr
       floor: a.floor,
       apartment: a.apartment,
       landmark: a.landmark,
+      ...(a.lat !== undefined && a.lng !== undefined ? { lat: a.lat, lng: a.lng } : {}),
     },
   });
   if (error || !data) return { ok: false };

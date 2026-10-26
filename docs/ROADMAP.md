@@ -10,7 +10,7 @@ Phases (7 weeks).
   - [x] Guest cart in localStorage (single restaurant, switch confirmation, min order, fee breakdown), header cart link
   - [x] Area, cuisine and area × cuisine landing pages (SSG, canonical + hreflang, BreadcrumbList + ItemList JSON-LD, cross links); `sitemap.xml` (114 URLs) and `robots.txt`
   - [x] Home area search (typed area or browser location → area page) and "where we deliver" section
-  - [ ] Map pin picker when adding an address
+  - [x] Map pin picker when adding an address (Leaflet + OSM, zones drawn, "my location", exact point saved)
   - [x] Sign-in at checkout (email/password + one-tap demo accounts), cart survives sign-in, saved addresses + add address
   - [x] `place_order` RPC (COD): server-side repricing, idempotency, zone + min-order + option rules; exact `delivery_quote` at checkout, out-of-zone addresses blocked
   - [x] Order page with status timeline and realtime updates; orders history

@@ -41,3 +41,11 @@ Order items copy name, unit price and chosen options, and the order copies the a
 ## Guests can browse
 
 Approved restaurants, menus, options, zones and opening hours are readable by `anon`. This enables server-rendered SEO pages and checkout-only sign-in.
+
+## Unknown landing-page slugs (2026-10-26)
+
+Area and cuisine pages are prerendered with `generateStaticParams`. `dynamicParams = false` isn't allowed with Cache Components, so an unknown slug renders the not-found UI inside the Suspense boundary (HTTP 200 + `<meta name="robots" content="noindex">`). Search engines drop these; if a hard 404 status is needed later, validate the slug in `proxy.ts`.
+
+## Map tiles (2026-10-26)
+
+The address picker uses Leaflet with the public OpenStreetMap tile server (attribution shown). That is fine for development and a portfolio demo; before real traffic, switch to a hosted tile provider (MapTiler, Stadia, or Mapbox) per the OSM tile usage policy. Zones are drawn from `src/lib/zones.ts`, which mirrors `public.zones`.
