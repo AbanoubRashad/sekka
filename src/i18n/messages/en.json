@@ -123,7 +123,9 @@
     "conflictConfirm": "Clear cart and continue",
     "cancel": "Cancel",
     "added": "Added to cart",
-    "sampleNote": "Menu and photos are sample data for the demo."
+    "sampleNote": "Menu and photos are sample data for the demo.",
+    "soldOut": "Sold out today",
+    "closedNow": "This restaurant is closed right now. Browse the menu and order when it opens."
   },
   "cart": {
     "title": "Your cart",

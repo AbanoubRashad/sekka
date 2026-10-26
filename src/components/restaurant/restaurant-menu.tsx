@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Dialog } from "radix-ui";
-import { Plus, ShoppingBag, X } from "lucide-react";
+import { Clock, Plus, ShoppingBag, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CartPanel } from "@/components/cart/cart-panel";
@@ -11,6 +11,7 @@ import { addLine, cartTotals, itemCount, lineKey, replaceWith, type CartLine } f
 import { setCart, useCart } from "@/lib/cart/cart-store";
 import { formatEGP, formatNumber } from "@/lib/format";
 import { cn, fill } from "@/lib/utils";
+import { useLiveMenu } from "@/lib/use-live-menu";
 import { ItemDialog } from "./item-dialog";
 import type { MenuContext, MenuItem, MenuRestaurant } from "./types";
 
@@ -29,6 +30,8 @@ export function RestaurantMenu({ restaurant, locale, t }: RestaurantMenuProps) {
   const [toast, setToast] = useState<string | null>(null);
   const active = useScrollSpy(restaurant.menu.map((c) => sectionId(c.id)));
   const { menu, ...cartRestaurant } = restaurant;
+  const live = useLiveMenu(restaurant.id);
+  const closed = live.isOpen === false;
 
   useEffect(() => {
     if (!toast) return;
@@ -48,6 +51,7 @@ export function RestaurantMenu({ restaurant, locale, t }: RestaurantMenuProps) {
   }
 
   function quickAdd(item: MenuItem) {
+    if (closed || live.soldOut.has(item.id)) return;
     // Items without options go straight to the cart; the rest open the dialog.
     if (item.optionGroups.length) return setOpenItem(item);
     add({
@@ -104,6 +108,15 @@ export function RestaurantMenu({ restaurant, locale, t }: RestaurantMenuProps) {
 
       {/* items */}
       <div className="flex min-w-0 flex-col gap-10">
+        {closed ? (
+          <p
+            role="status"
+            className="flex items-center gap-3 rounded-card bg-pink-soft p-4 font-bold text-pink-ink"
+          >
+            <Clock aria-hidden="true" className="size-5 shrink-0" />
+            {t.restaurant.closedNow}
+          </p>
+        ) : null}
         {menu.map((c) => (
           <section
             key={c.id}
@@ -121,7 +134,9 @@ export function RestaurantMenu({ restaurant, locale, t }: RestaurantMenuProps) {
                     item={item}
                     locale={locale}
                     t={t}
-                    onOpen={() => setOpenItem(item)}
+                    soldOut={live.soldOut.has(item.id)}
+                    disabled={closed}
+                    onOpen={() => !closed && !live.soldOut.has(item.id) && setOpenItem(item)}
                     onQuickAdd={() => quickAdd(item)}
                   />
                 </li>
@@ -238,10 +253,24 @@ function ItemCard({
   t,
   onOpen,
   onQuickAdd,
-}: MenuContext & { item: MenuItem; onOpen: () => void; onQuickAdd: () => void }) {
+  soldOut = false,
+  disabled = false,
+}: MenuContext & {
+  item: MenuItem;
+  onOpen: () => void;
+  onQuickAdd: () => void;
+  soldOut?: boolean;
+  disabled?: boolean;
+}) {
   const name = item.name[locale];
+  const blocked = soldOut || disabled;
   return (
-    <article className="group relative flex h-full items-stretch gap-4 rounded-card border-2 border-line bg-card p-3 transition-colors hover:border-mint">
+    <article
+      className={cn(
+        "group relative flex h-full items-stretch gap-4 rounded-card border-2 border-line bg-card p-3 transition-colors",
+        blocked ? "opacity-60" : "hover:border-mint",
+      )}
+    >
       <button
         type="button"
         onClick={onOpen}
@@ -256,13 +285,21 @@ function ItemCard({
           ) : null}
         </span>
         <span className="line-clamp-2 text-sm text-muted">{item.description[locale]}</span>
-        <span className="mt-auto pt-2 font-extrabold">{formatEGP(item.price, locale)}</span>
+        <span className="mt-auto flex items-center gap-2 pt-2 font-extrabold">
+          {formatEGP(item.price, locale)}
+          {soldOut ? (
+            <Badge tone="alert" className="px-2 py-0.5 text-[11px]">
+              {t.restaurant.soldOut}
+            </Badge>
+          ) : null}
+        </span>
       </button>
       <div className="relative size-28 shrink-0">
         <Image src={item.image} alt="" fill sizes="112px" className="rounded-button object-cover" />
         <Button
           size="icon"
           onClick={onQuickAdd}
+          disabled={blocked}
           aria-label={fill(t.restaurant.add, { name })}
           className="absolute -bottom-2 -start-2 z-10 size-11 rounded-full shadow-md"
         >
