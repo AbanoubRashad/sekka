@@ -83,3 +83,40 @@ export async function loadAdminOverview() {
 }
 
 export type AdminOverview = Awaited<ReturnType<typeof loadAdminOverview>>;
+
+/** Restaurants to approve or suspend, and every zone with its fees (admin manage page). */
+export async function loadAdminManage() {
+  const supabase = await createSupabaseServerClient();
+  const [{ data: restaurants }, { data: zones }] = await Promise.all([
+    supabase
+      .from("restaurants")
+      .select("id, slug, name_ar, name_en, status, created_at, zones(name_ar, name_en), profiles(full_name)")
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("zones")
+      .select("id, slug, name_ar, name_en, base_delivery_fee, per_km_fee, is_active")
+      .order("name_en"),
+  ]);
+  const order = { pending: 0, suspended: 1, approved: 2 } as const;
+  return {
+    restaurants: (restaurants ?? [])
+      .map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        name: { ar: r.name_ar, en: r.name_en },
+        zone: r.zones ? { ar: r.zones.name_ar, en: r.zones.name_en } : null,
+        owner: r.profiles?.full_name ?? "",
+        status: r.status,
+      }))
+      .sort((a, b) => order[a.status] - order[b.status]),
+    zones: (zones ?? []).map((z) => ({
+      id: z.id,
+      slug: z.slug,
+      nameAr: z.name_ar,
+      nameEn: z.name_en,
+      baseFee: z.base_delivery_fee,
+      perKmFee: z.per_km_fee,
+      isActive: z.is_active,
+    })),
+  };
+}

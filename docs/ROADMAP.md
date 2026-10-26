@@ -37,12 +37,18 @@ Phases (7 weeks).
   - [x] Ratings: stars for food and courier + comment on delivered orders (`rate_order`), averages kept up to date; pgTAP `04_promos_ratings`
   - [x] Courier PWA: installable courier app (own manifest + icons, scoped to `/{locale}/courier`), install button, offline screen via a service worker that never caches live data
   - [x] Partner menu editor: add/edit/delete items and categories, prices, descriptions, popular flag, photo upload (WebP in the browser → `menu-images` bucket); restaurant pages read the menu from the database (`use cache` + `updateTag` on every edit)
+  - [x] Admin manage page (`/admin/manage`): approve / suspend / reinstate restaurants (`admin_set_restaurant_status`, a suspended restaurant's page disappears at once), zone names, fees and on/off with a map; switched-off zones take no orders; pgTAP `05_menu_admin`
   - [ ] Card / wallet payments with Paymob (needs a merchant account; UI already shows "soon")
   - [ ] Hosted map tiles (MapTiler/Stadia) instead of the public OSM server
   - [ ] Turn on leaked-password protection in Supabase Auth
   - [ ] Deploy to Vercel + production Supabase project (needs approval)
 
 ## Deferred (after launch)
+
+- Zone border editing (zones are rectangles mirrored in `src/lib/zones.ts`; move the site to read shapes from the DB first)
+- Option groups in the partner menu editor; deleting replaced photos from storage
+- Courier approval status (couriers have no status column yet)
+- New restaurants created in the DB need listing/zone data from the DB too (restaurant pages still start from the sample catalog)
 
 - In-app chat between customer and courier
 - Real push notifications

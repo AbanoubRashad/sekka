@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bike, Radio, Store } from "lucide-react";
+import { Bike, Radio, Settings2, Store } from "lucide-react";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { AppHeader } from "@/components/layout/app-header";
@@ -67,6 +67,13 @@ async function Content() {
       <AdminLive />
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-2xl font-extrabold md:text-3xl">{t.title}</h1>
+        <Link
+          href={`/${locale}/admin/manage`}
+          className="inline-flex min-h-11 items-center gap-2 rounded-button bg-violet px-4 text-sm font-bold text-butter hover:bg-[#2a1860]"
+        >
+          <Settings2 aria-hidden="true" className="size-4" />
+          {t.manage.link}
+        </Link>
         <span className="ms-auto inline-flex items-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 text-xs font-bold text-mint-ink">
           <Radio aria-hidden="true" className="size-3.5 animate-pulse motion-reduce:animate-none" />
           {dict.partner.live}

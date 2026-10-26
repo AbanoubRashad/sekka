@@ -967,6 +967,13 @@ export type Database = {
         Returns: Json
       }
       place_order: { Args: { p_input: Json }; Returns: Json }
+      admin_set_restaurant_status: {
+        Args: {
+          p_restaurant_id: string
+          p_status: Database["public"]["Enums"]["restaurant_status"]
+        }
+        Returns: undefined
+      }
       check_promo: {
         Args: { p_code: string; p_delivery_fee: number; p_subtotal: number }
         Returns: Json

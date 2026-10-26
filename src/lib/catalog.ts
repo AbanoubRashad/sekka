@@ -39,7 +39,9 @@ export async function getRestaurantBySlug(slug: string): Promise<RestaurantDetai
   const sample = sampleRestaurants.find((r) => r.slug === slug) ?? null;
   if (!sample) return null;
   const live = await loadLiveRestaurant(slug);
-  return live ? mergeLive(sample, live) : sample;
+  if (live === "unavailable") return sample;
+  // RLS hides restaurants that aren't approved (pending or suspended by an admin)
+  return live ? mergeLive(sample, live) : null;
 }
 
 export function restaurantTag(slug: string) {
@@ -48,7 +50,7 @@ export function restaurantTag(slug: string) {
 
 async function loadLiveRestaurant(slug: string) {
   const supabase = createSupabasePublicClient();
-  if (!supabase) return null;
+  if (!supabase) return "unavailable" as const;
   const { data, error } = await supabase
     .from("restaurants")
     .select(
@@ -57,10 +59,10 @@ async function loadLiveRestaurant(slug: string) {
     .eq("slug", slug)
     .maybeSingle();
   // A failed read keeps the page up with the sample menu rather than breaking it.
-  return error ? null : data;
+  return error ? ("unavailable" as const) : data;
 }
 
-type LiveRestaurant = NonNullable<Awaited<ReturnType<typeof loadLiveRestaurant>>>;
+type LiveRestaurant = Exclude<NonNullable<Awaited<ReturnType<typeof loadLiveRestaurant>>>, "unavailable">;
 
 function mergeLive(sample: RestaurantDetail, live: LiveRestaurant): RestaurantDetail {
   const cover = live.cover_path ?? sample.cover;

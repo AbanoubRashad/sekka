@@ -519,6 +519,36 @@
       "pending": "Pending approval",
       "suspended": "Suspended",
       "approved": "Live"
+    },
+    "manage": {
+      "title": "Manage",
+      "link": "Approvals & zones",
+      "back": "Back to overview",
+      "approvals": "Restaurant approvals",
+      "approvalsHint": "New restaurants wait for your approval before customers see them. Suspending hides a restaurant right away.",
+      "owner": "Owner: {name}",
+      "approve": "Approve",
+      "suspend": "Suspend",
+      "reinstate": "Reinstate",
+      "view": "Page",
+      "noPending": "No restaurants waiting for approval.",
+      "zones": "Delivery zones",
+      "zonesHint": "Edit names and delivery fees, or switch a zone off for a while. Zone borders are fixed for now.",
+      "mapLabel": "Map of delivery zones",
+      "nameAr": "Name in Arabic",
+      "nameEn": "Name in English",
+      "baseFee": "Base fee (EGP)",
+      "perKmFee": "Per km (EGP)",
+      "active": "On",
+      "inactive": "Off",
+      "activeHint": "A switched-off zone takes no orders or new addresses.",
+      "example": "A 3 km order: {fee}",
+      "save": "Save zone",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "failed": "We couldn't save. Check the numbers and try again.",
+      "edit": "Edit {name}",
+      "feeSummary": "{base} + {perKm} per km"
     }
   }
 }
