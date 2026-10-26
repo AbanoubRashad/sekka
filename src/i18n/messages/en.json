@@ -16,7 +16,7 @@
     "headlineB": "on its way.",
     "subtitle": "Order from restaurants in October, Sheikh Zayed and Mohandessin, and follow your courier on the map to your door.",
     "addressLabel": "Delivery address",
-    "addressPlaceholder": "Where should we deliver? Type an area or street",
+    "addressPlaceholder": "Where to? October, Zayed, Mohandessin…",
     "useLocation": "Use my location",
     "search": "Find restaurants",
     "cuisinesTitle": "What are you craving?",
@@ -24,7 +24,10 @@
     "all": "All",
     "sampleData": "Sample data",
     "count": "{n} restaurants",
-    "details": "{min}–{max} min · Delivery {fee}"
+    "details": "{min}–{max} min · Delivery {fee}",
+    "locating": "Finding you…",
+    "locationDenied": "We couldn't get your location. Type your area instead.",
+    "seeAll": "All {cuisine} places"
   },
   "sections": {
     "partner": "Partner dashboard",
@@ -209,5 +212,27 @@
     "receipt": "Receipt",
     "payment": "Payment",
     "cash": "Cash on delivery"
+  },
+  "seo": {
+    "areaTitle": "Restaurants in {area} · Order online",
+    "areaHeading": "Order food in {area}",
+    "areaDescription": "{count} deliver in {area}: {cuisines}. Order online, pay cash and follow your courier to the door.",
+    "cuisineTitle": "{cuisine} delivery",
+    "cuisineHeading": "{cuisine} to your door",
+    "cuisineDescription": "{cuisine} in October, Sheikh Zayed and Giza: {count}. Order online and track it live with Sekka.",
+    "comboTitle": "{cuisine} in {area}",
+    "comboHeading": "{cuisine} in {area}",
+    "comboDescription": "{cuisine} in {area}: {count} delivering to you. See menus and prices and order with Sekka.",
+    "home": "Home",
+    "areas": "Areas",
+    "cuisines": "Cuisines",
+    "otherAreas": "Other areas",
+    "cuisinesHere": "Cuisines in {area}",
+    "areasForCuisine": "{cuisine} in other areas",
+    "areasTitle": "Where do we deliver?",
+    "areasSubtitle": "Pick your area to see the restaurants that deliver to you.",
+    "restaurantsCount": "{n} restaurants",
+    "notFoundArea": "We don't deliver there yet. Try: {areas}",
+    "restaurantsCountOne": "1 restaurant"
   }
 }

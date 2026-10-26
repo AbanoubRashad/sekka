@@ -1,72 +1,105 @@
-import { LocateFixed, MapPin } from "lucide-react";
+import Link from "next/link";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { SiteHeader } from "@/components/layout/site-header";
 import { RoadLine } from "@/components/layout/road-line";
-import { Button } from "@/components/ui/button";
 import { HomeCatalog } from "@/components/home/home-catalog";
-import { sampleCuisines, sampleRestaurants } from "@/lib/sample-catalog";
-import { formatEGP, toArabicDigits } from "@/lib/format";
+import { AreaSearch } from "@/components/home/area-search";
+import { getCuisines, getRestaurants, getZones, toCard } from "@/lib/catalog";
+import { formatNumber } from "@/lib/format";
+import { fill } from "@/lib/utils";
 
 export default async function HomePage() {
-  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
-  const num = (n: number | string) => (locale === "ar" ? toArabicDigits(n) : String(n));
-  const cuisineName = Object.fromEntries(sampleCuisines.map((c) => [c.slug, c.name[locale]]));
-  const restaurants = sampleRestaurants.map((r) => ({
-    slug: r.slug,
-    cuisine: r.cuisine,
-    name: r.name[locale],
-    meta: `${cuisineName[r.cuisine]} · ${r.zone[locale]}`,
-    href: `/${locale}/r/${r.slug}`,
-    cover: r.cover,
-    rating: num(r.rating.toFixed(1)).replace(".", locale === "ar" ? "٫" : "."),
-    details: dict.home.details
-      .replace("{min}", num(r.prepMinutes + 10))
-      .replace("{max}", num(r.prepMinutes + 25))
-      .replace("{fee}", formatEGP(r.deliveryFee, locale)),
-  }));
+  const [dict, locale, cuisines, all, zones] = await Promise.all([
+    getDictionary(),
+    getLocale(),
+    getCuisines(),
+    getRestaurants(),
+    getZones(),
+  ]);
+  const count = (n: number) => fill(dict.seo.restaurantsCount, { n: formatNumber(n, locale) });
   return (
     <>
       <SiteHeader />
       <main className="flex-1">
         <section className="relative overflow-hidden bg-violet text-butter">
           <RoadLine className="absolute inset-0 size-full" />
-          <div className="relative mx-auto flex max-w-[1240px] flex-col gap-6 px-6 pt-20 pb-28">
+          <div className="relative mx-auto flex max-w-[1240px] flex-col gap-6 px-6 pt-20 pb-20">
             <h1 className="text-5xl leading-tight font-extrabold md:text-7xl">
               {dict.home.headlineA} <span className="text-mint">{dict.home.headlineB}</span>
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-on-dark-muted">{dict.home.subtitle}</p>
-            <form className="flex max-w-2xl flex-wrap gap-2 rounded-card bg-paper p-2" action="#">
-              <label className="flex min-h-14 flex-1 basis-72 items-center gap-3 px-3 text-violet">
-                <MapPin aria-hidden="true" className="size-5 shrink-0" />
-                <span className="sr-only">{dict.home.addressLabel}</span>
-                <input
-                  name="address"
-                  placeholder={dict.home.addressPlaceholder}
-                  className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
-                />
-              </label>
-              <Button type="button" variant="outline" className="h-14 border-line bg-card">
-                <LocateFixed aria-hidden="true" className="size-5" />
-                {dict.home.useLocation}
-              </Button>
-              <Button type="submit" size="lg">
-                {dict.home.search}
-              </Button>
-            </form>
+            <AreaSearch
+              locale={locale}
+              t={{
+                addressLabel: dict.home.addressLabel,
+                addressPlaceholder: dict.home.addressPlaceholder,
+                useLocation: dict.home.useLocation,
+                search: dict.home.search,
+                notFound: dict.seo.notFoundArea,
+                locating: dict.home.locating,
+                locationDenied: dict.home.locationDenied,
+              }}
+            />
           </div>
         </section>
         <HomeCatalog
           locale={locale}
-          cuisines={sampleCuisines.map((c) => ({ slug: c.slug, name: c.name[locale], image: c.image }))}
-          restaurants={restaurants}
+          cuisines={cuisines.map((c) => ({
+            slug: c.slug,
+            name: c.name[locale],
+            image: c.image,
+            href: `/${locale}/cuisine/${c.slug}`,
+          }))}
+          restaurants={all.map((r) => toCard(r, locale, dict))}
           labels={{
             cuisines: dict.home.cuisinesTitle,
             popular: dict.home.popularTitle,
             all: dict.home.all,
             sample: dict.home.sampleData,
             count: dict.home.count,
+            seeAll: dict.home.seeAll,
           }}
         />
+        <section id="areas" aria-labelledby="areas-title" className="scroll-mt-4 bg-mint-soft">
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-6 py-14">
+            <div className="flex flex-col gap-2">
+              <h2 id="areas-title" className="text-2xl font-extrabold md:text-3xl">
+                {dict.seo.areasTitle}
+              </h2>
+              <p className="text-muted">{dict.seo.areasSubtitle}</p>
+            </div>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {zones.map((z, i) => (
+                <li key={z.slug}>
+                  <Link
+                    href={`/${locale}/area/${z.slug}`}
+                    className={`flex h-full flex-col gap-1 rounded-card border-2 border-violet bg-card p-5 transition-transform hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 ${i % 2 ? "rotate-1" : "-rotate-1"}`}
+                  >
+                    <span className="text-xl font-extrabold">{z.name[locale]}</span>
+                    <span className="text-sm font-semibold text-muted">
+                      {count(all.filter((r) => r.zone.slug === z.slug).length)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <nav aria-label={dict.seo.cuisines} className="flex flex-col gap-3">
+              <h3 className="text-lg font-extrabold">{dict.seo.cuisines}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {cuisines.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/${locale}/cuisine/${c.slug}`}
+                      className="inline-flex min-h-11 items-center rounded-full border-2 border-line bg-card px-4 font-bold transition-colors hover:border-violet"
+                    >
+                      {c.name[locale]}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </section>
       </main>
     </>
   );

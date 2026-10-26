@@ -8,7 +8,9 @@ Phases (7 weeks).
   - [x] Restaurant page `/[locale]/r/[slug]`: cover + info card, scroll-spy categories, 2-column items, sticky cart; mobile tabs + floating cart bar; SSG for all 20 restaurants with metadata and Restaurant JSON-LD
   - [x] Item dialog with option groups (min/max), quantity and notes; quick add for items without options
   - [x] Guest cart in localStorage (single restaurant, switch confirmation, min order, fee breakdown), header cart link
-  - [ ] Address search + picker, area and cuisine SEO pages, sitemap
+  - [x] Area, cuisine and area × cuisine landing pages (SSG, canonical + hreflang, BreadcrumbList + ItemList JSON-LD, cross links); `sitemap.xml` (114 URLs) and `robots.txt`
+  - [x] Home area search (typed area or browser location → area page) and "where we deliver" section
+  - [ ] Map pin picker when adding an address
   - [x] Sign-in at checkout (email/password + one-tap demo accounts), cart survives sign-in, saved addresses + add address
   - [x] `place_order` RPC (COD): server-side repricing, idempotency, zone + min-order + option rules; exact `delivery_quote` at checkout, out-of-zone addresses blocked
   - [x] Order page with status timeline and realtime updates; orders history

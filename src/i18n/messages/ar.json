@@ -16,7 +16,7 @@
     "headlineB": "في السكة.",
     "subtitle": "اطلب من مطاعم أكتوبر والشيخ زايد والمهندسين، وتابع المندوب على الخريطة لحد باب البيت.",
     "addressLabel": "عنوان التوصيل",
-    "addressPlaceholder": "هنوصل فين؟ اكتب الحي أو الشارع",
+    "addressPlaceholder": "هنوصل فين؟ أكتوبر، زايد، المهندسين…",
     "useLocation": "مكاني",
     "search": "دوّر على مطاعم",
     "cuisinesTitle": "نفسك في إيه النهارده؟",
@@ -24,7 +24,10 @@
     "all": "الكل",
     "sampleData": "بيانات تجريبية",
     "count": "{n} مطعم",
-    "details": "{min}–{max} د · توصيل {fee}"
+    "details": "{min}–{max} د · توصيل {fee}",
+    "locating": "بندوّر عليك…",
+    "locationDenied": "مقدرناش نعرف مكانك. اكتب منطقتك بدل كده.",
+    "seeAll": "كل مطاعم {cuisine}"
   },
   "sections": {
     "partner": "لوحة المطعم",
@@ -209,5 +212,27 @@
     "receipt": "الفاتورة",
     "payment": "الدفع",
     "cash": "كاش عند الاستلام"
+  },
+  "seo": {
+    "areaTitle": "مطاعم {area} · اطلب أونلاين",
+    "areaHeading": "اطلب أكل في {area}",
+    "areaDescription": "{count} بيوصّلوا في {area}: {cuisines}. اطلب أونلاين وادفع كاش وتابع المندوب لحد باب البيت.",
+    "cuisineTitle": "{cuisine} توصيل لحد البيت",
+    "cuisineHeading": "{cuisine} لحد باب البيت",
+    "cuisineDescription": "{cuisine} في أكتوبر والشيخ زايد والجيزة: {count}. اطلب أونلاين وتابع طلبك لايف مع سكة.",
+    "comboTitle": "{cuisine} في {area}",
+    "comboHeading": "{cuisine} في {area}",
+    "comboDescription": "{cuisine} في {area}: {count} بيوصّلك. شوف المنيو والأسعار واطلب مع سكة.",
+    "home": "الرئيسية",
+    "areas": "المناطق",
+    "cuisines": "المطابخ",
+    "otherAreas": "مناطق تانية",
+    "cuisinesHere": "مطابخ في {area}",
+    "areasForCuisine": "{cuisine} في مناطق تانية",
+    "areasTitle": "بنوصّل فين؟",
+    "areasSubtitle": "اختار منطقتك وشوف المطاعم اللي بتوصّلك.",
+    "restaurantsCount": "{n} مطعم",
+    "notFoundArea": "لسه مش بنوصّل للمنطقة دي. جرّب: {areas}",
+    "restaurantsCountOne": "مطعم واحد"
   }
 }

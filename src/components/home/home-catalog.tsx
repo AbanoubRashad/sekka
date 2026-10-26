@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { UtensilsCrossed } from "lucide-react";
 import { RestaurantCard } from "@/components/catalog/restaurant-card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-export type CatalogCuisine = { slug: string; name: string; image: string };
+export type CatalogCuisine = { slug: string; name: string; image: string; href: string };
 export type CatalogRestaurant = {
   slug: string;
   cuisine: string;
@@ -24,14 +25,15 @@ type HomeCatalogProps = {
   restaurants: CatalogRestaurant[];
   locale: string;
   /** `count` contains `{n}`, replaced with the number of restaurants shown. */
-  labels: { cuisines: string; popular: string; all: string; sample: string; count: string };
+  labels: { cuisines: string; popular: string; all: string; sample: string; count: string; seeAll: string };
 };
 
 /** Cuisine picker + restaurant grid. Filtering happens on the client; data comes from the server. */
 export function HomeCatalog({ cuisines, restaurants, locale, labels }: HomeCatalogProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const shown = selected ? restaurants.filter((r) => r.cuisine === selected) : restaurants;
-  const selectedName = cuisines.find((c) => c.slug === selected)?.name;
+  const selectedCuisine = cuisines.find((c) => c.slug === selected);
+  const selectedName = selectedCuisine?.name;
 
   return (
     <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-6 py-12">
@@ -65,11 +67,21 @@ export function HomeCatalog({ cuisines, restaurants, locale, labels }: HomeCatal
         </div>
       </section>
 
-      <section aria-labelledby="popular-title" className="flex flex-col gap-4">
+      <section id="restaurants" aria-labelledby="popular-title" className="flex scroll-mt-4 flex-col gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="popular-title" className="text-2xl font-extrabold md:text-3xl">
-            {selectedName ?? labels.popular}
-          </h2>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h2 id="popular-title" className="text-2xl font-extrabold md:text-3xl">
+              {selectedName ?? labels.popular}
+            </h2>
+            {selectedCuisine ? (
+              <Link
+                href={selectedCuisine.href}
+                className="font-bold text-violet underline decoration-mint decoration-2 underline-offset-4"
+              >
+                {labels.seeAll.replace("{cuisine}", selectedCuisine.name)}
+              </Link>
+            ) : null}
+          </div>
           <p className="text-sm text-muted" aria-live="polite">
             {labels.count.replace(
               "{n}",
