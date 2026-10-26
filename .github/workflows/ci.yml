@@ -15,6 +15,11 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      - name: No service-role key in the code
+        run: |
+          if git grep -nIE 'service_role|SUPABASE_SERVICE_ROLE|sb_secret_' -- src public; then
+            echo "Server secrets must never reach the browser bundle." && exit 1
+          fi
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
