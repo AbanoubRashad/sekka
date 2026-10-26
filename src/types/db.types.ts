@@ -171,6 +171,7 @@ export type Database = {
           last_seen_at: string | null
           plate: string | null
           rating_avg: number
+          rating_count: number
           updated_at: string
           user_id: string
           vehicle: Database["public"]["Enums"]["vehicle_type"]
@@ -184,6 +185,7 @@ export type Database = {
           last_seen_at?: string | null
           plate?: string | null
           rating_avg?: number
+          rating_count?: number
           updated_at?: string
           user_id: string
           vehicle?: Database["public"]["Enums"]["vehicle_type"]
@@ -197,6 +199,7 @@ export type Database = {
           last_seen_at?: string | null
           plate?: string | null
           rating_avg?: number
+          rating_count?: number
           updated_at?: string
           user_id?: string
           vehicle?: Database["public"]["Enums"]["vehicle_type"]
@@ -964,6 +967,19 @@ export type Database = {
         Returns: Json
       }
       place_order: { Args: { p_input: Json }; Returns: Json }
+      check_promo: {
+        Args: { p_code: string; p_delivery_fee: number; p_subtotal: number }
+        Returns: Json
+      }
+      rate_order: {
+        Args: {
+          p_comment?: string
+          p_courier_stars?: number
+          p_order_id: string
+          p_restaurant_stars: number
+        }
+        Returns: undefined
+      }
       transition_order: {
         Args: {
           p_order_id: string
