@@ -16,7 +16,8 @@
     "db:test": "supabase test db",
     "db:types": "supabase gen types typescript --local > src/types/db.types.ts",
     "db:seed:gen": "python scripts/gen_seed.py src/data/sample-catalog.json > supabase/seed.sql",
-    "sample:photos": "node scripts/fetch-sample-photos.mjs"
+    "sample:photos": "node scripts/fetch-sample-photos.mjs",
+    "pwa:icons": "node scripts/gen-courier-icons.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

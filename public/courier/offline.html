@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#150B33" />
+    <title>سكة · مفيش إنترنت</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        background: #150b33;
+        color: #fff3b0;
+        font-family: "Baloo Bhaijaan 2", system-ui, sans-serif;
+        text-align: center;
+      }
+      main {
+        max-width: 22rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+      .logo {
+        width: 112px;
+        height: 112px;
+        border-radius: 28px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.75rem;
+        color: #8af0c8;
+      }
+      p {
+        margin: 0;
+        line-height: 1.6;
+        color: #cfc6f0;
+      }
+      .road {
+        width: 100%;
+        height: 6px;
+        background: repeating-linear-gradient(to left, #fff3b0 0 18px, transparent 18px 34px);
+        border-radius: 3px;
+        animation: drive 1.2s linear infinite;
+        background-size: 34px 6px;
+      }
+      @keyframes drive {
+        to {
+          background-position: -34px 0;
+        }
+      }
+      button {
+        min-height: 48px;
+        padding: 0 28px;
+        border: 0;
+        border-radius: 14px;
+        background: #8af0c8;
+        color: #1f1147;
+        font: inherit;
+        font-size: 1.1rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid #fff3b0;
+        outline-offset: 3px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .road {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <!-- inlined: the service worker only answers page loads, so this page can't load other files -->
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+        <rect width="512" height="512" fill="#1F1147" />
+        <path
+          d="M136 356 C 196 356, 196 236, 256 236 S 316 156, 376 156"
+          fill="none"
+          stroke="#2E1F63"
+          stroke-width="56"
+          stroke-linecap="round"
+        />
+        <path
+          d="M136 356 C 196 356, 196 236, 256 236 S 316 156, 376 156"
+          fill="none"
+          stroke="#FFF3B0"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-dasharray="22 20"
+        />
+        <circle cx="136" cy="356" r="34" fill="#8AF0C8" />
+        <circle cx="136" cy="356" r="13" fill="#1F1147" />
+        <path
+          d="M376 112 c -26 0 -46 20 -46 45 c 0 33 46 76 46 76 s 46 -43 46 -76 c 0 -25 -20 -45 -46 -45 z"
+          fill="#FF4F9A"
+        />
+        <circle cx="376" cy="157" r="15" fill="#1F1147" />
+      </svg>
+      <h1 id="title">مفيش إنترنت دلوقتي</h1>
+      <div class="road" aria-hidden="true"></div>
+      <p id="body">الطلبات محتاجة اتصال علشان تفضل لايف. أول ما النت يرجع الشاشة هتفتح لوحدها.</p>
+      <button id="retry" type="button">جرّب تاني</button>
+    </main>
+    <script>
+      // This page is served at whatever courier URL failed, so the path tells us the language.
+      if (location.pathname.startsWith("/en/")) {
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+        document.title = "Sekka · You're offline";
+        document.getElementById("title").textContent = "You're offline";
+        document.getElementById("body").textContent =
+          "Orders need a connection to stay live. This screen reopens by itself when you're back online.";
+        document.getElementById("retry").textContent = "Try again";
+      }
+      document.getElementById("retry").addEventListener("click", () => location.reload());
+      addEventListener("online", () => location.reload());
+    </script>
+  </body>
+</html>

@@ -1,23 +1,35 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { AppHeader } from "@/components/layout/app-header";
 import { CourierApp } from "@/components/courier/courier-app";
+import { CourierPwa } from "@/components/courier/courier-pwa";
 import { loadCourier } from "@/lib/courier/data";
 
 // Rendered behind a role guard, so it cannot be prerendered for instant navigation.
 export const instant = false;
 
+export const viewport: Viewport = { themeColor: "#150B33" };
+
 export async function generateMetadata(): Promise<Metadata> {
-  const dict = await getDictionary();
-  return { title: dict.courier.title, robots: { index: false } };
+  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return {
+    title: dict.courier.title,
+    robots: { index: false },
+    // Installable courier app: its own manifest, scoped to this section.
+    manifest: `/${locale}/courier/manifest.webmanifest`,
+    appleWebApp: { capable: true, title: dict.courier.appShortName, statusBarStyle: "black-translucent" },
+    icons: { apple: "/courier/apple-touch-icon.png" },
+  };
 }
 
 export default async function CourierPage() {
-  const dict = await getDictionary();
+  const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
   return (
     <>
-      <AppHeader title={dict.courier.title} path="/courier" dark />
+      <AppHeader title={dict.courier.title} path="/courier" dark>
+        <CourierPwa locale={locale} label={dict.courier.install} hint={dict.courier.installHint} />
+      </AppHeader>
       <main className="flex-1 bg-courier text-butter">
         <Suspense
           fallback={

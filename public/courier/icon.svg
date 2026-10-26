@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Courier app icon: the Sekka road line from a mint start to a pink drop-off, on dark violet.
+       Everything sits inside the maskable safe zone (central 80%). -->
+  <rect width="512" height="512" fill="#1F1147"/>
+  <path d="M136 356 C 196 356, 196 236, 256 236 S 316 156, 376 156"
+        fill="none" stroke="#2E1F63" stroke-width="56" stroke-linecap="round"/>
+  <path d="M136 356 C 196 356, 196 236, 256 236 S 316 156, 376 156"
+        fill="none" stroke="#FFF3B0" stroke-width="10" stroke-linecap="round" stroke-dasharray="22 20"/>
+  <circle cx="136" cy="356" r="34" fill="#8AF0C8"/>
+  <circle cx="136" cy="356" r="13" fill="#1F1147"/>
+  <path d="M376 112 c -26 0 -46 20 -46 45 c 0 33 46 76 46 76 s 46 -43 46 -76 c 0 -25 -20 -45 -46 -45 z" fill="#FF4F9A"/>
+  <circle cx="376" cy="157" r="15" fill="#1F1147"/>
+</svg>

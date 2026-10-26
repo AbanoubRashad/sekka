@@ -381,7 +381,13 @@
       "deliveries": "Deliveries today"
     },
     "error": "Something went wrong, try again.",
-    "notCourier": "This account isn't a courier account."
+    "notCourier": "This account isn't a courier account.",
+    "appName": "Sekka Courier",
+    "appShortName": "Sekka Courier",
+    "appDescription": "Go online, take orders near you and deliver them with the customer's code.",
+    "install": "Install app",
+    "installHint": "Open the courier screen from your home screen like any app.",
+    "installed": "App installed"
   },
   "tracking": {
     "mapTitle": "Where's my order",
