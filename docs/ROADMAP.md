@@ -16,8 +16,16 @@ Phases (7 weeks).
   - [x] Order page with status timeline and realtime updates; orders history
   - [ ] Phone OTP sign-in (needs an SMS provider)
   - [ ] Enforce opening hours in `place_order`
-- [ ] **Phase 2 — Partner dashboard (week 4)**
-- [ ] **Phase 3 — Courier section + dispatch (week 5)**
+- [x] **Phase 2 — Partner dashboard (week 4)**
+  - [x] Live order board (Realtime + chime + tab counter): accept with prep time, reject with reason, preparing → ready
+  - [x] Open/closed switch, today's orders and sales, menu availability (sold out) reflected on the customer page
+  - [x] Column-level rights: owners can only change `is_open` / `busy_until` / `avg_prep_minutes`
+  - [x] Opening hours enforced in `place_order` (`restaurant_open_now`, Cairo time, overnight windows); demo restaurant 24/7
+- [x] **Phase 3 — Courier section + dispatch (week 5)**
+  - [x] Online/offline, nearby unassigned orders (`available_orders`), atomic `claim_order` (one winner)
+  - [x] Pickup → delivered with the customer's 4-digit code; the code lives in `order_secrets`, readable by the customer only
+  - [x] Location sharing (`report_location`, throttled `watchPosition`) and a ride simulator for demos
+  - [x] pgTAP `03_partner_courier` (18 tests)
 - [ ] **Phase 4 — Live tracking + demo (week 6)**
 - [ ] **Phase 5 — Payments, polish and launch (week 7)**
 
