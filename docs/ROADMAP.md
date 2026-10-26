@@ -31,6 +31,12 @@ Phases (7 weeks).
   - [x] `/demo`: one-click automatic demo (real order; restaurant and courier played server-side through the real RPCs and RLS with the demo accounts) + per-role entry buttons
   - [x] Admin overview: KPIs (open-now uses the same rule as ordering), live latest orders, couriers, restaurants
 - [ ] **Phase 5 — Payments, polish and launch (week 7)**
+  - [x] Production build clean (PPR on all routes), 390 px / 1440 px overflow check, security advisor review
+  - [x] README for the portfolio, docs updated
+  - [ ] Card / wallet payments with Paymob (needs a merchant account; UI already shows "soon")
+  - [ ] Hosted map tiles (MapTiler/Stadia) instead of the public OSM server
+  - [ ] Turn on leaked-password protection in Supabase Auth
+  - [ ] Deploy to Vercel + production Supabase project (needs approval)
 
 ## Deferred (after launch)
 

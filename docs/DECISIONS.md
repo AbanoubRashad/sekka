@@ -49,3 +49,18 @@ Area and cuisine pages are prerendered with `generateStaticParams`. `dynamicPara
 ## Map tiles (2026-10-26)
 
 The address picker uses Leaflet with the public OpenStreetMap tile server (attribution shown). That is fine for development and a portfolio demo; before real traffic, switch to a hosted tile provider (MapTiler, Stadia, or Mapbox) per the OSM tile usage policy. Zones are drawn from `src/lib/zones.ts`, which mirrors `public.zones`.
+
+## Delivery code in `order_secrets` (2026-10-26)
+
+Couriers can read their assigned order, so a code on `orders` would let them close it without meeting the customer. Column privileges would hide it but break Realtime's row checks, so the code moved to `order_secrets` (RLS on, no policies). A BEFORE INSERT trigger moves whatever `place_order` writes into it; `transition_order` compares against it; the customer reads it with `order_delivery_code`.
+
+## Security advisor notes (2026-10-26)
+
+- "RLS enabled, no policy" on `order_secrets` is intentional (locked table, read through an RPC).
+- "SECURITY DEFINER callable by authenticated" covers our RPC API; each function checks `auth.uid()` and the caller's role/ownership itself.
+- `restaurant_open_now` is callable by `anon` on purpose: open/closed is public and the restaurant page needs it.
+- To do in the dashboard before launch: turn on **Leaked password protection** (Auth → Passwords).
+
+## Automatic demo (2026-10-26)
+
+`/demo` places a real order as the demo customer, then a Server Action plays the restaurant and a courier step by step with cookie-less Supabase clients signed in as the seeded demo accounts. It uses the same RPCs and RLS as the app, so the demo can't do anything those accounts couldn't. The demo restaurant is open 24/7.
