@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type RefObject } from "react";
 import Image from "next/image";
 import { Dialog } from "radix-ui";
 import { Check, X } from "lucide-react";
@@ -16,15 +16,22 @@ type ItemDialogProps = MenuContext & {
   item: MenuItem | null;
   onOpenChange: (open: boolean) => void;
   onAdd: (line: CartLine) => void;
+  /** The card or button that opened the dialog; it is unmounted on close, so focus is handed back explicitly. */
+  returnFocusTo?: RefObject<HTMLElement | null>;
 };
 
 /** Item details: options (min/max enforced), quantity and notes. Bottom sheet on mobile, centered modal on desktop. */
-export function ItemDialog({ item, onOpenChange, onAdd, locale, t }: ItemDialogProps) {
+export function ItemDialog({ item, onOpenChange, onAdd, returnFocusTo, locale, t }: ItemDialogProps) {
   return (
     <Dialog.Root open={item !== null} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-violet/50" />
         <Dialog.Content
+          onCloseAutoFocus={(e) => {
+            if (!returnFocusTo?.current) return;
+            e.preventDefault();
+            returnFocusTo.current.focus();
+          }}
           className={cn(
             "fixed z-50 flex max-h-[92vh] flex-col overflow-hidden bg-card text-violet shadow-2xl focus:outline-none",
             "inset-x-0 bottom-0 rounded-t-card-lg",

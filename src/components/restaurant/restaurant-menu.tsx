@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Dialog } from "radix-ui";
-import { Clock, Plus, ShoppingBag, X } from "lucide-react";
+import { Clock, Plus, ShoppingBag } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { CartPanel } from "@/components/cart/cart-panel";
@@ -12,8 +12,28 @@ import { setCart, useCart } from "@/lib/cart/cart-store";
 import { formatEGP, formatNumber } from "@/lib/format";
 import { cn, fill } from "@/lib/utils";
 import { useLiveMenu } from "@/lib/use-live-menu";
-import { ItemDialog } from "./item-dialog";
 import type { MenuContext, MenuItem, MenuRestaurant } from "./types";
+
+// The dialogs (and Radix Dialog with them) load after the page has painted; see preloadDialogs.
+const loadItemDialog = () => import("./item-dialog");
+const loadDialogs = () => import("./restaurant-dialogs");
+const ItemDialog = dynamic(() => loadItemDialog().then((m) => m.ItemDialog), { ssr: false });
+const CartSheet = dynamic(() => loadDialogs().then((m) => m.CartSheet), { ssr: false });
+const SwitchRestaurantDialog = dynamic(() => loadDialogs().then((m) => m.SwitchRestaurantDialog), {
+  ssr: false,
+});
+
+/** Fetch the dialog code once the browser is idle, so the first tap opens them without a wait. */
+function preloadDialogs() {
+  const run = () => void Promise.all([loadItemDialog(), loadDialogs()]);
+  // Safari has no requestIdleCallback
+  if (typeof window.requestIdleCallback === "function") {
+    const id = window.requestIdleCallback(run, { timeout: 4000 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(run, 2000);
+  return () => window.clearTimeout(id);
+}
 
 type RestaurantMenuProps = MenuContext & { restaurant: MenuRestaurant };
 
@@ -28,10 +48,20 @@ export function RestaurantMenu({ restaurant, locale, t }: RestaurantMenuProps) {
   const [openItem, setOpenItem] = useState<MenuItem | null>(null);
   const [pending, setPending] = useState<CartLine | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
+  const cartBar = useRef<HTMLButtonElement>(null);
+  const itemOpener = useRef<HTMLElement | null>(null);
+
+  function openItemDialog(item: MenuItem) {
+    itemOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setOpenItem(item);
+  }
   const active = useScrollSpy(restaurant.menu.map((c) => sectionId(c.id)));
   const { menu, ...cartRestaurant } = restaurant;
   const live = useLiveMenu(restaurant.id);
   const closed = live.isOpen === false;
+
+  useEffect(preloadDialogs, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -53,7 +83,7 @@ export function RestaurantMenu({ restaurant, locale, t }: RestaurantMenuProps) {
   function quickAdd(item: MenuItem) {
     if (closed || live.soldOut.has(item.id)) return;
     // Items without options go straight to the cart; the rest open the dialog.
-    if (item.optionGroups.length) return setOpenItem(item);
+    if (item.optionGroups.length) return openItemDialog(item);
     add({
       key: lineKey(item.id, []),
       itemId: item.id,
@@ -68,6 +98,8 @@ export function RestaurantMenu({ restaurant, locale, t }: RestaurantMenuProps) {
 
   const count = itemCount(cart);
   const { total } = cartTotals(cart);
+  // emptying the cart from the sheet closes it for good
+  if (count === 0 && cartOpen) setCartOpen(false);
 
   return (
     <div className="mx-auto grid max-w-[1320px] grid-cols-[minmax(0,1fr)] gap-6 px-4 pb-32 md:px-6 lg:grid-cols-[220px_minmax(0,1fr)_340px] lg:pb-16">
@@ -136,7 +168,7 @@ export function RestaurantMenu({ restaurant, locale, t }: RestaurantMenuProps) {
                     t={t}
                     soldOut={live.soldOut.has(item.id)}
                     disabled={closed}
-                    onOpen={() => !closed && !live.soldOut.has(item.id) && setOpenItem(item)}
+                    onOpen={() => !closed && !live.soldOut.has(item.id) && openItemDialog(item)}
                     onQuickAdd={() => quickAdd(item)}
                   />
                 </li>
@@ -159,77 +191,56 @@ export function RestaurantMenu({ restaurant, locale, t }: RestaurantMenuProps) {
 
       {/* floating cart bar (mobile) */}
       {count > 0 ? (
-        <Dialog.Root>
-          <Dialog.Trigger asChild>
-            <button
-              type="button"
-              className="fixed inset-x-4 bottom-4 z-30 flex min-h-16 items-center gap-3 rounded-card bg-violet px-4 text-butter shadow-xl lg:hidden"
-            >
-              <span className="flex size-9 items-center justify-center rounded-full bg-mint font-extrabold text-violet">
-                {formatNumber(count, locale)}
-              </span>
-              <span className="flex-1 text-start text-lg font-bold">{t.cart.view}</span>
-              <span className="text-lg font-extrabold text-mint">{formatEGP(total, locale)}</span>
-            </button>
-          </Dialog.Trigger>
-          <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-40 bg-violet/50" />
-            <Dialog.Content className="fixed inset-x-0 bottom-0 z-50 flex max-h-[88vh] flex-col gap-3 overflow-y-auto rounded-t-card-lg bg-card p-5 text-violet focus:outline-none">
-              <div className="flex items-center justify-between">
-                <Dialog.Title className="text-2xl font-extrabold">{t.cart.title}</Dialog.Title>
-                <Dialog.Close
-                  aria-label={t.restaurant.close}
-                  className="flex size-11 items-center justify-center rounded-full bg-paper"
-                >
-                  <X aria-hidden="true" className="size-5" />
-                </Dialog.Close>
-              </div>
-              <Dialog.Description className="sr-only">
-                {fill(t.cart.count, { n: formatNumber(count, locale) })}
-              </Dialog.Description>
-              <CartPanel locale={locale} t={t.cart} currentRestaurantId={restaurant.id} />
-            </Dialog.Content>
-          </Dialog.Portal>
-        </Dialog.Root>
+        <button
+          ref={cartBar}
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setCartOpen(true)}
+          className="fixed inset-x-4 bottom-4 z-30 flex min-h-16 items-center gap-3 rounded-card bg-violet px-4 text-butter shadow-xl lg:hidden"
+        >
+          <span className="flex size-9 items-center justify-center rounded-full bg-mint font-extrabold text-violet">
+            {formatNumber(count, locale)}
+          </span>
+          <span className="flex-1 text-start text-lg font-bold">{t.cart.view}</span>
+          <span className="text-lg font-extrabold text-mint">{formatEGP(total, locale)}</span>
+        </button>
+      ) : null}
+      {cartOpen && count > 0 ? (
+        <CartSheet
+          open
+          onOpenChange={setCartOpen}
+          count={count}
+          restaurantId={restaurant.id}
+          returnFocusTo={cartBar}
+          locale={locale}
+          t={t}
+        />
       ) : null}
 
-      <ItemDialog
-        item={openItem}
-        onOpenChange={(open) => !open && setOpenItem(null)}
-        onAdd={add}
-        locale={locale}
-        t={t}
-      />
+      {openItem ? (
+        <ItemDialog
+          item={openItem}
+          onOpenChange={(open) => !open && setOpenItem(null)}
+          onAdd={add}
+          returnFocusTo={itemOpener}
+          locale={locale}
+          t={t}
+        />
+      ) : null}
 
-      {/* switching restaurants */}
-      <Dialog.Root open={pending !== null} onOpenChange={(open) => !open && setPending(null)}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-40 bg-violet/50" />
-          <Dialog.Content className="fixed inset-0 z-50 m-auto flex h-fit w-[calc(100%-2rem)] max-w-md flex-col gap-4 rounded-card-lg bg-card p-6 text-violet focus:outline-none">
-            <Dialog.Title className="text-xl font-extrabold">{t.restaurant.conflictTitle}</Dialog.Title>
-            <Dialog.Description className="text-muted">
-              {fill(t.restaurant.conflictBody, { name: cart.restaurant?.name[locale] ?? "" })}
-            </Dialog.Description>
-            <div className="flex flex-wrap justify-end gap-2">
-              <Dialog.Close asChild>
-                <Button variant="ghost">{t.restaurant.cancel}</Button>
-              </Dialog.Close>
-              <Button
-                variant="dark"
-                onClick={() => {
-                  if (pending) {
-                    setCart(replaceWith(cartRestaurant, pending));
-                    setToast(`${t.restaurant.added}: ${pending.name[locale]}`);
-                  }
-                  setPending(null);
-                }}
-              >
-                {t.restaurant.conflictConfirm}
-              </Button>
-            </div>
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
+      {pending ? (
+        <SwitchRestaurantDialog
+          open
+          onOpenChange={(open) => !open && setPending(null)}
+          otherRestaurant={cart.restaurant?.name[locale] ?? ""}
+          onConfirm={() => {
+            setCart(replaceWith(cartRestaurant, pending));
+            setToast(`${t.restaurant.added}: ${pending.name[locale]}`);
+            setPending(null);
+          }}
+          t={t}
+        />
+      ) : null}
 
       {/* toast */}
       <div
