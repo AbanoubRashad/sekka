@@ -268,7 +268,8 @@ function ItemCard({
     <article
       className={cn(
         "group relative flex h-full items-stretch gap-4 rounded-card border-2 border-line bg-card p-3 transition-colors",
-        blocked ? "opacity-60" : "hover:border-mint",
+        // Dim only the photo (decorative) so text keeps its 4.5:1 contrast.
+        blocked ? "border-dashed bg-paper" : "hover:border-mint",
       )}
     >
       <button
@@ -295,7 +296,13 @@ function ItemCard({
         </span>
       </button>
       <div className="relative size-28 shrink-0">
-        <Image src={item.image} alt="" fill sizes="112px" className="rounded-button object-cover" />
+        <Image
+          src={item.image}
+          alt=""
+          fill
+          sizes="112px"
+          className={cn("rounded-button object-cover", blocked && "opacity-50 grayscale")}
+        />
         <Button
           size="icon"
           onClick={onQuickAdd}
