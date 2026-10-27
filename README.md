@@ -41,9 +41,11 @@ More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DECISIONS.md
 
 ## Quality
 
-- **pgTAP:** RLS + state machine, `place_order` (13), partner/courier/delivery code (18).
-- **Vitest:** cart logic, zone search, money formatting, and the PostGIS point decoder used for Realtime.
-- `pnpm typecheck`, `pnpm lint` and `pnpm build` are clean. The site was checked at 390 px and 1440 px in RTL and LTR.
+- **Playwright E2E (34 tests):** one test drives three browser sessions through a full order (customer orders → restaurant accepts and prepares → courier claims, picks up, and is refused a wrong code before delivering), plus SEO-without-JavaScript checks, axe accessibility scans (zero serious or critical issues) and smoke tests at 1440 px and 390 px.
+- **pgTAP:** RLS + state machine, `place_order`, partner/courier/delivery code, promos + ratings, menu editor + admin.
+- **Vitest:** cart logic, zone search, money formatting, the PostGIS point decoder used for Realtime, and an i18n check that Arabic and English keys and placeholders match.
+- **Lighthouse (production build):** accessibility, best practices and SEO **100** on the key pages; performance 98–100 on desktop and 83–94 on mobile for the home, area and demo pages. The restaurant pages are lower on mobile (76–83); trimming their JavaScript is on the roadmap.
+- `pnpm typecheck`, `pnpm lint` and `pnpm build` are clean.
 
 ## Run it locally
 
@@ -54,6 +56,7 @@ pnpm db:start && pnpm db:reset  # local Supabase (Docker), migrations + seed
 pnpm dev                        # http://localhost:3000 → /ar
 pnpm db:test                    # pgTAP
 pnpm test                       # unit tests
+pnpm e2e                        # Playwright (set E2E_BASE_URL if not on :3000)
 ```
 
 Without Docker, point `.env.local` at a Supabase project and apply `supabase/migrations` + `supabase/seed.sql` there.

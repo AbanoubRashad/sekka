@@ -38,6 +38,10 @@ Phases (7 weeks).
   - [x] Courier PWA: installable courier app (own manifest + icons, scoped to `/{locale}/courier`), install button, offline screen via a service worker that never caches live data
   - [x] Partner menu editor: add/edit/delete items and categories, prices, descriptions, popular flag, photo upload (WebP in the browser → `menu-images` bucket); restaurant pages read the menu from the database (`use cache` + `updateTag` on every edit)
   - [x] Admin manage page (`/admin/manage`): approve / suspend / reinstate restaurants (`admin_set_restaurant_status`, a suspended restaurant's page disappears at once), zone names, fees and on/off with a map; switched-off zones take no orders; pgTAP `05_menu_admin`
+  - [x] Playwright E2E (`pnpm e2e`): cross-role order journey (customer → restaurant → courier → delivered with a wrong-code check), SEO HTML without JS, axe (0 serious/critical), smoke at 1440 px and 390 px — 34 tests, green on dev and production builds
+  - [x] Lighthouse (`scripts/lighthouse.mjs`, production build): accessibility, best practices and SEO 100 on all key pages; performance desktop 98–100, mobile 83–94 (restaurant pages 76–83, see below)
+  - [x] CI: E2E job against local Supabase added (runs on the first push)
+  - [ ] Mobile performance on restaurant pages (target ≥ 85): split the menu/cart client component so less JavaScript runs before the cover photo paints
   - [ ] Card / wallet payments with Paymob (needs a merchant account; UI already shows "soon")
   - [ ] Hosted map tiles (MapTiler/Stadia) instead of the public OSM server
   - [ ] Turn on leaked-password protection in Supabase Auth
