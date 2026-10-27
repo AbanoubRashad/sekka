@@ -68,9 +68,12 @@ select is((public.place_order(pg_temp.order_with('WELCOME20', 'p-1')) ->> 'total
   'place_order applies the promo on its own prices: 133 - 20% of 115');
 select is(
   (select discount from public.orders where idempotency_key = 'p-1'), 2300, 'the discount is stored on the order');
+-- customers can't read promo_codes, so this check runs as the owner
+reset role;
 select is(
   (select p.code from public.orders o join public.promo_codes p on p.id = o.promo_code_id where o.idempotency_key = 'p-1'),
   'WELCOME20', 'the promo code is linked to the order');
+select pg_temp.act_as((select customer from f));
 select throws_ok($$ select public.place_order(pg_temp.order_with('WELCOME20', 'p-2')) $$, '22023', 'promo code used up',
   'the per-customer limit is enforced');
 select is((public.place_order(pg_temp.order_with('ONCE5', 'p-3')) ->> 'total')::int, 12800, 'a fixed code takes its value off');

@@ -63,17 +63,19 @@ reset role;
 select is((select status::text from public.restaurants where id = (select restaurant from f)), 'suspended',
   'the status changes');
 
+-- drop the admin's claims too, or is_admin() still sees them
+select set_config('request.jwt.claims', '', true);
 set local role anon;
 select is((select count(*)::int from public.restaurants where slug = 'koshary-beit-el-omda'), 0,
   'a suspended restaurant is hidden from visitors');
 reset role;
 
 -- ---------- zones ----------
+-- RLS lets the update through silently with zero rows, so check the value afterwards
 select pg_temp.act_as((select partner from f));
-select is(
-  (with u as (update public.zones set per_km_fee = 1 where slug = 'october' returning 1) select count(*)::int from u),
-  0, 'non-admins cannot change zones');
+update public.zones set per_km_fee = 1 where slug = 'october';
 reset role;
+select isnt((select per_km_fee from public.zones where slug = 'october'), 1, 'non-admins cannot change zones');
 
 select pg_temp.act_as((select admin from f));
 select throws_ok(

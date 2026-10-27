@@ -117,8 +117,8 @@ end $$;
 -- ---------- ratings ----------
 alter table public.couriers add column if not exists rating_count integer not null default 0;
 
--- Ratings are written by rate_order only (it also updates the averages).
-drop policy if exists "ratings: customer rates delivered order" on public.ratings;
+-- Ratings are written by rate_order only (it also updates the averages). Without the table grant
+-- the old insert policy can never apply, so it is left in place.
 revoke insert, update, delete on public.ratings from authenticated, anon;
 
 create or replace function private.refresh_courier_rating(p_courier_id uuid)
