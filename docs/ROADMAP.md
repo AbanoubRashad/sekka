@@ -41,7 +41,8 @@ Phases (7 weeks).
   - [x] Playwright E2E (`pnpm e2e`): cross-role order journey (customer → restaurant → courier → delivered with a wrong-code check), SEO HTML without JS, axe (0 serious/critical), smoke at 1440 px and 390 px — 34 tests, green on dev and production builds
   - [x] Lighthouse (`scripts/lighthouse.mjs`, production build): accessibility, best practices and SEO 100 on all key pages; performance desktop 98–100, mobile 83–94 (restaurant pages 76–83, see below)
   - [x] CI: E2E job against local Supabase added (runs on the first push)
-  - [ ] Mobile performance on restaurant pages (target ≥ 85): split the menu/cart client component so less JavaScript runs before the cover photo paints
+  - [x] Restaurant pages, mobile: the item, cart-sheet and switch-restaurant dialogs (and Radix Dialog with them) load on demand and are prefetched when the browser is idle; restaurant-only JavaScript at first load went from ~87 KB to ~21 KB. On the same machine they now score with the home and area pages (76–87, runs are noisy); what's left is React and the router, shared by every page
+  - [ ] Mobile performance ≥ 85 on every run: render the menu cards on the server and hydrate only the add buttons (measure on a quiet machine or in CI first)
   - [ ] Card / wallet payments with Paymob (needs a merchant account; UI already shows "soon")
   - [ ] Hosted map tiles (MapTiler/Stadia) instead of the public OSM server
   - [ ] Turn on leaked-password protection in Supabase Auth
