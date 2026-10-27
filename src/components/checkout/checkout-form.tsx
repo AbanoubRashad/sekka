@@ -78,18 +78,20 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
   const exactFee = quote?.ok && quote.inZone ? quote.fee : undefined;
   const fee = exactFee ?? base.deliveryFee;
   const appliedCode = promo?.ok ? promo.code : null;
+  // A code that was only short of the minimum is kept too, so it applies once the cart is big enough.
+  const watchedCode = appliedCode ?? (promo && !promo.ok && promo.error === "promo_min" ? promoInput.trim() : null);
 
-  // Re-check an applied code when the cart or fee changes (the discount or minimum may move).
+  // Re-check the code when the cart or fee changes (the discount or minimum may move).
   useEffect(() => {
-    if (!appliedCode) return;
+    if (!watchedCode) return;
     let stale = false;
-    checkPromoAction({ code: appliedCode, subtotal: base.subtotal, deliveryFee: fee }).then((p) => {
+    checkPromoAction({ code: watchedCode, subtotal: base.subtotal, deliveryFee: fee }).then((p) => {
       if (!stale) setPromo(p);
     });
     return () => {
       stale = true;
     };
-  }, [appliedCode, base.subtotal, fee]);
+  }, [watchedCode, base.subtotal, fee]);
 
   const discount = promo?.ok ? promo.discount : 0;
   const total = base.subtotal + fee - discount;
@@ -356,7 +358,11 @@ export function CheckoutForm({ locale, t, addresses, zones }: CheckoutFormProps)
                   id="promo"
                   name="promo"
                   value={promoInput}
-                  onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                  onChange={(e) => {
+                    setPromoInput(e.target.value.toUpperCase());
+                    // an old error belongs to the old code
+                    if (promo && !promo.ok) setPromo(null);
+                  }}
                   placeholder={tc.promoPlaceholder}
                   maxLength={32}
                   autoComplete="off"
