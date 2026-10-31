@@ -2,6 +2,7 @@ import "server-only";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { startOfCairoDay } from "@/lib/time";
+import { lineName } from "@/lib/orders/format";
 
 export type PartnerOrder = {
   id: string;
@@ -16,7 +17,7 @@ export type PartnerOrder = {
   area: string | null;
   items: {
     id: string;
-    name: string;
+    name: { ar: string; en: string };
     quantity: number;
     options: { ar: string; en: string }[];
     notes: string | null;
@@ -62,7 +63,7 @@ export async function loadPartnerDashboard(slug?: string) {
     supabase
       .from("orders")
       .select(
-        "id, number, status, placed_at, accepted_at, prep_minutes, total, payment_method, courier_id, address_snapshot, order_items(id, name_snapshot, quantity, options_snapshot, notes)",
+        "id, number, status, placed_at, accepted_at, prep_minutes, total, payment_method, courier_id, address_snapshot, order_items(id, name_snapshot, names_snapshot, quantity, options_snapshot, notes)",
       )
       .eq("restaurant_id", restaurant.id)
       .in("status", ["placed", "accepted", "preparing", "ready", "picked_up"])
@@ -96,7 +97,7 @@ export async function loadPartnerDashboard(slug?: string) {
     area: ((o.address_snapshot as Record<string, string | null> | null)?.label as string | null) ?? null,
     items: o.order_items.map((i) => ({
       id: i.id,
-      name: i.name_snapshot,
+      name: { ar: lineName(i, "ar"), en: lineName(i, "en") },
       quantity: i.quantity,
       options: ((i.options_snapshot as Snapshot[] | null) ?? []).map((s) => ({
         ar: s.name_ar ?? "",

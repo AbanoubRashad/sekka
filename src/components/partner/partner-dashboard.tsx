@@ -302,7 +302,7 @@ function OrderCard({
         {order.items.map((i) => (
           <li key={i.id}>
             <span className="font-extrabold">{formatNumber(i.quantity, locale)}× </span>
-            {i.name}
+            {i.name[locale]}
             {i.options.length ? (
               <span className="block text-xs text-muted">
                 {i.options.map((o) => (locale === "ar" ? o.ar : o.en)).join(" · ")}
