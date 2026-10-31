@@ -4,6 +4,8 @@ import { updateTag } from "next/cache";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { restaurantTag } from "@/lib/catalog";
+import { MENU_IMAGES_BUCKET } from "@/lib/supabase/public";
+import { menuPhotoObjectPath } from "@/lib/partner/photo-path";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
@@ -82,6 +84,23 @@ async function expireRestaurantPage(
   if (data) updateTag(restaurantTag(data.slug));
 }
 
+/**
+ * Remove a photo from the bucket once no menu item points at it. Best effort: a leftover file
+ * only costs storage, so a failure here never fails the edit itself.
+ */
+async function removeUnusedPhoto(
+  supabase: Awaited<ReturnType<typeof createSupabaseServerClient>>,
+  url: string | null | undefined,
+) {
+  const path = menuPhotoObjectPath(url);
+  if (!path || !url) return;
+  const { count } = await supabase
+    .from("menu_items")
+    .select("id", { count: "exact", head: true })
+    .eq("image_path", url);
+  if (count === 0) await supabase.storage.from(MENU_IMAGES_BUCKET).remove([path]);
+}
+
 const text = (max: number) => z.string().trim().max(max);
 const imagePath = z
   .string()
@@ -122,7 +141,15 @@ export async function saveMenuItem(input: MenuItemInput): Promise<ActionResult> 
   };
 
   let error;
+  let replacedPhoto: string | null = null;
   if (i.id) {
+    const { data: before } = await supabase
+      .from("menu_items")
+      .select("image_path")
+      .eq("id", i.id)
+      .eq("restaurant_id", i.restaurantId)
+      .maybeSingle();
+    if (before?.image_path && before.image_path !== i.image) replacedPhoto = before.image_path;
     ({ error } = await supabase
       .from("menu_items")
       .update(row)
@@ -142,7 +169,10 @@ export async function saveMenuItem(input: MenuItemInput): Promise<ActionResult> 
       .insert({ ...row, restaurant_id: i.restaurantId, sort: (last?.sort ?? 0) + 1 }));
   }
   if (error) return { ok: false, error: error.code ?? "failed" };
-  await expireRestaurantPage(supabase, i.restaurantId);
+  await Promise.all([
+    expireRestaurantPage(supabase, i.restaurantId),
+    removeUnusedPhoto(supabase, replacedPhoto),
+  ]);
   return { ok: true };
 }
 
