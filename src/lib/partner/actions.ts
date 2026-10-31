@@ -188,9 +188,12 @@ export async function deleteMenuItem(input: z.infer<typeof deleteItemSchema>): P
     .delete()
     .eq("id", parsed.data.id)
     .eq("restaurant_id", parsed.data.restaurantId)
-    .select("id");
+    .select("id, image_path");
   if (error || !data?.length) return { ok: false, error: error?.code ?? "not_found" };
-  await expireRestaurantPage(supabase, parsed.data.restaurantId);
+  await Promise.all([
+    expireRestaurantPage(supabase, parsed.data.restaurantId),
+    removeUnusedPhoto(supabase, data[0].image_path),
+  ]);
   return { ok: true };
 }
 
