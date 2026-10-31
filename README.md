@@ -19,9 +19,9 @@ Demo accounts (password `sekka-demo-2026`): `customer@sekka.demo`, `partner@sekk
 | Role                        | Highlights                                                                                                                                                                                                                                             |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Customer**                | Area search (typed or GPS), area / cuisine SEO pages, restaurant menus with option groups, guest cart, sign-in at checkout, map pin for the exact door, exact delivery fee before ordering, cash on delivery, live order page with courier map and ETA |
-| **Restaurant** (`/partner`) | Live order board with a chime and a tab counter, accept with prep time or reject with a reason, preparing → ready, open/closed switch, sold-out items, today's orders and sales                                                                        |
+| **Restaurant** (`/partner`) | Live order board with a chime and a tab counter, accept with prep time or reject with a reason, preparing → ready, open/closed switch, sold-out items, menu editor with photos, sizes and extras, today's orders and sales                             |
 | **Courier** (`/courier`)    | Go online, nearby unassigned orders with payout and distance, atomic claim, pickup, delivery closed by the customer's 4-digit code, location sharing, ride simulator for demos                                                                         |
-| **Admin** (`/admin`)        | Live KPIs, latest orders, couriers online/busy, restaurants open right now                                                                                                                                                                             |
+| **Admin** (`/admin`)        | Live KPIs, latest orders, couriers online/busy, restaurants open right now; approve or suspend restaurants and couriers, delivery zone fees on a map                                                                                                   |
 
 ## How it works
 
@@ -41,8 +41,8 @@ More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DECISIONS.md
 
 ## Quality
 
-- **Playwright E2E (34 tests):** one test drives three browser sessions through a full order (customer orders → restaurant accepts and prepares → courier claims, picks up, and is refused a wrong code before delivering), plus SEO-without-JavaScript checks, axe accessibility scans (zero serious or critical issues) and smoke tests at 1440 px and 390 px.
-- **pgTAP:** RLS + state machine, `place_order`, partner/courier/delivery code, promos + ratings, menu editor + admin.
+- **Playwright E2E (36 tests):** one test drives three browser sessions through a full order (customer orders → restaurant accepts and prepares → courier claims, picks up, and is refused a wrong code before delivering), plus a restaurant adding extras that customers then see, a suspended courier being kept offline, SEO-without-JavaScript checks, axe accessibility scans (zero serious or critical issues) and smoke tests at 1440 px and 390 px.
+- **pgTAP (99 tests):** RLS + state machine, `place_order`, partner/courier/delivery code, promos + ratings, menu editor + admin, bilingual order lines, option limits, storage policies, courier approval.
 - **Vitest:** cart logic, zone search, money formatting, the PostGIS point decoder used for Realtime, and an i18n check that Arabic and English keys and placeholders match.
 - **Lighthouse (production build):** accessibility, best practices and SEO **100** on the key pages; performance 98–100 on desktop and 83–94 on mobile for the home, area and demo pages. The restaurant pages load their dialogs on demand, so on the same machine they score with the home and area pages on mobile.
 - `pnpm typecheck`, `pnpm lint` and `pnpm build` are clean.
