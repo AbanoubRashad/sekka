@@ -50,7 +50,8 @@ Phases (7 weeks).
   - [ ] Card / wallet payments with Paymob (needs a merchant account; UI already shows "soon")
   - [ ] Hosted map tiles (MapTiler/Stadia) instead of the public OSM server
   - [ ] Turn on leaked-password protection in Supabase Auth
-  - [ ] Deploy to Vercel + production Supabase project (needs approval)
+  - [x] Live demo on Vercel (https://sekka-eight.vercel.app, functions in fra1 next to the database); the full E2E suite passes against it
+  - [ ] Separate production Supabase project (the demo runs on sekka-dev) and Git-connected deploys
 
 ## Deferred (after launch)
 
