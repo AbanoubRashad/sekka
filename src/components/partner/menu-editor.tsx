@@ -1,11 +1,10 @@
 "use client";
 
-import { useId, useRef, useState, useTransition, type ComponentProps, type ReactNode } from "react";
+import { useId, useRef, useState, useTransition, type ComponentProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Dialog } from "radix-ui";
-import { ExternalLink, ImagePlus, Pencil, Plus, Star, Trash2, X } from "lucide-react";
+import { ExternalLink, ImagePlus, Pencil, Plus, Star, Trash2 } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { Button } from "@/components/ui/button";
@@ -21,6 +20,7 @@ import type { PartnerCategory, PartnerMenuItem } from "@/lib/partner/data";
 import { uploadMenuPhoto } from "@/lib/partner/upload-photo";
 import { formatEGP } from "@/lib/format";
 import { cn, fill } from "@/lib/utils";
+import { EditorDialog } from "./editor-dialog";
 
 type T = Dictionary["partner"];
 type ET = T["editor"];
@@ -226,41 +226,6 @@ function ItemRow({
         <Pencil aria-hidden="true" className="size-4" />
       </Button>
     </li>
-  );
-}
-
-function EditorDialog({
-  title,
-  closeLabel,
-  onClose,
-  children,
-}: {
-  title: string;
-  closeLabel: string;
-  onClose: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
-      <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-violet/40" />
-        <Dialog.Content
-          aria-describedby={undefined}
-          className="fixed inset-x-0 bottom-0 z-50 flex max-h-[92vh] flex-col gap-4 overflow-y-auto rounded-t-card-lg bg-card p-6 text-violet shadow-2xl focus:outline-none md:inset-x-auto md:inset-y-0 md:end-0 md:w-full md:max-w-lg md:rounded-none md:rounded-s-card-lg"
-        >
-          <div className="flex items-center justify-between gap-4">
-            <Dialog.Title className="text-xl font-extrabold">{title}</Dialog.Title>
-            <Dialog.Close
-              aria-label={closeLabel}
-              className="flex size-11 items-center justify-center rounded-full bg-paper"
-            >
-              <X aria-hidden="true" className="size-5" />
-            </Dialog.Close>
-          </div>
-          {children}
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
   );
 }
 
