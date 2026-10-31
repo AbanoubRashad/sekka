@@ -32,7 +32,7 @@ export async function loadCourier() {
   const supabase = await createSupabaseServerClient();
   const { data: courier } = await supabase
     .from("couriers")
-    .select("id, is_online, vehicle, active_order_id")
+    .select("id, is_online, vehicle, active_order_id, status")
     .eq("user_id", user.id)
     .maybeSingle();
   if (!courier) return { courier: null } as const;
@@ -99,7 +99,12 @@ export async function loadCourier() {
   }
 
   return {
-    courier: { id: courier.id, isOnline: courier.is_online, vehicle: courier.vehicle },
+    courier: {
+      id: courier.id,
+      isOnline: courier.is_online,
+      vehicle: courier.vehicle,
+      status: courier.status,
+    },
     active,
     stats: { earningsToday, deliveriesToday: deliveredIds.size },
   } as const;

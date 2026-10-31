@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Banknote, Bike, MapPin, Navigation, Package, Power, Store } from "lucide-react";
+import { Banknote, Bike, MapPin, Navigation, Package, Power, ShieldAlert, Store } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { Button } from "@/components/ui/button";
@@ -25,7 +25,7 @@ type T = Dictionary["courier"];
 type Props = {
   locale: Locale;
   t: T;
-  courier: { id: string; isOnline: boolean };
+  courier: { id: string; isOnline: boolean; status: "pending" | "approved" | "suspended" };
   active: ActiveDelivery | null;
   stats: { earningsToday: number; deliveriesToday: number };
 };
@@ -59,7 +59,15 @@ export function CourierApp({ locale, t, courier, active, stats }: Props) {
         </div>
       </dl>
 
-      {!active ? (
+      {!active && courier.status !== "approved" ? (
+        <p
+          role="status"
+          className="flex items-start gap-3 rounded-card bg-white/10 p-5 font-bold text-butter"
+        >
+          <ShieldAlert aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-pink" />
+          {t.notApproved[courier.status]}
+        </p>
+      ) : !active ? (
         <button
           type="button"
           role="switch"
@@ -98,7 +106,7 @@ export function CourierApp({ locale, t, courier, active, stats }: Props) {
 
       {active ? (
         <ActiveJob delivery={active} locale={locale} t={t} />
-      ) : online ? (
+      ) : courier.status !== "approved" ? null : online ? (
         <AvailableList locale={locale} t={t} />
       ) : (
         <p className="rounded-card border-2 border-dashed border-courier-line p-8 text-center text-on-dark-muted">

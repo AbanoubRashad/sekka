@@ -441,7 +441,11 @@
     "appDescription": "Go online, take orders near you and deliver them with the customer's code.",
     "install": "Install app",
     "installHint": "Open the courier screen from your home screen like any app.",
-    "installed": "App installed"
+    "installed": "App installed",
+    "notApproved": {
+      "pending": "Your account is waiting for approval. You can start working once it is approved.",
+      "suspended": "Your account is suspended for now. Contact the team to start working again."
+    }
   },
   "tracking": {
     "mapTitle": "Where's my order",
