@@ -42,6 +42,10 @@ Phases (7 weeks).
   - [x] Lighthouse (`scripts/lighthouse.mjs`, production build): accessibility, best practices and SEO 100 on all key pages; performance desktop 98–100, mobile 83–94 (restaurant pages 76–83, see below)
   - [x] CI: E2E job against local Supabase added (runs on the first push)
   - [x] Restaurant pages, mobile: the item, cart-sheet and switch-restaurant dialogs (and Radix Dialog with them) load on demand and are prefetched when the browser is idle; restaurant-only JavaScript at first load went from ~87 KB to ~21 KB. On the same machine they now score with the home and area pages (76–87, runs are noisy); what's left is React and the router, shared by every page
+  - [x] Receipts, the restaurant board and the courier card show item names in the reader's language (order lines keep both names, `000013`)
+  - [x] Menu editor: sizes and extras per dish (option groups with required / up to N picks and extra prices; kept options keep their ids so open carts stay valid); replaced or deleted dish photos are removed from storage (`000014`, `000015`)
+  - [x] Courier approval: pending / approved / suspended, set by the admin on `/admin/manage`; only approved couriers go online, see or claim orders, and suspended ones see why (`000016`)
+  - [x] E2E for the option editor and courier approval — 36 tests
   - [ ] Mobile performance ≥ 85 on every run: render the menu cards on the server and hydrate only the add buttons (measure on a quiet machine or in CI first)
   - [ ] Card / wallet payments with Paymob (needs a merchant account; UI already shows "soon")
   - [ ] Hosted map tiles (MapTiler/Stadia) instead of the public OSM server
@@ -51,8 +55,7 @@ Phases (7 weeks).
 ## Deferred (after launch)
 
 - Zone border editing (zones are rectangles mirrored in `src/lib/zones.ts`; move the site to read shapes from the DB first)
-- Option groups in the partner menu editor; deleting replaced photos from storage
-- Courier approval status (couriers have no status column yet)
+- Courier sign-up (couriers are created by the seed; new ones would start as pending)
 - New restaurants created in the DB need listing/zone data from the DB too (restaurant pages still start from the sample catalog)
 
 - In-app chat between customer and courier
