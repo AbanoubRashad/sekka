@@ -32,6 +32,23 @@ export async function setRestaurantStatus(input: z.infer<typeof statusSchema>): 
   return { ok: true };
 }
 
+const courierStatusSchema = z.object({
+  courierId: z.uuid(),
+  status: z.enum(["pending", "approved", "suspended"]),
+});
+
+/** Approve, suspend or reinstate a courier; suspending also takes them offline. */
+export async function setCourierStatus(input: z.infer<typeof courierStatusSchema>): Promise<AdminResult> {
+  const parsed = courierStatusSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "invalid" };
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.rpc("admin_set_courier_status", {
+    p_courier_id: parsed.data.courierId,
+    p_status: parsed.data.status,
+  });
+  return error ? { ok: false, error: error.code ?? "failed" } : { ok: true };
+}
+
 const zoneSchema = z.object({
   id: z.uuid(),
   nameAr: z.string().trim().min(1).max(60),

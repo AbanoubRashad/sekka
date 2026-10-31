@@ -87,7 +87,7 @@ export type AdminOverview = Awaited<ReturnType<typeof loadAdminOverview>>;
 /** Restaurants to approve or suspend, and every zone with its fees (admin manage page). */
 export async function loadAdminManage() {
   const supabase = await createSupabaseServerClient();
-  const [{ data: restaurants }, { data: zones }] = await Promise.all([
+  const [{ data: restaurants }, { data: zones }, { data: couriers }] = await Promise.all([
     supabase
       .from("restaurants")
       .select("id, slug, name_ar, name_en, status, created_at, zones(name_ar, name_en), profiles(full_name)")
@@ -96,7 +96,15 @@ export async function loadAdminManage() {
       .from("zones")
       .select("id, slug, name_ar, name_en, base_delivery_fee, per_km_fee, is_active")
       .order("name_en"),
+    supabase
+      .from("couriers")
+      .select("id, user_id, vehicle, plate, status, is_online, rating_avg, rating_count"),
   ]);
+  const userIds = (couriers ?? []).map((c) => c.user_id);
+  const { data: profiles } = userIds.length
+    ? await supabase.from("profiles").select("id, full_name").in("id", userIds)
+    : { data: [] as { id: string; full_name: string | null }[] };
+  const nameOf = new Map((profiles ?? []).map((p) => [p.id, p.full_name ?? ""]));
   const order = { pending: 0, suspended: 1, approved: 2 } as const;
   return {
     restaurants: (restaurants ?? [])
@@ -109,6 +117,17 @@ export async function loadAdminManage() {
         status: r.status,
       }))
       .sort((a, b) => order[a.status] - order[b.status]),
+    couriers: (couriers ?? [])
+      .map((c) => ({
+        id: c.id,
+        name: nameOf.get(c.user_id) ?? "",
+        vehicle: c.vehicle,
+        plate: c.plate,
+        status: c.status,
+        online: c.is_online,
+        rating: c.rating_count ? Number(c.rating_avg) : null,
+      }))
+      .sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name, "ar")),
     zones: (zones ?? []).map((z) => ({
       id: z.id,
       slug: z.slug,
