@@ -6,6 +6,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { restaurantTag } from "@/lib/catalog";
 import { MENU_IMAGES_BUCKET } from "@/lib/supabase/public";
 import { menuPhotoObjectPath } from "@/lib/partner/photo-path";
+import { optionGroupsSchema, planOptionChanges } from "@/lib/partner/option-plan";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
@@ -194,6 +195,79 @@ export async function deleteMenuItem(input: z.infer<typeof deleteItemSchema>): P
     expireRestaurantPage(supabase, parsed.data.restaurantId),
     removeUnusedPhoto(supabase, data[0].image_path),
   ]);
+  return { ok: true };
+}
+
+const optionGroupsInput = z.object({ itemId: z.uuid(), restaurantId: z.uuid(), groups: optionGroupsSchema });
+
+/**
+ * Replace a dish's option groups (sizes, extras). RLS limits every write to the owner; kept rows
+ * keep their ids so carts holding them stay valid, and place_order re-reads every price anyway.
+ * Not one transaction: if a write fails half way the editor reloads what was saved.
+ */
+export async function saveOptionGroups(input: z.infer<typeof optionGroupsInput>): Promise<ActionResult> {
+  const parsed = optionGroupsInput.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "invalid" };
+  const { itemId, restaurantId, groups } = parsed.data;
+  const supabase = await createSupabaseServerClient();
+
+  const { data: item } = await supabase
+    .from("menu_items")
+    .select("id, option_groups(id, options(id))")
+    .eq("id", itemId)
+    .eq("restaurant_id", restaurantId)
+    .maybeSingle();
+  if (!item) return { ok: false, error: "not_found" };
+
+  const existing = new Map(item.option_groups.map((g) => [g.id, new Set(g.options.map((o) => o.id))]));
+  const plan = planOptionChanges(existing, groups);
+
+  for (const g of plan.groups) {
+    const row = {
+      name_ar: g.input.nameAr,
+      name_en: g.input.nameEn,
+      min_select: g.input.minSelect,
+      max_select: g.input.maxSelect,
+    };
+    let groupId = g.id;
+    if (groupId) {
+      const { error } = await supabase.from("option_groups").update(row).eq("id", groupId);
+      if (error) return { ok: false, error: error.code ?? "failed" };
+    } else {
+      const { data, error } = await supabase
+        .from("option_groups")
+        .insert({ ...row, item_id: itemId })
+        .select("id")
+        .single();
+      if (error) return { ok: false, error: error.code ?? "failed" };
+      groupId = data.id;
+    }
+
+    const rows = g.options.map(({ id, index }) => {
+      const o = g.input.options[index];
+      return { id, values: { name_ar: o.nameAr, name_en: o.nameEn, price_delta: o.priceDelta } };
+    });
+    for (const o of rows.filter((r) => r.id)) {
+      const { error } = await supabase.from("options").update(o.values).eq("id", o.id!);
+      if (error) return { ok: false, error: error.code ?? "failed" };
+    }
+    const added = rows.filter((r) => !r.id).map((r) => ({ ...r.values, group_id: groupId }));
+    if (added.length) {
+      const { error } = await supabase.from("options").insert(added);
+      if (error) return { ok: false, error: error.code ?? "failed" };
+    }
+  }
+
+  if (plan.removeOptions.length) {
+    const { error } = await supabase.from("options").delete().in("id", plan.removeOptions);
+    if (error) return { ok: false, error: error.code ?? "failed" };
+  }
+  if (plan.removeGroups.length) {
+    const { error } = await supabase.from("option_groups").delete().in("id", plan.removeGroups);
+    if (error) return { ok: false, error: error.code ?? "failed" };
+  }
+
+  await expireRestaurantPage(supabase, restaurantId);
   return { ok: true };
 }
 
