@@ -15,7 +15,7 @@ import { RateOrder, RatedStars } from "@/components/orders/rate-order";
 import { getSessionUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatEGP, formatNumber } from "@/lib/format";
-import type { OrderStatus } from "@/lib/orders/format";
+import { lineName, type OrderStatus } from "@/lib/orders/format";
 import { fill } from "@/lib/utils";
 
 type Dict = Awaited<ReturnType<typeof getDictionary>>;
@@ -74,7 +74,7 @@ async function OrderContent({
   const { data: order } = await supabase
     .from("orders")
     .select(
-      "id, number, status, subtotal, delivery_fee, discount, total, payment_method, address_snapshot, cancel_reason, placed_at, restaurants(name_ar, name_en, slug, cover_path), order_items(id, name_snapshot, quantity, unit_price_snapshot, line_total, options_snapshot, notes), order_events(to_status, created_at), ratings(restaurant_stars, courier_stars, comment)",
+      "id, number, status, subtotal, delivery_fee, discount, total, payment_method, address_snapshot, cancel_reason, placed_at, restaurants(name_ar, name_en, slug, cover_path), order_items(id, name_snapshot, names_snapshot, quantity, unit_price_snapshot, line_total, options_snapshot, notes), order_events(to_status, created_at), ratings(restaurant_stars, courier_stars, comment)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -270,7 +270,7 @@ async function OrderContent({
                   <li key={line.id} className="flex justify-between gap-3">
                     <span>
                       <span className="font-bold">{formatNumber(line.quantity, locale)}× </span>
-                      {line.name_snapshot}
+                      {lineName(line, locale)}
                       {options.length || line.notes ? (
                         <span className="block text-xs text-muted">
                           {[...options.map((o) => (locale === "ar" ? o.name_ar : o.name_en)), line.notes]
