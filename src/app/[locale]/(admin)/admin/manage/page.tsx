@@ -36,5 +36,14 @@ export default async function AdminManagePage() {
 
 async function Content() {
   const [dict, locale, data] = await Promise.all([getDictionary(), getLocale(), loadAdminManage()]);
-  return <AdminManage locale={locale} t={dict.admin} restaurants={data.restaurants} zones={data.zones} />;
+  return (
+    <AdminManage
+      locale={locale}
+      t={dict.admin}
+      restaurants={data.restaurants}
+      couriers={data.couriers}
+      vehicles={dict.tracking.vehicle}
+      zones={data.zones}
+    />
+  );
 }

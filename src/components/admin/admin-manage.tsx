@@ -4,12 +4,12 @@ import { useState, useTransition } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, MapPinned, PauseCircle, RotateCcw, Store } from "lucide-react";
+import { Bike, CheckCircle2, MapPinned, PauseCircle, RotateCcw, Store } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { Locale } from "@/i18n/config";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { saveZone, setRestaurantStatus } from "@/lib/admin/actions";
+import { saveZone, setCourierStatus, setRestaurantStatus } from "@/lib/admin/actions";
 import { formatEGP } from "@/lib/format";
 import { cn, fill } from "@/lib/utils";
 
@@ -33,6 +33,15 @@ export type ManageRestaurant = {
   owner: string;
   status: Status;
 };
+export type ManageCourier = {
+  id: string;
+  name: string;
+  vehicle: "motorbike" | "bicycle" | "car";
+  plate: string | null;
+  status: Status;
+  online: boolean;
+};
+type VehicleLabels = Record<ManageCourier["vehicle"], string>;
 export type ManageZone = {
   id: string;
   slug: string;
@@ -53,11 +62,15 @@ export function AdminManage({
   locale,
   t,
   restaurants,
+  couriers,
+  vehicles,
   zones,
 }: {
   locale: Locale;
   t: T;
   restaurants: ManageRestaurant[];
+  couriers: ManageCourier[];
+  vehicles: VehicleLabels;
   zones: ManageZone[];
 }) {
   const m = t.manage;
@@ -89,6 +102,20 @@ export function AdminManage({
         <ul className="grid gap-2 md:grid-cols-2">
           {restaurants.map((r) => (
             <RestaurantRow key={r.id} r={r} locale={locale} t={t} zone={pick(r.zone)} />
+          ))}
+        </ul>
+      </section>
+
+      {/* couriers */}
+      <section aria-labelledby="couriers-title" className="rounded-card border-2 border-line bg-card p-4">
+        <h2 id="couriers-title" className="flex items-center gap-2 text-xl font-extrabold">
+          <Bike aria-hidden="true" className="size-5" />
+          {m.couriers}
+        </h2>
+        <p className="mt-1 mb-4 text-sm text-muted">{m.couriersHint}</p>
+        <ul className="grid gap-2 md:grid-cols-2">
+          {couriers.map((c) => (
+            <CourierRow key={c.id} c={c} t={t} vehicle={vehicles[c.vehicle]} />
           ))}
         </ul>
       </section>
@@ -183,6 +210,69 @@ function RestaurantRow({ r, locale, t, zone }: { r: ManageRestaurant; locale: Lo
           <Link href={`/${locale}/r/${r.slug}`}>{m.view}</Link>
         </Button>
       </div>
+      {error ? (
+        <p role="alert" className="w-full text-sm font-semibold text-pink-ink">
+          {m.failed}
+        </p>
+      ) : null}
+    </li>
+  );
+}
+
+function CourierRow({ c, t, vehicle }: { c: ManageCourier; t: T; vehicle: string }) {
+  const m = t.manage;
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [error, setError] = useState(false);
+
+  function setStatus(status: Status) {
+    setError(false);
+    start(async () => {
+      const res = await setCourierStatus({ courierId: c.id, status });
+      if (!res.ok) return setError(true);
+      router.refresh();
+    });
+  }
+
+  return (
+    <li
+      className={cn(
+        "flex flex-wrap items-center gap-3 rounded-button border-2 p-3",
+        c.status === "pending" ? "border-violet border-dashed bg-butter/40" : "border-line",
+      )}
+    >
+      <span className="flex min-w-0 flex-1 flex-col">
+        <span className="flex items-center gap-2 truncate font-bold">
+          {c.name}
+          {c.online ? (
+            <span className="rounded-full bg-mint-soft px-2 py-0.5 text-xs text-mint-ink">{m.onlineNow}</span>
+          ) : null}
+        </span>
+        <span className="text-xs text-muted">
+          {vehicle}
+          {c.plate ? ` · ${fill(m.plate, { plate: c.plate })}` : ""}
+        </span>
+      </span>
+      <span className={cn("rounded-full px-2.5 py-1 text-xs font-bold", STATUS_TONE[c.status])}>
+        {(t.statuses as Record<Status, string>)[c.status]}
+      </span>
+      {c.status === "approved" ? (
+        <Button size="sm" variant="danger" disabled={pending} onClick={() => setStatus("suspended")}>
+          <PauseCircle aria-hidden="true" className="size-4" />
+          {m.suspend}
+          <span className="sr-only"> {c.name}</span>
+        </Button>
+      ) : (
+        <Button size="sm" disabled={pending} onClick={() => setStatus("approved")}>
+          {c.status === "pending" ? (
+            <CheckCircle2 aria-hidden="true" className="size-4" />
+          ) : (
+            <RotateCcw aria-hidden="true" className="size-4" />
+          )}
+          {c.status === "pending" ? m.approve : m.reinstate}
+          <span className="sr-only"> {c.name}</span>
+        </Button>
+      )}
       {error ? (
         <p role="alert" className="w-full text-sm font-semibold text-pink-ink">
           {m.failed}

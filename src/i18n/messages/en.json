@@ -567,7 +567,11 @@
       "saved": "Saved.",
       "failed": "We couldn't save. Check the numbers and try again.",
       "edit": "Edit {name}",
-      "feeSummary": "{base} + {perKm} per km"
+      "feeSummary": "{base} + {perKm} per km",
+      "couriers": "Couriers",
+      "couriersHint": "New couriers can only work once approved. Suspending takes them offline at once; a delivery in progress still finishes.",
+      "onlineNow": "Online now",
+      "plate": "Plate {plate}"
     }
   }
 }
