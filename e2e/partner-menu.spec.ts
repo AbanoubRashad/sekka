@@ -71,6 +71,11 @@ test("a restaurant adds extras to a dish and customers see them", async ({ brows
 
   await visitor.goto("/en/r/koshary-beit-el-omda");
   await visitor.getByRole("button", { name: new RegExp(`^${DISH}`) }).click();
-  // without options the dish goes straight to the cart, so no dialog opens
-  await expect(visitor.getByRole("dialog")).toHaveCount(0);
+  const item = visitor.getByRole("dialog");
+  await expect(item.getByRole("heading", { name: DISH })).toBeVisible();
+  await expect(item.getByText("Toppings")).toHaveCount(0);
+  await expect(item.getByRole("checkbox")).toHaveCount(0);
+
+  await partner.context().close();
+  await visitor.context().close();
 });

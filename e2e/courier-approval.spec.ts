@@ -41,4 +41,7 @@ test("a suspended courier cannot go online until reinstated", async ({ browser }
 
   await courier.reload();
   await expect(courier.getByRole("switch")).toBeVisible();
+
+  await admin.context().close();
+  await courier.context().close();
 });
