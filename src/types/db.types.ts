@@ -472,6 +472,7 @@ export type Database = {
           line_total: number
           menu_item_id: string | null
           name_snapshot: string
+          names_snapshot: Json | null
           notes: string | null
           options_snapshot: Json
           order_id: string
@@ -483,6 +484,7 @@ export type Database = {
           line_total: number
           menu_item_id?: string | null
           name_snapshot: string
+          names_snapshot?: Json | null
           notes?: string | null
           options_snapshot?: Json
           order_id: string
@@ -494,6 +496,7 @@ export type Database = {
           line_total?: number
           menu_item_id?: string | null
           name_snapshot?: string
+          names_snapshot?: Json | null
           notes?: string | null
           options_snapshot?: Json
           order_id?: string
