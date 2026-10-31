@@ -291,7 +291,9 @@ function ActiveJob({ delivery, locale, t }: { delivery: ActiveDelivery; locale: 
               {locale === "ar" ? delivery.restaurant.nameAr : delivery.restaurant.nameEn}
             </span>
             <span className="text-sm text-on-dark-muted">
-              {delivery.items.map((i) => `${formatNumber(i.quantity, locale)}× ${i.name[locale]}`).join("، ")}
+              {delivery.items
+                .map((i) => `${formatNumber(i.quantity, locale)}× ${i.name[locale]}`)
+                .join(locale === "ar" ? "، " : ", ")}
             </span>
           </div>
         </li>
