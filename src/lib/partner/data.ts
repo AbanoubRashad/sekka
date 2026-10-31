@@ -34,6 +34,16 @@ export type PartnerMenuItem = {
   available: boolean;
   popular: boolean;
   image: string | null;
+  optionGroups: PartnerOptionGroup[];
+};
+export type PartnerOption = { id: string; nameAr: string; nameEn: string; priceDelta: number };
+export type PartnerOptionGroup = {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  minSelect: number;
+  maxSelect: number;
+  options: PartnerOption[];
 };
 export type PartnerCategory = { id: string; nameAr: string; nameEn: string; items: PartnerMenuItem[] };
 
@@ -78,7 +88,7 @@ export async function loadPartnerDashboard(slug?: string) {
     supabase
       .from("menu_categories")
       .select(
-        "id, name_ar, name_en, sort, menu_items(id, name_ar, name_en, description_ar, description_en, price, is_available, is_popular, image_path, sort, created_at)",
+        "id, name_ar, name_en, sort, menu_items(id, name_ar, name_en, description_ar, description_en, price, is_available, is_popular, image_path, sort, created_at, option_groups(id, name_ar, name_en, min_select, max_select, options(id, name_ar, name_en, price_delta)))",
       )
       .eq("restaurant_id", restaurant.id)
       .order("sort"),
@@ -123,6 +133,19 @@ export async function loadPartnerDashboard(slug?: string) {
         available: i.is_available,
         popular: i.is_popular,
         image: i.image_path,
+        // required groups first, then by name; options cheapest first (same order as the customer page)
+        optionGroups: [...i.option_groups]
+          .sort((a, b) => b.min_select - a.min_select || a.name_en.localeCompare(b.name_en))
+          .map((g) => ({
+            id: g.id,
+            nameAr: g.name_ar,
+            nameEn: g.name_en,
+            minSelect: g.min_select,
+            maxSelect: g.max_select,
+            options: [...g.options]
+              .sort((a, b) => a.price_delta - b.price_delta || a.name_en.localeCompare(b.name_en))
+              .map((o) => ({ id: o.id, nameAr: o.name_ar, nameEn: o.name_en, priceDelta: o.price_delta })),
+          })),
       })),
   }));
 
