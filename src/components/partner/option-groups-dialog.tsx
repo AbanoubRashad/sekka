@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { startTransition, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2 } from "lucide-react";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -117,9 +117,16 @@ export function OptionGroupsDialog({
     setError(null);
     start(async () => {
       const res = await saveOptionGroups({ itemId: item.id, restaurantId, groups: input });
-      router.refresh();
-      if (!res.ok) return setError(res.error === "invalid" ? e.optionsInvalid : e.failed);
-      onDone();
+      if (!res.ok) {
+        // a write may have failed half way: show what was actually saved
+        router.refresh();
+        return setError(res.error === "invalid" ? e.optionsInvalid : e.failed);
+      }
+      // close together with the refreshed menu, so reopening never shows stale data
+      startTransition(() => {
+        router.refresh();
+        onDone();
+      });
     });
   }
 

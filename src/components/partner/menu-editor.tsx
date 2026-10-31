@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, useTransition, type ComponentProps } from "react";
+import { startTransition, useId, useRef, useState, useTransition, type ComponentProps } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -312,8 +312,11 @@ function ItemDialog({
         image,
       });
       if (!res.ok) return setError(res.error === "invalid" ? e.invalid : e.failed);
-      router.refresh();
-      onDone();
+      // close together with the refreshed menu, so reopening never shows stale data
+      startTransition(() => {
+        router.refresh();
+        onDone();
+      });
     });
   }
 
@@ -323,8 +326,11 @@ function ItemDialog({
     start(async () => {
       const res = await deleteMenuItem({ id: item.id, restaurantId });
       if (!res.ok) return setError(e.failed);
-      router.refresh();
-      onDone();
+      // close together with the refreshed menu, so reopening never shows stale data
+      startTransition(() => {
+        router.refresh();
+        onDone();
+      });
     });
   }
 
@@ -511,8 +517,11 @@ function CategoryDialog({
         nameEn: String(form.get("nameEn") ?? ""),
       });
       if (!res.ok) return setError(res.error === "invalid" ? e.invalid : e.failed);
-      router.refresh();
-      onDone();
+      // close together with the refreshed menu, so reopening never shows stale data
+      startTransition(() => {
+        router.refresh();
+        onDone();
+      });
     });
   }
 
@@ -522,8 +531,11 @@ function CategoryDialog({
     start(async () => {
       const res = await deleteCategory({ id: category.id, restaurantId });
       if (!res.ok) return setError(res.error === "not_empty" ? e.categoryNotEmpty : e.failed);
-      router.refresh();
-      onDone();
+      // close together with the refreshed menu, so reopening never shows stale data
+      startTransition(() => {
+        router.refresh();
+        onDone();
+      });
     });
   }
 
