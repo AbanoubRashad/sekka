@@ -374,7 +374,26 @@
       "failed": "ماقدرناش نحفظ. جرّب تاني.",
       "emptyCategory": "مفيش أصناف هنا لسه.",
       "viewPage": "شوف صفحة المطعم",
-      "noPhoto": "من غير صورة"
+      "noPhoto": "من غير صورة",
+      "options": "الإضافات والأحجام",
+      "optionsHint": "زي الحجم أو الإضافات. العميل بيختار منها قبل ما يضيف الصنف للسلة.",
+      "optionsSummary": "{n} مجموعة",
+      "noOptions": "مفيش إضافات",
+      "editOptions": "عدّل الإضافات",
+      "optionsTitle": "إضافات {name}",
+      "addGroup": "مجموعة جديدة",
+      "removeGroup": "امسح مجموعة {name}",
+      "groupNameAr": "اسم المجموعة بالعربي",
+      "groupNameEn": "اسم المجموعة بالإنجليزي",
+      "required": "لازم يختار",
+      "maxPicks": "يقدر يختار لحد",
+      "addOption": "اختيار جديد",
+      "removeOption": "امسح {name}",
+      "optionNameAr": "الاختيار بالعربي",
+      "optionNameEn": "الاختيار بالإنجليزي",
+      "extraPrice": "زيادة السعر (جنيه)",
+      "optionsInvalid": "كل مجموعة محتاجة اسم واختيار واحد على الأقل، وأقصى عدد مايزيدش عن الاختيارات.",
+      "untitledGroup": "من غير اسم"
     }
   },
   "courier": {

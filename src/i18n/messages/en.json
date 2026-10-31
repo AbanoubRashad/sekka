@@ -374,7 +374,26 @@
       "failed": "We couldn't save. Try again.",
       "emptyCategory": "No items here yet.",
       "viewPage": "View restaurant page",
-      "noPhoto": "No photo"
+      "noPhoto": "No photo",
+      "options": "Sizes and extras",
+      "optionsHint": "Like a size or toppings. Customers pick from them before adding the item to the cart.",
+      "optionsSummary": "{n} groups",
+      "noOptions": "No options",
+      "editOptions": "Edit options",
+      "optionsTitle": "Options for {name}",
+      "addGroup": "New group",
+      "removeGroup": "Delete the {name} group",
+      "groupNameAr": "Group name in Arabic",
+      "groupNameEn": "Group name in English",
+      "required": "Required",
+      "maxPicks": "Customers can pick up to",
+      "addOption": "New option",
+      "removeOption": "Delete {name}",
+      "optionNameAr": "Option in Arabic",
+      "optionNameEn": "Option in English",
+      "extraPrice": "Extra price (EGP)",
+      "optionsInvalid": "Every group needs a name and at least one option, and no more picks than options.",
+      "untitledGroup": "untitled"
     }
   },
   "courier": {

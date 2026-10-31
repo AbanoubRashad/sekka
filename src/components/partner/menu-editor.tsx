@@ -21,6 +21,7 @@ import { uploadMenuPhoto } from "@/lib/partner/upload-photo";
 import { formatEGP } from "@/lib/format";
 import { cn, fill } from "@/lib/utils";
 import { EditorDialog } from "./editor-dialog";
+import { OptionGroupsDialog } from "./option-groups-dialog";
 
 type T = Dictionary["partner"];
 type ET = T["editor"];
@@ -28,6 +29,7 @@ type Restaurant = { id: string; slug: string; cover: string | null };
 
 type Editing =
   | { kind: "item"; categoryId: string; item: PartnerMenuItem | null }
+  | { kind: "options"; item: PartnerMenuItem }
   | { kind: "category"; category: PartnerCategory | null }
   | null;
 
@@ -130,6 +132,20 @@ export function MenuEditor({
           restaurantId={restaurant.id}
           categoryId={editing.categoryId}
           categoryName={name(menu.find((c) => c.id === editing.categoryId) ?? { nameAr: "", nameEn: "" })}
+          item={editing.item}
+          locale={locale}
+          e={e}
+          onClose={() => setEditing(null)}
+          onDone={() => done(e.saved)}
+          onEditOptions={
+            editing.item ? () => setEditing({ kind: "options", item: editing.item! }) : undefined
+          }
+        />
+      ) : null}
+      {editing?.kind === "options" ? (
+        <OptionGroupsDialog
+          key={editing.item.id}
+          restaurantId={restaurant.id}
           item={editing.item}
           locale={locale}
           e={e}
@@ -238,6 +254,7 @@ function ItemDialog({
   e,
   onClose,
   onDone,
+  onEditOptions,
 }: {
   restaurantId: string;
   categoryId: string;
@@ -247,6 +264,8 @@ function ItemDialog({
   e: ET;
   onClose: () => void;
   onDone: () => void;
+  /** Existing items only: switch to the sizes-and-extras dialog. */
+  onEditOptions?: () => void;
 }) {
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -414,6 +433,22 @@ function ItemDialog({
             <span className="font-bold">{e.popular}</span>
           </label>
         </div>
+
+        {item && onEditOptions ? (
+          <div className="flex flex-wrap items-center gap-3 rounded-button border-2 border-line p-3">
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="text-sm font-semibold">{e.options}</span>
+              <span className="text-sm text-muted">
+                {item.optionGroups.length
+                  ? item.optionGroups.map((g) => (locale === "ar" ? g.nameAr : g.nameEn)).join(" · ")
+                  : e.noOptions}
+              </span>
+            </span>
+            <Button type="button" variant="outline" size="sm" onClick={onEditOptions}>
+              {e.editOptions}
+            </Button>
+          </div>
+        ) : null}
 
         <p
           role="alert"
