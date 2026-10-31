@@ -10,6 +10,8 @@ Arabic-first (RTL) with full English, built to show how a Talabat-style product 
 
 ## Try it in one minute
 
+**Live:** https://sekka-eight.vercel.app ([English demo](https://sekka-eight.vercel.app/en/demo) · [العربي](https://sekka-eight.vercel.app/ar/demo))
+
 Open **`/ar/demo`** and press **Start the demo**. It signs you in as a demo customer and places a real order. Then the restaurant accepts it, a courier claims it, and you watch the courier move on the map until the order is delivered with the customer's code. The restaurant and courier moves are played server-side **through the same RPCs and RLS as the app**, using the seeded demo accounts. Nothing bypasses security.
 
 Demo accounts (password `sekka-demo-2026`): `customer@sekka.demo`, `partner@sekka.demo`, `courier01@sekka.demo` … `courier12@sekka.demo`, `admin@sekka.demo`. Open each role in its own private window to see them update each other live.
