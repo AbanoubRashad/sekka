@@ -172,6 +172,7 @@ export type Database = {
           plate: string | null
           rating_avg: number
           rating_count: number
+          status: Database["public"]["Enums"]["courier_status"]
           updated_at: string
           user_id: string
           vehicle: Database["public"]["Enums"]["vehicle_type"]
@@ -186,6 +187,7 @@ export type Database = {
           plate?: string | null
           rating_avg?: number
           rating_count?: number
+          status?: Database["public"]["Enums"]["courier_status"]
           updated_at?: string
           user_id: string
           vehicle?: Database["public"]["Enums"]["vehicle_type"]
@@ -200,6 +202,7 @@ export type Database = {
           plate?: string | null
           rating_avg?: number
           rating_count?: number
+          status?: Database["public"]["Enums"]["courier_status"]
           updated_at?: string
           user_id?: string
           vehicle?: Database["public"]["Enums"]["vehicle_type"]
@@ -970,6 +973,13 @@ export type Database = {
         Returns: Json
       }
       place_order: { Args: { p_input: Json }; Returns: Json }
+      admin_set_courier_status: {
+        Args: {
+          p_courier_id: string
+          p_status: Database["public"]["Enums"]["courier_status"]
+        }
+        Returns: undefined
+      }
       admin_set_restaurant_status: {
         Args: {
           p_restaurant_id: string
@@ -1035,6 +1045,7 @@ export type Database = {
       }
     }
     Enums: {
+      courier_status: "pending" | "approved" | "suspended"
       offer_status: "pending" | "accepted" | "declined" | "expired"
       order_status:
         | "placed"
@@ -1177,6 +1188,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      courier_status: ["pending", "approved", "suspended"],
       offer_status: ["pending", "accepted", "declined", "expired"],
       order_status: [
         "placed",
