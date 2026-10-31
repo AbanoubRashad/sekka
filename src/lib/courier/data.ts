@@ -2,6 +2,7 @@ import "server-only";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { startOfCairoDay } from "@/lib/time";
+import { lineName } from "@/lib/orders/format";
 import type { Point } from "@/components/tracking/delivery-map";
 
 export type ActiveDelivery = {
@@ -11,7 +12,7 @@ export type ActiveDelivery = {
   total: number;
   paymentMethod: string;
   address: Record<string, string | null>;
-  items: { name: string; quantity: number }[];
+  items: { name: { ar: string; en: string }; quantity: number }[];
   restaurant: { nameAr: string; nameEn: string };
   pickup: Point;
   dropoff: Point;
@@ -61,7 +62,7 @@ export async function loadCourier() {
       supabase
         .from("orders")
         .select(
-          "id, number, status, total, payment_method, address_snapshot, order_items(name_snapshot, quantity)",
+          "id, number, status, total, payment_method, address_snapshot, order_items(name_snapshot, names_snapshot, quantity)",
         )
         .eq("id", courier.active_order_id)
         .maybeSingle(),
@@ -82,7 +83,10 @@ export async function loadCourier() {
         total: order.total,
         paymentMethod: order.payment_method,
         address: (order.address_snapshot as Record<string, string | null>) ?? {},
-        items: order.order_items.map((i) => ({ name: i.name_snapshot, quantity: i.quantity })),
+        items: order.order_items.map((i) => ({
+          name: { ar: lineName(i, "ar"), en: lineName(i, "en") },
+          quantity: i.quantity,
+        })),
         restaurant: { nameAr: tr.pickup.name_ar, nameEn: tr.pickup.name_en },
         pickup: { lat: tr.pickup.lat, lng: tr.pickup.lng },
         dropoff: { lat: tr.dropoff.lat, lng: tr.dropoff.lng },
