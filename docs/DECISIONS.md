@@ -64,3 +64,11 @@ Couriers can read their assigned order, so a code on `orders` would let them clo
 ## Automatic demo (2026-10-26)
 
 `/demo` places a real order as the demo customer, then a Server Action plays the restaurant and a courier step by step with cookie-less Supabase clients signed in as the seeded demo accounts. It uses the same RPCs and RLS as the app, so the demo can't do anything those accounts couldn't. The demo restaurant is open 24/7.
+
+## Option groups are saved by a server action (2026-10-31)
+
+Owners already write `option_groups` and `options` through the "owner manages" RLS policies, so `saveOptionGroups` updates, inserts and deletes rows with the owner's own session instead of a new privileged function. It is not one transaction: if a write fails half way the editor refreshes and shows what was saved. Rows that stay keep their ids, so carts that already hold an option keep working, and `place_order` re-reads every price anyway. Check constraints (`000014`) bound names, extra prices and picks.
+
+## Order lines keep both names (2026-10-31)
+
+`order_items.name_snapshot` is the name the customer saw when ordering; `names_snapshot` (`000013`) adds Arabic and English so the receipt, the restaurant board and the courier card read in each viewer's language. Older lines were backfilled from today's menu names.
