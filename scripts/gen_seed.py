@@ -240,8 +240,11 @@ for idx, (zone, slug, ar, en, cuisine, tags, lat, lng, prep, min_egp) in enumera
     cover = dish_photo(dishes[same_cuisine.index(restaurants[idx]) % len(dishes)][1])
     w(f"insert into public.restaurants (id, owner_id, slug, name_ar, name_en, cuisine_tags, location, zone_id, avg_prep_minutes, min_order, rating_avg, rating_count, cover_path, status) values "
       f"('{rid}', '{owner}', {q(slug)}, {q(ar)}, {q(en)}, {tag_sql}, {point(lng, lat)}, '{uid('zone', zone)}', {prep}, {min_egp*100}, {rating}, {count}, {q(cover)}, 'approved');")
+    # The demo restaurant (the automatic demo and the E2E suite order from it) is open 24/7:
+    # opens_at = closes_at means "all day" in restaurant_open_now.
+    opens, closes = ("00:00", "00:00") if slug == "koshary-beit-el-omda" else ("11:00", "02:00")
     for d in range(7):
-        w(f"insert into public.opening_hours (restaurant_id, weekday, opens_at, closes_at) values ('{rid}', {d}, '11:00', '02:00');")
+        w(f"insert into public.opening_hours (restaurant_id, weekday, opens_at, closes_at) values ('{rid}', {d}, '{opens}', '{closes}');")
     for ci, (cat_ar, cat_en, items) in enumerate(M[cuisine]):
         cid = uid("category", slug, ci)
         w(f"insert into public.menu_categories (id, restaurant_id, name_ar, name_en, sort) values ('{cid}', '{rid}', {q(cat_ar)}, {q(cat_en)}, {ci});")
@@ -269,8 +272,9 @@ starts = [(z[3][0] + (z[3][2]-z[3][0])*0.5, z[3][1] + (z[3][3]-z[3][1])*0.5) for
 for i in range(1, 13):
     lng, lat = starts[(i - 1) % len(starts)]
     vehicle = "bicycle" if i % 6 == 0 else "motorbike"
-    w(f"insert into public.couriers (id, user_id, vehicle, plate, last_location) values "
-      f"('{uid('courier', i)}', '{uid('user', f'courier{i:02d}')}', '{vehicle}', {q(f'س ك ة {100+i}')}, {point(round(lng + i*0.001, 5), round(lat + i*0.001, 5))});")
+    # Seeded couriers are already approved (new ones start as pending, see migration 000016).
+    w(f"insert into public.couriers (id, user_id, vehicle, plate, last_location, status) values "
+      f"('{uid('courier', i)}', '{uid('user', f'courier{i:02d}')}', '{vehicle}', {q(f'س ك ة {100+i}')}, {point(round(lng + i*0.001, 5), round(lat + i*0.001, 5))}, 'approved');")
 w("")
 
 # ---------- promos ----------
@@ -322,8 +326,10 @@ for n, (key, cust, addr_key, rslug, days, lines, method, courier_i, stars, comme
         it = M[cuisine][ci][2][ii]
         price = it[4] * 100
         subtotal += price * qty
-        items_sql.append(f"insert into public.order_items (id, order_id, menu_item_id, name_snapshot, unit_price_snapshot, quantity, line_total) values "
-                         f"('{uid('order-item', key, li)}', '{oid}', '{uid('item', rslug, ci, ii)}', {q(it[0])}, {price}, {qty}, {price * qty});")
+        # Both names, like place_order does (migration 000013), so receipts read in either language.
+        names = _json.dumps({"ar": it[0], "en": it[1]}, ensure_ascii=False)
+        items_sql.append(f"insert into public.order_items (id, order_id, menu_item_id, name_snapshot, names_snapshot, unit_price_snapshot, quantity, line_total) values "
+                         f"('{uid('order-item', key, li)}', '{oid}', '{uid('item', rslug, ci, ii)}', {q(it[0])}, {q(names)}::jsonb, {price}, {qty}, {price * qty});")
     fee = (zone[4] + zone[5] * 2) * 100
     total = subtotal + fee
     code = f"{(n * 7919 + 1234) % 10000:04d}"
