@@ -72,3 +72,19 @@ Owners already write `option_groups` and `options` through the "owner manages" R
 ## Order lines keep both names (2026-10-31)
 
 `order_items.name_snapshot` is the name the customer saw when ordering; `names_snapshot` (`000013`) adds Arabic and English so the receipt, the restaurant board and the courier card read in each viewer's language. Older lines were backfilled from today's menu names.
+
+## Menu cards are server HTML with one client island (2026-11-16)
+
+`RestaurantMenu` is a Server Component: sections, dish cards and photos (`getImageProps` + a plain `<img>`) need no JavaScript. `MenuIsland` wraps them and is the only client code on the page: one click listener reads `data-item-id` / `data-item-action` from the tapped element, and the live sold-out / closed state is written onto the cards as `data-soldout` / `data-blocked` (the add button is really `disabled`). The dialogs still load on demand. Trade-off: the sold-out badge is always in the HTML and shown by CSS, and card state is set imperatively instead of through React props.
+
+## Phone sign-in is behind a flag (2026-11-16)
+
+`requestPhoneCode` normalises Egyptian mobile numbers to E.164 and calls `signInWithOtp`; `verifyPhoneCode` checks the code and starts the session. New numbers get a customer profile through the existing `handle_new_user` trigger. Sending real SMS needs a provider in Supabase Auth, so the form only renders when `NEXT_PUBLIC_PHONE_OTP=1`. Locally `supabase/config.toml` enables a placeholder provider and two test numbers (`201000000101`, `201000000102`, code `123456`) so the E2E can cover the flow without sending anything. Rate limits are Supabase Auth's own.
+
+## Map tiles come from one module (2026-11-16)
+
+`src/lib/map-tiles.ts` picks the tile URL and attribution from `NEXT_PUBLIC_MAPTILER_KEY`, `NEXT_PUBLIC_STADIA_KEY` or `NEXT_PUBLIC_MAP_TILES_URL`, and falls back to the public OpenStreetMap server (demo use only). The keys are browser-visible by nature; restrict them to the site's domain at the provider.
+
+## Local Supabase is the development database (2026-11-16)
+
+Docker now runs on this PC, and the cloud project `sekka-dev` is paused (free-plan project limit). `pnpm db:start` uses ports 544xx so it can run next to other projects' local stacks, with analytics switched off (its container failed health checks here). The seed generator now writes what earlier migrations only backfilled on the cloud: seeded couriers are `approved`, the demo restaurant is open all day (`opens_at = closes_at`), and past order lines carry both names. With that, pgTAP (99) and the E2E suite (37) pass on a fresh `pnpm db:reset`.

@@ -14,7 +14,7 @@ Phases (7 weeks).
   - [x] Sign-in at checkout (email/password + one-tap demo accounts), cart survives sign-in, saved addresses + add address
   - [x] `place_order` RPC (COD): server-side repricing, idempotency, zone + min-order + option rules; exact `delivery_quote` at checkout, out-of-zone addresses blocked
   - [x] Order page with status timeline and realtime updates; orders history
-  - [ ] Phone OTP sign-in (needs an SMS provider)
+  - [x] Phone OTP sign-in: number → 6-digit SMS code (`requestPhoneCode` / `verifyPhoneCode`, Supabase Auth). The form shows when `NEXT_PUBLIC_PHONE_OTP=1`; local test numbers in `supabase/config.toml` cover it in E2E. **To go live:** connect an SMS provider in Supabase Auth and set the flag
   - [x] Enforce opening hours in `place_order` (see Phase 2)
 - [x] **Phase 2 — Partner dashboard (week 4)**
   - [x] Live order board (Realtime + chime + tab counter): accept with prep time, reject with reason, preparing → ready
@@ -46,12 +46,12 @@ Phases (7 weeks).
   - [x] Menu editor: sizes and extras per dish (option groups with required / up to N picks and extra prices; kept options keep their ids so open carts stay valid); replaced or deleted dish photos are removed from storage (`000014`, `000015`)
   - [x] Courier approval: pending / approved / suspended, set by the admin on `/admin/manage`; only approved couriers go online, see or claim orders, and suspended ones see why (`000016`)
   - [x] E2E for the option editor and courier approval — 36 tests
-  - [ ] Mobile performance ≥ 85 on every run: render the menu cards on the server and hydrate only the add buttons (measure on a quiet machine or in CI first)
+  - [ ] Mobile performance ≥ 85 on every run. Done so far: the menu cards are server HTML (plain `<img>`, no per-dish client components) and one client island handles taps, the cart and live sold-out state. Not confirmed yet: on this machine three runs before and after overlap (median 60 → 52 while the machine's CPU index fell from ~700 to ~470; JavaScript size unchanged at ~201 KB), so measure with `scripts/lighthouse-runs.mjs` on a quiet machine or in CI
   - [ ] Card / wallet payments with Paymob (needs a merchant account; UI already shows "soon")
-  - [ ] Hosted map tiles (MapTiler/Stadia) instead of the public OSM server
-  - [ ] Turn on leaked-password protection in Supabase Auth
+  - [x] Hosted map tiles: all three maps read `src/lib/map-tiles.ts`; set `NEXT_PUBLIC_MAPTILER_KEY`, `NEXT_PUBLIC_STADIA_KEY` or `NEXT_PUBLIC_MAP_TILES_URL` to leave the public OSM server. **To go live:** create a key, restrict it to the domain, add it on Vercel
+  - [ ] Turn on leaked-password protection in Supabase Auth (a dashboard switch; needs a paid Supabase plan)
   - [x] Live demo on Vercel (https://sekka-eight.vercel.app, functions in fra1 next to the database); the full E2E suite passes against it
-  - [ ] Separate production Supabase project (the demo runs on sekka-dev) and Git-connected deploys
+  - [ ] Separate production Supabase project and Git-connected deploys. Blocked: the free plan allows two active projects and both slots are used by other projects, so **sekka-dev is paused** (2026-11-16) and the live demo cannot sign in or order until it is restored or the plan is upgraded. Development and all tests now run on local Supabase (Docker)
 
 ## Deferred (after launch)
 

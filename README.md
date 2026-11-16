@@ -12,6 +12,8 @@ Arabic-first (RTL) with full English, built to show how a Talabat-style product 
 
 **Live:** https://sekka-eight.vercel.app ([English demo](https://sekka-eight.vercel.app/en/demo) · [العربي](https://sekka-eight.vercel.app/ar/demo))
 
+> The demo's database (Supabase free plan) is paused at the moment, so the public pages load but signing in and ordering do not. Everything runs locally with `pnpm db:start`.
+
 Open **`/ar/demo`** and press **Start the demo**. It signs you in as a demo customer and places a real order. Then the restaurant accepts it, a courier claims it, and you watch the courier move on the map until the order is delivered with the customer's code. The restaurant and courier moves are played server-side **through the same RPCs and RLS as the app**, using the seeded demo accounts. Nothing bypasses security.
 
 Demo accounts (password `sekka-demo-2026`): `customer@sekka.demo`, `partner@sekka.demo`, `courier01@sekka.demo` … `courier12@sekka.demo`, `admin@sekka.demo`. Open each role in its own private window to see them update each other live.
@@ -43,7 +45,7 @@ More detail: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DECISIONS.md
 
 ## Quality
 
-- **Playwright E2E (36 tests):** one test drives three browser sessions through a full order (customer orders → restaurant accepts and prepares → courier claims, picks up, and is refused a wrong code before delivering), plus a restaurant adding extras that customers then see, a suspended courier being kept offline, SEO-without-JavaScript checks, axe accessibility scans (zero serious or critical issues) and smoke tests at 1440 px and 390 px.
+- **Playwright E2E (37 tests):** one test drives three browser sessions through a full order (customer orders → restaurant accepts and prepares → courier claims, picks up, and is refused a wrong code before delivering), plus a restaurant adding extras that customers then see, a suspended courier being kept offline, phone sign-in with an SMS code, SEO-without-JavaScript checks, axe accessibility scans (zero serious or critical issues) and smoke tests at 1440 px and 390 px.
 - **pgTAP (99 tests):** RLS + state machine, `place_order`, partner/courier/delivery code, promos + ratings, menu editor + admin, bilingual order lines, option limits, storage policies, courier approval.
 - **Vitest:** cart logic, zone search, money formatting, the PostGIS point decoder used for Realtime, and an i18n check that Arabic and English keys and placeholders match.
 - **Lighthouse (production build):** accessibility, best practices and SEO **100** on the key pages; performance 98–100 on desktop and 83–94 on mobile for the home, area and demo pages. The restaurant pages load their dialogs on demand, so on the same machine they score with the home and area pages on mobile.
