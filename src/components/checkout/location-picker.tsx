@@ -6,6 +6,7 @@ import "leaflet/dist/leaflet.css";
 import { LocateFixed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { zoneAt, zones } from "@/lib/zones";
+import { mapTiles } from "@/lib/map-tiles";
 
 export type LatLng = { lat: number; lng: number };
 
@@ -47,10 +48,7 @@ export function LocationPicker({ value, onChange, labels }: LocationPickerProps)
         [value.lat, value.lng],
         15,
       );
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      }).addTo(m);
+      L.tileLayer(mapTiles.url, { maxZoom: mapTiles.maxZoom, attribution: mapTiles.attribution }).addTo(m);
       for (const z of zones) {
         const [w, s, e, n] = z.bbox;
         L.rectangle(

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { Map as LeafletMap, Marker, Polyline } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { cn } from "@/lib/utils";
+import { mapTiles } from "@/lib/map-tiles";
 
 export type Point = { lat: number; lng: number };
 
@@ -45,10 +46,7 @@ export function DeliveryMap({ pickup, dropoff, courier, labels, className }: Del
       if (cancelled || !container.current || map.current) return;
       leaflet.current = L;
       const m = L.map(container.current, { zoomControl: true, scrollWheelZoom: false });
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      }).addTo(m);
+      L.tileLayer(mapTiles.url, { maxZoom: mapTiles.maxZoom, attribution: mapTiles.attribution }).addTo(m);
       const icon = (html: string, size: [number, number], anchor: [number, number]) =>
         L.divIcon({ html, className: "", iconSize: size, iconAnchor: anchor });
       L.marker([pickup.lat, pickup.lng], {

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Map as LeafletMap, Rectangle } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { zones as zoneShapes } from "@/lib/zones";
+import { mapTiles } from "@/lib/map-tiles";
 
 type ZoneState = { slug: string; label: string; isActive: boolean };
 
@@ -40,10 +41,7 @@ export function ZonesMap({
       const L = (await import("leaflet")).default;
       if (cancelled || !container.current || map.current) return;
       const m = L.map(container.current, { zoomControl: true, attributionControl: true });
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      }).addTo(m);
+      L.tileLayer(mapTiles.url, { maxZoom: mapTiles.maxZoom, attribution: mapTiles.attribution }).addTo(m);
       const bounds = L.latLngBounds([]);
       for (const z of zoneShapes) {
         const [w, s, e, n] = z.bbox;
