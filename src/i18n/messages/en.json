@@ -59,7 +59,19 @@
     "pending": "One moment...",
     "errorInvalid": "Check the email and password.",
     "errorFailed": "Wrong email or password.",
-    "phoneSoon": "Phone sign-in (SMS code) goes live once an SMS provider is connected. Demo accounts use the password sekka-demo-2026."
+    "phoneSoon": "Phone sign-in (SMS code) goes live once an SMS provider is connected. Demo accounts use the password sekka-demo-2026.",
+    "orPhone": "or with your phone",
+    "phone": "Mobile number",
+    "phoneHint": "We'll text you a 6-digit code.",
+    "sendCode": "Send me the code",
+    "code": "Code",
+    "codeSent": "We sent a code to {phone}.",
+    "verify": "Verify and sign in",
+    "changePhone": "Change number",
+    "errorPhone": "Enter a valid Egyptian mobile number, like 01001234567.",
+    "errorCode": "Wrong or expired code. Try again.",
+    "errorRate": "Too many codes requested. Wait a little and try again.",
+    "errorSms": "We couldn't send the code right now. Try again shortly."
   },
   "ui": {
     "title": "Sekka components",
