@@ -20,7 +20,7 @@ test("a suspended courier cannot go online until reinstated", async ({ browser }
   await courier.getByLabel(str(en, "auth.email")).fill("courier12@sekka.demo");
   await courier.getByLabel(str(en, "auth.password")).fill("sekka-demo-2026");
   await courier.getByRole("button", { name: str(en, "auth.submit"), exact: true }).click();
-  await courier.waitForURL("**/en/courier");
+  await courier.waitForURL((url) => url.pathname === "/en/courier", { timeout: 30_000 });
   // courier12's plate in the seed (scripts/gen_seed.py)
   const row = section.getByRole("listitem").filter({ hasText: "112" });
   await expect(row).toHaveCount(1);
